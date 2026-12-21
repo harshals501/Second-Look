@@ -1,5 +1,6 @@
-// The usage limit: one free review without signing in, then Google sign-in
-// for a daily allowance. Each review costs real money, so the count is taken
+// The usage limit: one free review per person, with or without signing in.
+// Signing up with Google unlocks that review's change prompts; more reviews
+// come with paid plans, which aren't built yet. Each review costs real money, so the count is taken
 // before the model is called and given back if the review fails.
 //
 // Where counts live: Upstash Redis (the Vercel Marketplace "Redis" store) if
@@ -16,7 +17,6 @@ export const FREE_REVIEWS = 1;
 // Free reviews one network address can use, so clearing cookies doesn't
 // reset the count, while a shared office or mobile network still gets a few.
 const FREE_PER_IP = 3;
-export const DAILY_LIMIT = Math.max(1, Number(process.env.SIGNED_IN_DAILY_LIMIT ?? 5));
 const VISITOR_COOKIE = "sl_visitor";
 const DAY_SECONDS = 60 * 60 * 24;
 
@@ -114,34 +114,38 @@ export function visitorCookie(id: string, used: number): string {
   return `${VISITOR_COOKIE}=${value}; Path=/; Max-Age=${DAY_SECONDS * 365}; HttpOnly; Secure; SameSite=Lax`;
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
 
 // ---------- Public API ----------
 
 type Subject =
   | { kind: "off" }
-  | { kind: "user"; key: string; name: string | null }
-  | { kind: "visitor"; id: string; cookieUsed: number; keys: string[] };
+  | { kind: "person"; id: string; cookieUsed: number; keys: string[]; ipKey: string; signedIn: boolean; name: string | null };
 
 async function subject(req: Request): Promise<Subject> {
   if (!authConfigured) return { kind: "off" };
   const session = await auth().catch(() => null);
   const email = session?.user?.email;
-  if (email) return { kind: "user", key: `sl:u:${hash(email.toLowerCase())}:${today()}`, name: session.user?.name ?? null };
   const v = visitor(req);
-  return { kind: "visitor", id: v.id, cookieUsed: v.used, keys: [`sl:v:${hash(v.id)}`, `sl:ip:${hash(clientIp(req))}`] };
+  const keys = [`sl:v:${hash(v.id)}`];
+  // One free review per Google account too, so signing in on a new browser doesn't add one.
+  if (email) keys.push(`sl:e:${hash(email.toLowerCase())}`);
+  return {
+    kind: "person",
+    id: v.id,
+    cookieUsed: v.used,
+    keys,
+    ipKey: `sl:ip:${hash(clientIp(req))}`,
+    signedIn: Boolean(email),
+    name: email ? (session?.user?.name ?? null) : null,
+  };
 }
 
 async function usageFor(s: Subject): Promise<Usage> {
   if (s.kind === "off") return { enforced: false, signedIn: false, name: null, remaining: 1, limit: 1 };
-  if (s.kind === "user") {
-    const used = await getCount(s.key);
-    return { enforced: true, signedIn: true, name: s.name, remaining: Math.max(0, DAILY_LIMIT - used), limit: DAILY_LIMIT };
-  }
-  const [visitorCount, ipCount] = await Promise.all(s.keys.map(getCount));
-  const used = Math.max(s.cookieUsed, visitorCount);
+  const [ipCount, ...counts] = await Promise.all([s.ipKey, ...s.keys].map(getCount));
+  const used = Math.max(s.cookieUsed, ...counts);
   const remaining = ipCount >= FREE_PER_IP ? 0 : Math.max(0, FREE_REVIEWS - used);
-  return { enforced: true, signedIn: false, name: null, remaining, limit: FREE_REVIEWS };
+  return { enforced: true, signedIn: s.signedIn, name: s.name, remaining, limit: FREE_REVIEWS };
 }
 
 export async function getUsage(req: Request): Promise<Usage> {
@@ -150,31 +154,22 @@ export async function getUsage(req: Request): Promise<Usage> {
 
 export type Reservation =
   | { ok: true; usage: Usage; release: () => Promise<void>; setCookie: string | null }
-  | { ok: false; usage: Usage; reason: "sign_in_required" | "daily_limit" };
+  | { ok: false; usage: Usage; reason: "paid_required" };
 
-/** Take one review from the allowance. Call release() if the review fails. */
+/** Take the free review. Call release() if the review fails. */
 export async function reserveReview(req: Request): Promise<Reservation> {
   const s = await subject(req);
   const usage = await usageFor(s);
   if (s.kind === "off") return { ok: true, usage, release: async () => {}, setCookie: null };
-  if (usage.remaining <= 0) return { ok: false, usage, reason: s.kind === "user" ? "daily_limit" : "sign_in_required" };
-
-  if (s.kind === "user") {
-    await addCount(s.key, 1, DAY_SECONDS * 2);
-    return {
-      ok: true,
-      usage: { ...usage, remaining: usage.remaining - 1 },
-      release: () => addCount(s.key, -1, DAY_SECONDS * 2),
-      setCookie: null,
-    };
-  }
+  if (usage.remaining <= 0) return { ok: false, usage, reason: "paid_required" };
   const year = DAY_SECONDS * 365;
-  await Promise.all(s.keys.map((k) => addCount(k, 1, year)));
+  const keys = [s.ipKey, ...s.keys];
+  await Promise.all(keys.map((k) => addCount(k, 1, year)));
   return {
     ok: true,
     usage: { ...usage, remaining: usage.remaining - 1 },
     release: async () => {
-      await Promise.all(s.keys.map((k) => addCount(k, -1, year)));
+      await Promise.all(keys.map((k) => addCount(k, -1, year)));
     },
     // The cookie records the free review only once the review succeeds.
     setCookie: visitorCookie(s.id, s.cookieUsed + 1),

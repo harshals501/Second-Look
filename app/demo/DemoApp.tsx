@@ -82,7 +82,7 @@ export default function DemoApp({
     const waiting = pending;
     setState({ kind: "result", result: waiting });
     setDialogOpen(true);
-    setUnlockNote("Unlocking the rest of your findings…");
+    setUnlockNote("Unlocking your change prompts…");
     fetch("/api/unlock", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -92,15 +92,15 @@ export default function DemoApp({
         const data = await res.json().catch(() => null);
         if (res.ok && Array.isArray(data?.findings)) {
           const { locked: _locked, ...rest } = waiting;
-          setState({ kind: "result", result: { ...rest, findings: [...waiting.findings, ...data.findings] } });
-          setUnlockNote("Every finding is unlocked.");
+          setState({ kind: "result", result: { ...rest, findings: data.findings } });
+          setUnlockNote("Every finding and change prompt is unlocked.");
         } else {
           setUnlockNote(
-            data?.message ?? "We couldn't unlock these findings. Review the screen again to see every finding.",
+            data?.message ?? "We couldn't unlock the change prompts. Nothing was stored.",
           );
         }
       })
-      .catch(() => setUnlockNote("We couldn't reach Second Look. Review the screen again to see every finding."));
+      .catch(() => setUnlockNote("We couldn't reach Second Look to unlock the change prompts."));
   }, [usage?.signedIn]);
 
   useEffect(() => {
@@ -159,7 +159,7 @@ export default function DemoApp({
         const data = await res.json();
         if (!res.ok) {
           const err = data as ReviewError;
-          if (err.error === "sign_in_required" || err.error === "daily_limit")
+          if (err.error === "paid_required")
             setUsage((u) => (u ? { ...u, remaining: 0 } : u));
           setState({ kind: "error", error: err });
         } else {
@@ -349,16 +349,17 @@ function Allowance({
   signOut: () => Promise<void>;
 }) {
   if (!usage?.enforced) return null;
-  const left = `${usage.remaining} ${usage.remaining === 1 ? "review" : "reviews"} left`;
   return (
     <div className="allowance" role="status">
       <p>
         <span className="dot" aria-hidden="true" />
         {usage.signedIn
-          ? `${usage.name ? `Signed in as ${usage.name.split(" ")[0]}. ` : ""}${left} today.`
+          ? `${usage.name ? `Signed in as ${usage.name.split(" ")[0]}. ` : ""}${
+              usage.remaining > 0 ? "Your free review is ready." : "More reviews are coming with paid plans."
+            }`
           : usage.remaining > 0
-            ? "Your first review is free, no sign-in needed. It shows the top 5 findings."
-            : "Sign in with Google for more free reviews."}
+            ? "Your first review is free, no sign-in needed. Sign up free after it to get change prompts."
+            : "You've used your free review. More reviews are coming with paid plans."}
       </p>
       <form action={usage.signedIn ? signOut : signIn}>
         <button type="submit" className="text-btn">
@@ -432,8 +433,7 @@ function ResultsContent({
 function heading(state: State): string {
   if (state.kind === "reviewing") return "Reviewing your screen";
   if (state.kind === "error") {
-    if (state.error.error === "sign_in_required") return "Sign in to keep reviewing";
-    if (state.error.error === "daily_limit") return "That's today's reviews";
+    if (state.error.error === "paid_required") return "That's your free review";
     if (state.error.error === "rate_limited") return "Please wait a moment";
     return "The review didn't finish";
   }
@@ -493,35 +493,29 @@ function ErrorNotice({
   signIn: () => Promise<void>;
   authReady: boolean;
 }) {
-  if (error.error === "sign_in_required") {
+  if (error.error === "paid_required") {
     return (
       <div className="notice">
         <div className="notice-icon calm" aria-hidden="true">
-          G
+          ✓
         </div>
         <div>
           <h3>Your free review is used</h3>
-          <p>{error.message}</p>
-          <p>We only use your Google account to count reviews. Nothing you upload is stored.</p>
-          {authReady ? (
-            <form action={signIn}>
-              <button type="submit" className="btn primary">
-                Sign in with Google
-              </button>
-            </form>
-          ) : null}
+          <p>More reviews are coming with paid plans. Nothing was reviewed or stored.</p>
         </div>
       </div>
     );
   }
-  const canRetry = error.error !== "daily_limit" && error.error !== "bad_type" && error.error !== "too_large";
+  void signIn;
+  void authReady;
+  const canRetry = error.error !== "bad_type" && error.error !== "too_large";
   return (
     <div className="notice">
       <div className="notice-icon" aria-hidden="true">
         !
       </div>
       <div>
-        <h3>{error.error === "daily_limit" ? "Come back tomorrow" : "Nothing was reviewed"}</h3>
+        <h3>Nothing was reviewed</h3>
         <p>{error.message}</p>
         {canRetry ? (
           <button type="button" className="btn primary" onClick={onRetry}>
@@ -639,6 +633,7 @@ function Result({
                     total={visible.length}
                     framework={result.framework.name}
                     open={open.includes(f.id)}
+                    promptLocked={Boolean(result.locked)}
                     onToggle={() => setOpen((o) => (o.includes(f.id) ? o.filter((x) => x !== f.id) : [...o, f.id]))}
                     onDismiss={() => setDismissed((d) => [...d, f.id])}
                   />
@@ -699,8 +694,9 @@ async function scaleForReview(file: File): Promise<Blob> {
 
 const SEV_LABEL = { critical: "Critical", major: "Major", minor: "Minor" } as const;
 
-// The findings past the top five. Only their severity reaches the browser
-// before sign-in; the placeholder lines are drawn, not blurred real text.
+// Before sign-up: placeholders for the findings past the top five (only their
+// severity reaches the browser; the lines are drawn, not blurred real text),
+// and the sign-up box that unlocks them and every change prompt.
 function Locked({
   result,
   signIn,
@@ -722,32 +718,36 @@ function Locked({
     try {
       sessionStorage.setItem(PENDING, JSON.stringify(result));
     } catch {
-      // Storage is off: they can still sign in and review again.
+      // Storage is off: signing in still works, the prompts just can't be shown.
     }
   }
 
   return (
     <section className="locked" aria-labelledby={titleId}>
-      <ol className="findings locked-list" aria-hidden="true">
-        {locked.map((f) => (
-          <li key={f.id}>
-            <div className="finding locked-card">
-              <span className={`severity ${f.severity}`}>{SEV_LABEL[f.severity]}</span>
-              <span className="locked-lines">
-                <span />
-                <span />
-              </span>
-            </div>
-          </li>
-        ))}
-      </ol>
+      {locked.length ? (
+        <ol className="findings locked-list" aria-hidden="true">
+          {locked.map((f) => (
+            <li key={f.id}>
+              <div className="finding locked-card">
+                <span className={`severity ${f.severity}`}>{SEV_LABEL[f.severity]}</span>
+                <span className="locked-lines">
+                  <span />
+                  <span />
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
       <div className="unlock-box">
         <h3 id={titleId}>
-          {locked.length} more {locked.length === 1 ? "finding" : "findings"} locked
+          {locked.length
+            ? `${locked.length} more ${locked.length === 1 ? "finding" : "findings"} locked`
+            : "Get a change prompt for each finding"}
         </h3>
         <p>
-          {counts}. Sign up free with Google to see every finding and get 5 reviews a day. Your screen isn&apos;t
-          reviewed again.
+          {locked.length ? `${counts}. ` : ""}Sign up free with Google to {locked.length ? "see every finding and " : ""}copy a
+          change prompt for each one, ready to paste into your AI tool. Your screen isn&apos;t reviewed again.
         </p>
         {authReady ? (
           <form action={signIn} onSubmit={keepForLater}>

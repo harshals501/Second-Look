@@ -14,6 +14,7 @@ export default function FindingCard({
   total,
   framework,
   open,
+  promptLocked,
   onToggle,
   onDismiss,
 }: {
@@ -22,6 +23,7 @@ export default function FindingCard({
   total: number;
   framework: string;
   open: boolean;
+  promptLocked: boolean;
   onToggle: () => void;
   onDismiss: () => void;
 }) {
@@ -58,6 +60,14 @@ export default function FindingCard({
             <dd>{finding.fix}</dd>
           </div>
         </dl>
+
+        {finding.change_prompt ? (
+          <ChangePrompt text={finding.change_prompt} index={index} />
+        ) : promptLocked ? (
+          <p className="prompt-locked">
+            <strong>Change prompt:</strong> sign up free below to copy a prompt for this fix.
+          </p>
+        ) : null}
 
         <details className="source">
           <summary>Source</summary>
@@ -106,4 +116,33 @@ function basis(check: CheckInfo): string[] {
     principle && `design principle: ${principle.toLowerCase()}`,
     `${load.join(" and ")} load`,
   ].filter(Boolean) as string[];
+}
+
+function ChangePrompt({ text, index }: { text: string; index: number }) {
+  const [copied, setCopied] = useState<"yes" | "no" | null>(null);
+  const id = useId();
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied("yes");
+    } catch {
+      setCopied("no");
+    }
+  }
+  return (
+    <div className="change-prompt">
+      <div className="change-prompt-head">
+        <p id={id}>Change prompt</p>
+        <button type="button" className="btn secondary" onClick={copy}>
+          Copy<span className="visually-hidden"> change prompt for finding {index}</span>
+        </button>
+      </div>
+      <pre aria-labelledby={id} tabIndex={0}>
+        {text}
+      </pre>
+      <p className="copy-status" role="status">
+        {copied === "yes" ? "Copied. Paste it into your AI tool." : copied === "no" ? "Couldn't copy. Select the text and copy it." : ""}
+      </p>
+    </div>
+  );
 }

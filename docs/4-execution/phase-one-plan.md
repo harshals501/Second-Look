@@ -103,7 +103,8 @@ Tested against local mocks of OpenRouter and the Notion API. **No real review ha
 - Scope moved from senior living to any product screen, by Harshal's call. Sections 1 to 5 above still describe the senior living plan; the eval set needs new non-senior-living screens to match.
 - 113 approved checks added in Notion with packs, for 140. Every failing check is reported, up to 20.
 - Before sign-in the top 5 are shown and the rest are locked; Google sign-in unlocks them. This needs the three auth variables in Vercel.
-- Waiting for Harshal's confirmation: a copyable change prompt per finding and for all findings, and the public copy rules (no framework or standard names; "14 years of UX experience built into one brain"; "140-plus expert checks").
+- Since prompt 008: a copyable change prompt per finding, unlocked by Google sign-up for that review; one free review per person, more with paid plans (not built). The whole-screen prompt is kept for a paid plan.
+- Waiting for Harshal's confirmation: must-have checks only and at most 5 findings on the free review, whether sign-up should still unlock findings past the top 5, and the public copy rules (no framework or standard names; "14 years of UX experience built into one brain"; "140-plus expert checks").
 
 ### 7. After launch
 

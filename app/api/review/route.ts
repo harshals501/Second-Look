@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { ReviewFailure, runReview } from "@/lib/review";
 import { reserveReview, usageKind } from "@/lib/usage";
-import { lockExtras } from "@/lib/unlock";
+import { lockForVisitor } from "@/lib/unlock";
+import { changePrompt } from "@/lib/changePrompt";
 import { ACCEPTED_TYPES, MAX_CONTEXT_CHARS, MAX_FILE_BYTES, type ReviewError } from "@/lib/types";
 
 // A full run of 140 checks can take over a minute; Vercel functions allow 300 s.
@@ -44,23 +45,21 @@ export async function POST(req: Request) {
   if (context.length > MAX_CONTEXT_CHARS)
     return fail(400, "context_too_long", `Keep the context to ${MAX_CONTEXT_CHARS} characters.`);
 
-  // Usage limit: one free review, then Google sign-in (lib/usage.ts).
+  // Usage limit: one free review per person; more come with paid plans (lib/usage.ts).
   const slot = await reserveReview(req);
   if (!slot.ok) {
     console.log(JSON.stringify({ event: "review_limited", reason: slot.reason }));
-    return slot.reason === "sign_in_required"
-      ? fail(401, "sign_in_required", "You've used your free review. Sign in with Google to keep going. It's free.")
-      : fail(
-          429,
-          "daily_limit",
-          `You've used today's ${slot.usage.limit} reviews. Come back tomorrow for more. Nothing was stored.`,
-        );
+    return fail(402, "paid_required", "You've used your free review. More reviews are coming with paid plans. Nothing was stored.");
   }
 
   try {
-    const full = await runReview(image, context, usageKind(slot.usage));
-    // Before sign-in, only the top five findings are sent in full.
-    const result = slot.usage.enforced && !slot.usage.signedIn ? lockExtras(full) : full;
+    const reviewed = await runReview(image, context, usageKind(slot.usage));
+    const full = {
+      ...reviewed,
+      findings: reviewed.findings.map((f) => ({ ...f, change_prompt: changePrompt(f, reviewed.screen_profile, context) })),
+    };
+    // Before sign-up: the top five findings, no change prompts, the rest sealed.
+    const result = slot.usage.enforced && !slot.usage.signedIn ? lockForVisitor(full) : full;
     const res = NextResponse.json({ ...result, usage: slot.usage });
     if (slot.setCookie) res.headers.append("Set-Cookie", slot.setCookie);
     return res;

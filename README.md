@@ -2,7 +2,7 @@
 
 Expert UX judgment on any product screen: web, mobile, tablet or desktop. Upload one screenshot and Second Look runs every one of its 140 checks that applies, then shows the checks the screen fails, most serious first, each with why it matters, how to fix it and the check it comes from. It says "not sure" rather than guess, and declines images that aren't product screens. Before sign-in the top 5 findings are shown in full and the rest are locked; free Google sign-in unlocks them.
 
-**Status:** phase one. Live on Vercel as its own project. Two pages: the product page (`/`) and the demo (`/demo`), styled from [the design system](docs/6-design/design-system.md). The review calls Claude Opus 5.5 through OpenRouter and reviews through **The Five Loads Lens v1**, read from Notion at runtime. Free to use: one review without sign-in, then Google sign-in for a daily allowance.
+**Status:** phase one. Live on Vercel as its own project. Two pages: the product page (`/`) and the demo (`/demo`), styled from [the design system](docs/6-design/design-system.md). The review calls Claude Opus 5.5 through OpenRouter and reviews through **The Five Loads Lens v1**, read from Notion at runtime. One free review per person. Free Google sign-up unlocks that review's change prompts (a copyable prompt per finding) and the findings past the top 5; more reviews are coming with paid plans.
 
 ## Run it
 
@@ -17,7 +17,7 @@ Copy `.env.example` to `.env.local` and set:
 - `OPENROUTER_API_KEY`: the review model. Without it the page loads but every review returns "isn't connected to its review model yet".
 - `NOTION_TOKEN`: a Notion internal integration token, with the "Second Look knowledge base" page shared with that integration. Without it the review uses `kb/snapshot.json`.
 
-- `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`: turn on the usage limit (one free review, then Google sign-in) and the lock on findings past the top 5. Without all three, reviews are unlimited and every finding is shown. See `.env.example` for the optional daily limit and Redis store.
+- `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`: turn on the usage limit (one free review per person) and the lock on change prompts and on findings past the top 5. Without all three, reviews are unlimited and every finding and prompt is shown. See `.env.example` for the optional daily limit and Redis store.
 
 `npm run kb:pull` refreshes `kb/snapshot.json` from Notion. Commit it after a pull that changed it, so the fallback stays current.
 
@@ -52,7 +52,8 @@ The screenshot is held in memory for the request and never stored. Server logs c
 | `app/demo/actions.ts` | Google sign-in and sign-out (server actions) |
 | `app/api/review/route.ts` | Upload checks, usage limit, then the review |
 | `app/api/usage/route.ts` | The visitor's remaining reviews |
-| `app/api/unlock/route.ts`, `lib/unlock.ts` | Seal findings past the top 5; open them after sign-in |
+| `app/api/unlock/route.ts`, `lib/unlock.ts` | Seal findings and change prompts before sign-in; open them after |
+| `lib/changePrompt.ts` | Writes each finding's change prompt |
 | `auth.ts`, `lib/usage.ts` | Google sign-in (Auth.js) and the usage counts |
 | `app/globals.css` | Design system tokens and components |
 | `lib/review.ts` | Prompt, OpenRouter call, code checks |

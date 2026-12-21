@@ -121,6 +121,12 @@ Each step below is one prompt in the [prompt log](../../prompts/README.md). The 
 5. Findings past the top 5 are locked before sign-in (section 5a). The model timeout went to 110 s and the route's `maxDuration` to 120 s, for the longer answer.
 6. Tested against a mock: 5 shown plus 7 locked at 1280 and 390 px and at 200% text, unlock after sign-in, a tampered sealed text staying locked, 401 when not signed in, and everything shown when sign-in isn't configured. No review has run against the real model with 140 checks yet.
 
+#### Step 8: change prompts, one free review ([prompt 008](../../prompts/008-change-prompts-one-free-review.md))
+
+1. Each finding gets a **change prompt**: the fix written as a request to paste into an AI coding or design tool. `lib/changePrompt.ts` builds it in code from the finding, the screen profile and the context line, so it costs no model tokens. It says what to change, why, to keep the rest of the screen as it is, to check estimated values in the code or design file, and to report what changed.
+2. Prompts reach the browser only after Google sign-up, for the screen just reviewed; each has a Copy button with a status message.
+3. One free review per person. Sign-up gives no extra reviews; "More reviews are coming with paid plans" replaces the daily allowance.
+
 ## 3. The system at a glance
 
 ```mermaid
@@ -212,10 +218,10 @@ What happens during one review:
 With 140 checks, each review is estimated at about 7 to 15 US cents (about 6 to 13 rupees; not yet measured on a real review), and the link is public, so reviews are counted.
 
 - **No sign-in:** one free review per browser (a signed, HttpOnly `sl_visitor` cookie), and at most 3 free reviews per network address, so clearing cookies doesn't reset it while a shared office network still gets a few.
-- **Signed in with Google** (Auth.js, JWT sessions, no database): `SIGNED_IN_DAILY_LIMIT` reviews a day, 5 by default, counted per hashed email per UTC day.
+- **One free review per person, signed in or not.** Signing up with Google (Auth.js, JWT sessions, no database) gives no more reviews: it unlocks the change prompts, and the findings past the top 5, for the review just run. The free review is also counted per hashed Google account, so signing in on a new browser doesn't add one. More reviews are for paid plans, which aren't built; the page says "More reviews are coming with paid plans". (Until prompt 008, signed-in people got 5 reviews a day.)
 - The count is taken before the model is called and given back if the review fails, so a failed review costs the visitor nothing.
-- **Locked findings.** For a visitor who isn't signed in, `lockExtras()` (`lib/unlock.ts`) keeps the top 5 findings and seals the rest with AES-256-GCM (key derived from `AUTH_SECRET`, 2-hour expiry). The response carries `locked: { findings: [{ id, severity }], sealed }`, so the hidden text never reaches the browser. Sign up to unlock saves the result in the tab's `sessionStorage`, then signs in with Google. Back on `/demo`, signed in, the page posts the sealed text to `/api/unlock` (401 if not signed in, 503 if sign-in isn't configured, 410 if tampered or expired), shows every finding and clears the storage. The review isn't rerun and doesn't count against the daily allowance. `findings_unlocked` logs only the count.
-- When the limit is reached, `/api/review` answers 401 `sign_in_required` or 429 `daily_limit` without calling the model, and logs `review_limited`.
+- **Locked findings and change prompts.** For a visitor who isn't signed in, `lockForVisitor()` (`lib/unlock.ts`) sends the top 5 findings without their change prompts and the severities of the rest, and seals every finding with its prompt (AES-256-GCM, key derived from `AUTH_SECRET`, 2-hour expiry). Sign up to unlock saves the result in the tab's `sessionStorage`, then signs in with Google. Back on `/demo`, signed in, the page posts the sealed text to `/api/unlock` (401 if not signed in, 503 if sign-in isn't configured, 410 if tampered or expired) and shows every finding with its prompt. The review isn't rerun. `findings_unlocked` logs only the count.
+- When the free review is used, `/api/review` answers 402 `paid_required` without calling the model, and logs `review_limited`.
 - Counts live in Upstash Redis if its REST variables are set (they hold across server instances), otherwise in the cookie plus the server instance's memory. Keys hold only HMAC hashes, never an email or address.
 - **If `AUTH_SECRET`, `AUTH_GOOGLE_ID` or `AUTH_GOOGLE_SECRET` is missing, the limit is off** and reviews work as before. The `review_completed` log line records `allowance` as `off`, `free` or `signed_in`.
 
@@ -652,7 +658,7 @@ Every drop reason is counted in the log, which shows how often the model needs c
 | `NEXT_PUBLIC_AUDIT_EMAIL` | Optional | Shows "Request a human audit" in the footer. It's built into the page, so redeploy after changing it. |
 | `AUTH_SECRET` | For the limit | Signs sessions and the visitor cookie. Generate with `npx auth secret` or `openssl rand -base64 32`. |
 | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | For the limit | A Google OAuth web client. Redirect URI: `https://second-look-woad-six.vercel.app/api/auth/callback/google`. Without all three auth variables the limit is off. |
-| `SIGNED_IN_DAILY_LIMIT` | Optional | Reviews per signed-in person per day (default 5). |
+| `SIGNED_IN_DAILY_LIMIT` | Removed | No longer read (prompt 008): one free review per person. |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Optional | Upstash Redis, so counts hold across server instances. Also read as `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. |
 | `OPENROUTER_BASE_URL`, `NOTION_API_BASE` | Testing only | Point the app at the local mocks. |
 

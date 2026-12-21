@@ -29,6 +29,8 @@ export interface Finding {
   check: CheckInfo;
   /** The critique entry it draws on, if any. */
   entry: { id: string; issue: string } | null;
+  /** A prompt to paste into an AI tool to make the fix. Sent only after sign-in. */
+  change_prompt?: string;
 }
 
 export interface CheckInfo {
@@ -62,8 +64,8 @@ export interface ReviewResult {
   /** The visitor's allowance after this review (added by the route). */
   usage?: Usage;
   /**
-   * Findings past the first five, before sign-in: only their severities, and
-   * the full findings sealed for /api/unlock (see lib/unlock.ts).
+   * Before sign-in: the severities of findings past the first five, and every
+   * finding with its change prompt, sealed for /api/unlock (lib/unlock.ts).
    */
   locked?: { findings: { id: string; severity: Severity }[]; sealed: string };
 }
@@ -87,7 +89,7 @@ export type ReviewErrorCode =
   | "not_configured"
   | "server_error"
   | "sign_in_required"
-  | "daily_limit";
+  | "paid_required";
 
 export interface ReviewError {
   error: ReviewErrorCode;

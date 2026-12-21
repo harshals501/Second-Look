@@ -1,4 +1,5 @@
-// Findings past the first five are locked until the visitor signs in. The
+// Change prompts, and findings past the first five, are locked until the
+// visitor signs up. The
 // server holds no copy: it seals them (AES-256-GCM, keyed from AUTH_SECRET)
 // and hands the sealed text to the browser, which sends it back to
 // /api/unlock after Google sign-in. So the blur can't be lifted in dev tools,
@@ -34,13 +35,16 @@ export function unseal(sealed: string): Finding[] | null {
   }
 }
 
-/** Keep the first five findings; lock the rest behind sign-in. */
-export function lockExtras(result: ReviewResult): ReviewResult {
-  if (result.findings.length <= FREE_VISIBLE) return result;
+/**
+ * Before sign-in: show the first five findings without their change prompts,
+ * and seal every finding, prompts included, for /api/unlock after sign-in.
+ */
+export function lockForVisitor(result: ReviewResult): ReviewResult {
+  if (result.findings.length === 0) return result;
   const extra = result.findings.slice(FREE_VISIBLE);
   return {
     ...result,
-    findings: result.findings.slice(0, FREE_VISIBLE),
-    locked: { findings: extra.map((f) => ({ id: f.id, severity: f.severity })), sealed: seal(extra) },
+    findings: result.findings.slice(0, FREE_VISIBLE).map(({ change_prompt: _p, ...f }) => f),
+    locked: { findings: extra.map((f) => ({ id: f.id, severity: f.severity })), sealed: seal(result.findings) },
   };
 }

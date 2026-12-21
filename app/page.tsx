@@ -39,7 +39,7 @@ export default function ProductPage() {
             </p>
             <p className="free-note">
               <span className="dot" aria-hidden="true" />
-              <span>Free to use. Your first review needs no sign-in and shows the top 5 findings. Sign in free with Google to see every finding and get 5 reviews a day.</span>
+              <span>Your first review is free, needs no sign-in and shows the top 5 findings. Sign up free with Google to see every finding and copy a change prompt for each. More reviews are coming with paid plans.</span>
             </p>
             <div className="actions">
               <Link className="btn primary" href="/demo">
@@ -241,7 +241,7 @@ export default function ProductPage() {
 
       <footer className="wrap site-footer">
         <span>
-          <strong>Second Look</strong> · Free to use
+          <strong>Second Look</strong> · First review free
         </span>
         {auditEmail ? (
           <a href={`mailto:${auditEmail}?subject=${encodeURIComponent("Second Look: human audit request")}`}>
