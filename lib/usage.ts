@@ -153,6 +153,8 @@ async function usageFor(s: Subject): Promise<Usage> {
     ...s.keys.map(getCount),
   ]);
   const used = Math.max(s.cookieUsed, dbUsed, ...counts);
+  // A review done before signing in is counted on the person's row too.
+  if (s.email && used > dbUsed) await addReviewsUsed(s.email, used - dbUsed);
   const remaining = ipCount >= FREE_PER_IP ? 0 : Math.max(0, FREE_REVIEWS - used);
   return { enforced: true, signedIn: s.signedIn, name: s.name, remaining, limit: FREE_REVIEWS };
 }
