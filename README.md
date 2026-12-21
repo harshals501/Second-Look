@@ -38,6 +38,7 @@ The screenshot is held in memory for the request and never stored. Server logs c
 | `kb/entries.json` | Harshal's critique entries (empty until added) |
 | `lib/types.ts` | The review output contract (PRD v1, 5.4) |
 | `prompts/` | Numbered log of every build prompt and its result |
+| `docs/` | PRD, research, frameworks and the phase-one plan behind it all |
 
 ## Rules for this repo
 
