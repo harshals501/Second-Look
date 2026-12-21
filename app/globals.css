@@ -95,11 +95,6 @@ h2[tabindex="-1"]:focus-visible { outline: 3px solid var(--focus); }
 .help { font-size: 1rem; color: var(--ink-soft); margin: 0.5rem 0 0; }
 .field-error { color: var(--critical); font-weight: 600; margin: 0.5rem 0 0; }
 
-.preview-states { border: 1px dashed var(--line); border-radius: var(--radius); padding: 0.75rem 1rem 1rem; margin: 0 0 1.25rem; }
-.preview-states legend { font-weight: 600; padding: 0 0.25rem; }
-.radio-row { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.5rem; }
-.radio { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--target); cursor: pointer; }
-.radio input { width: 1.25rem; height: 1.25rem; margin: 0; }
 
 .actions, .card-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
@@ -173,3 +168,5 @@ h2[tabindex="-1"]:focus-visible { outline: 3px solid var(--focus); }
   .panel, .card { padding: 1.125rem; }
   .profile div { grid-template-columns: 1fr; gap: 0; }
 }
+
+.method-note { margin-top: 1.5rem; }

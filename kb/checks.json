@@ -1,0 +1,566 @@
+{
+  "framework": "The Five Loads Lens",
+  "version": "1",
+  "updated": "2026-12-21",
+  "notes": "Checks 1-15 come from the senior living critique guide (Dec 16, 2026). Checks 16-27 cover what the framework adds beyond them (framework doc section 3). Role mapping for 1-15 is from PRD v1 section 4.4; checks 3 and 5 always apply; operator is treated like care staff and checks 16-27 apply to every role (both inference, to confirm).",
+  "not_judgeable_from_screenshot": [
+    "Alt text (WCAG 1.1.1)",
+    "Code structure (1.3.1)",
+    "Keyboard use (2.1.1)",
+    "Focus visible (2.4.7, 2.4.11)",
+    "Reflow (1.4.10)",
+    "Text spacing (1.4.12)",
+    "Name and role (4.1.2)",
+    "Text resize to 200% (1.4.4)"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "number": 1,
+      "name": "Touch targets",
+      "look_for": "At least 24 by 24 CSS px; aim for 44 by 44 on key actions like Call, Confirm, SOS",
+      "layers": {
+        "wcag": "2.5.8",
+        "heuristic": null,
+        "principle": "White space",
+        "load": "motor"
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 2.5.8, 2.5.5",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C02",
+      "number": 2,
+      "name": "Spacing between targets",
+      "look_for": "Tightly clustered tap targets cause wrong taps for people with reduced dexterity",
+      "layers": {
+        "wcag": "2.5.8",
+        "heuristic": null,
+        "principle": "Proximity",
+        "load": "motor"
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver"
+      ],
+      "source": "NN/g; W3C older users",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C03",
+      "number": 3,
+      "name": "Text contrast",
+      "look_for": "Body text at least 4.5:1, large text 3:1; older eyes lose contrast sensitivity",
+      "layers": {
+        "wcag": "1.4.3",
+        "heuristic": null,
+        "principle": "Contrast",
+        "load": "visual"
+      },
+      "judgeable": "yes_estimated",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.4.3; W3C older users",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C04",
+      "number": 4,
+      "name": "Text size",
+      "look_for": "Readable default text size (only the default size can be judged from a screenshot, not 200% resize)",
+      "layers": {
+        "wcag": "1.4.4",
+        "heuristic": null,
+        "principle": "Visual hierarchy and scale",
+        "load": "visual"
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver"
+      ],
+      "source": "WCAG 1.4.4; NN/g",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C05",
+      "number": 5,
+      "name": "Colour is never the only signal",
+      "look_for": "Alert severity, vitals out of range and task status also use text, icon or shape",
+      "layers": {
+        "wcag": "1.4.1",
+        "heuristic": "1",
+        "principle": "Similarity",
+        "load": "visual"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.4.1",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C06",
+      "number": 6,
+      "name": "Alert priority is unmistakable",
+      "look_for": "Critical, warning and info alerts look different; few alerts reach the top tier",
+      "layers": {
+        "wcag": "1.4.1",
+        "heuristic": "1, 8",
+        "principle": "Visual hierarchy, contrast",
+        "load": "mental"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Lewandowska 2020",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C07",
+      "number": 7,
+      "name": "One clear next action per alert",
+      "look_for": "Each alert says what happened, to whom, when, and the one thing to do now",
+      "layers": {
+        "wcag": null,
+        "heuristic": "8",
+        "principle": "Visual hierarchy",
+        "load": "intellectual"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Critique guide (inference from check 6); NN/g",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C08",
+      "number": 8,
+      "name": "Caregiver and older adult both served",
+      "look_for": "The screen shows who did what (took meds, acknowledged an alert) so handoffs don't drop",
+      "layers": {
+        "wcag": null,
+        "heuristic": "1",
+        "principle": null,
+        "load": "memory"
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "AARP AgeTech Collaborative",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C09",
+      "number": 9,
+      "name": "No re-typing across tools",
+      "look_for": "Information already given isn't asked for again",
+      "layers": {
+        "wcag": "3.3.7",
+        "heuristic": "7",
+        "principle": null,
+        "load": "memory, motor"
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 3.3.7; LeadingAge CTO Hotline",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C10",
+      "number": 10,
+      "name": "Errors are easy to see and fix",
+      "look_for": "A plain message says what went wrong and how to fix it; forms accept common formats",
+      "layers": {
+        "wcag": "3.3.1, 3.3.3",
+        "heuristic": "9, 5",
+        "principle": null,
+        "load": "mental"
+      },
+      "judgeable": "yes_if_shown",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver"
+      ],
+      "source": "WCAG 3.3.1, 3.3.3; NN/g",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C11",
+      "number": 11,
+      "name": "Low memory load",
+      "look_for": "Steps and options stay visible; no hidden menus, no codes to remember from another screen",
+      "layers": {
+        "wcag": "3.3.8",
+        "heuristic": "6",
+        "principle": null,
+        "load": "memory"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver"
+      ],
+      "source": "W3C older users; WCAG 3.3.8; NN/g",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C12",
+      "number": 12,
+      "name": "Stable, consistent navigation",
+      "look_for": "Key steps stay in the same place; the same thing looks and works the same way",
+      "layers": {
+        "wcag": "3.2.3",
+        "heuristic": "4",
+        "principle": "Harmony and consistency",
+        "load": "memory"
+      },
+      "judgeable": "barely",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver"
+      ],
+      "source": "NN/g",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C13",
+      "number": 13,
+      "name": "Enough time",
+      "look_for": "No visible time-outs that lose work; user can extend or turn off limits",
+      "layers": {
+        "wcag": "2.2.1",
+        "heuristic": "3",
+        "principle": null,
+        "load": "mental"
+      },
+      "judgeable": "only_if_timer_shows",
+      "user_roles": [
+        "older_adult",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 2.2.1",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C14",
+      "number": 14,
+      "name": "Consent the person understands and can change",
+      "look_for": "Plain words on what is monitored and who sees it; easy to change later",
+      "layers": {
+        "wcag": null,
+        "heuristic": "2, 3",
+        "principle": null,
+        "load": "intellectual, mental"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver"
+      ],
+      "source": "Sun et al. 2024",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C15",
+      "number": 15,
+      "name": "Builds confidence, not blame",
+      "look_for": "Reassuring copy, undo and visible help; no blaming or alarming language",
+      "layers": {
+        "wcag": null,
+        "heuristic": "9, 10",
+        "principle": null,
+        "load": "mental"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver"
+      ],
+      "source": "NN/g",
+      "added_by": "critique guide"
+    },
+    {
+      "id": "C16",
+      "number": 16,
+      "name": "Non-text contrast",
+      "look_for": "Icons, input borders and toggle states at least 3:1 against their background",
+      "layers": {
+        "wcag": "1.4.11",
+        "heuristic": null,
+        "principle": "Contrast",
+        "load": "visual"
+      },
+      "judgeable": "yes_estimated",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.4.11",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C17",
+      "number": 17,
+      "name": "Clear labels and headings",
+      "look_for": "Inputs have visible labels (not placeholder only); headings and tabs say what they are",
+      "layers": {
+        "wcag": "3.3.2, 2.4.6",
+        "heuristic": "6",
+        "principle": null,
+        "load": "memory"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 3.3.2, 2.4.6",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C18",
+      "number": 18,
+      "name": "Instructions don't rely on colour, shape or position alone",
+      "look_for": "No instructions like \"tap the green button\" or \"use the button on the right\"",
+      "layers": {
+        "wcag": "1.3.3",
+        "heuristic": null,
+        "principle": null,
+        "load": "intellectual"
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.3.3",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C19",
+      "number": 19,
+      "name": "The user's words, not system words",
+      "look_for": "Plain language and real-world terms instead of jargon, codes or raw metrics",
+      "layers": {
+        "wcag": null,
+        "heuristic": "2",
+        "principle": null,
+        "load": "intellectual"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen heuristic 2",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C20",
+      "number": 20,
+      "name": "Error prevention",
+      "look_for": "The design stops slips before they happen (AM/PM mix-ups, destructive actions next to safe ones)",
+      "layers": {
+        "wcag": null,
+        "heuristic": "5",
+        "principle": null,
+        "load": "mental"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen heuristic 5",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C21",
+      "number": 21,
+      "name": "Efficiency for frequent users",
+      "look_for": "Shortcuts and bulk actions for staff who repeat the task many times a shift",
+      "layers": {
+        "wcag": null,
+        "heuristic": "7",
+        "principle": null,
+        "load": "motor"
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen heuristic 7",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C22",
+      "number": 22,
+      "name": "Help is easy to find",
+      "look_for": "A visible way to get help or call support from the screen",
+      "layers": {
+        "wcag": null,
+        "heuristic": "10",
+        "principle": null,
+        "load": "mental"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen heuristic 10",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C23",
+      "number": 23,
+      "name": "Alignment and grouping",
+      "look_for": "Elements line up on a clear grid; related items sit together and groups are clearly enclosed",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": "Alignment, proximity, common region",
+        "load": "visual"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g principles of visual design",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C24",
+      "number": 24,
+      "name": "Balance and focus on the task",
+      "look_for": "Visual weight doesn't pull the eye off the task; only what matters now is shown",
+      "layers": {
+        "wcag": null,
+        "heuristic": "8",
+        "principle": "Balance, visual hierarchy",
+        "load": "visual"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g principles of visual design; Nielsen heuristic 8",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C25",
+      "number": 25,
+      "name": "White space",
+      "look_for": "Enough room to breathe and to tap; dense layouts are broken up",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": "White space",
+        "load": "visual"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g principles of visual design",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C26",
+      "number": 26,
+      "name": "Figure and ground",
+      "look_for": "Content stands clearly apart from the background (no text over busy photos)",
+      "layers": {
+        "wcag": "1.4.3",
+        "heuristic": null,
+        "principle": "Figure and ground",
+        "load": "visual"
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g principles of visual design",
+      "added_by": "Five Loads Lens v1"
+    },
+    {
+      "id": "C27",
+      "number": 27,
+      "name": "Low-effort gestures",
+      "look_for": "Key actions don't need swipes, long-press, drag or precise movement",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": "motor"
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Second Look load model (motor load)",
+      "added_by": "Five Loads Lens v1"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import FindingCard from "./FindingCard";
+import { FRAMEWORK_NAME, FRAMEWORK_VERSION, NOT_JUDGEABLE } from "@/lib/framework";
 import {
   ACCEPTED_TYPES,
   MAX_CONTEXT_CHARS,
@@ -17,16 +18,6 @@ type State =
   | { kind: "result"; result: ReviewResult }
   | { kind: "error"; error: ReviewError };
 
-// Draft-one only: lets anyone reviewing the build step through every state
-// while the review logic is a placeholder. Remove when the real review lands.
-const PREVIEW_STATES = [
-  { value: "result", label: "Findings" },
-  { value: "not_sure", label: "Not sure" },
-  { value: "off_topic", label: "Off-topic screen" },
-  { value: "error", label: "Server error" },
-  { value: "rate_limited", label: "Rate limited" },
-];
-
 export default function ReviewTool() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -34,7 +25,6 @@ export default function ReviewTool() {
   const [context, setContext] = useState("");
   const [dragging, setDragging] = useState(false);
   const [state, setState] = useState<State>({ kind: "empty" });
-  const [scenario, setScenario] = useState("result");
 
   const inputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLHeadingElement>(null);
@@ -78,9 +68,8 @@ export default function ReviewTool() {
     }
     setState({ kind: "reviewing" });
     const body = new FormData();
-    body.append("image", file);
+    body.append("image", await scaleForReview(file));
     body.append("context", context);
-    body.append("scenario", scenario);
     try {
       const res = await fetch("/api/review", { method: "POST", body });
       const data = await res.json();
@@ -167,25 +156,6 @@ export default function ReviewTool() {
             One line on who uses it and when. {context.length} of {MAX_CONTEXT_CHARS} characters.
           </p>
         </div>
-
-        <fieldset className="preview-states">
-          <legend>Draft preview: which state to show</legend>
-          <p className="help">The review logic is a placeholder, so pick the outcome to see.</p>
-          <div className="radio-row">
-            {PREVIEW_STATES.map((s) => (
-              <label key={s.value} className="radio">
-                <input
-                  type="radio"
-                  name="scenario"
-                  value={s.value}
-                  checked={scenario === s.value}
-                  onChange={() => setScenario(s.value)}
-                />
-                {s.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
 
         <div className="actions">
           <button type="submit" className="button button-primary" disabled={busy} aria-disabled={busy}>
@@ -282,7 +252,14 @@ function Result({ result, headingRef }: { result: ReviewResult; headingRef: Reac
           <h3 className="findings-title">
             {result.findings.length} {result.findings.length === 1 ? "finding" : "findings"}, most serious first
           </h3>
-          {visible.length === 0 ? (
+          {result.findings.length === 0 ? (
+            <div className="panel notice">
+              <p>
+                No issues Second Look is confident about on this screen. That isn't a pass: it only means nothing stood out
+                clearly from one screenshot.
+              </p>
+            </div>
+          ) : visible.length === 0 ? (
             <p className="help">You dismissed every finding.</p>
           ) : (
             <ol className="findings">
@@ -295,8 +272,34 @@ function Result({ result, headingRef }: { result: ReviewResult; headingRef: Reac
           )}
         </>
       )}
+      <p className="help method-note">
+        Reviewed through {FRAMEWORK_NAME} v{FRAMEWORK_VERSION} by {result.model}. One screenshot can't show some things, so
+        Second Look never checks them: {NOT_JUDGEABLE.join("; ")}.
+      </p>
     </div>
   );
+}
+
+// Claude reads screenshots best at native size up to 2576 px on the long edge.
+// Larger images are scaled down here so the upload stays small.
+const MAX_EDGE = 2576;
+
+async function scaleForReview(file: File): Promise<Blob> {
+  try {
+    const bitmap = await createImageBitmap(file);
+    const longEdge = Math.max(bitmap.width, bitmap.height);
+    if (longEdge <= MAX_EDGE) return file;
+    const scale = MAX_EDGE / longEdge;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const type = file.type === "image/png" ? "image/png" : "image/jpeg";
+    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, type, 0.92));
+    return blob && blob.size <= MAX_FILE_BYTES ? blob : file;
+  } catch {
+    return file;
+  }
 }
 
 function PlaceholderNote() {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { FRAMEWORK_IS_PLACEHOLDER, FRAMEWORK_NAME, getCheck } from "@/lib/framework";
+import { FRAMEWORK_NAME, getCheck, getEntry } from "@/lib/framework";
 import type { Finding } from "@/lib/types";
 
 const SEVERITY = {
@@ -21,6 +21,7 @@ export default function FindingCard({ finding, index, onDismiss }: { finding: Fi
   const titleId = useId();
   const sev = SEVERITY[finding.severity];
   const check = getCheck(finding.check_id);
+  const entry = finding.entry_id ? getEntry(finding.entry_id) : undefined;
 
   return (
     <article className={`card card-${finding.severity}`} aria-labelledby={titleId}>
@@ -54,19 +55,17 @@ export default function FindingCard({ finding, index, onDismiss }: { finding: Fi
       </button>
       <div id={sourceId} className="source" hidden={!showSource}>
         {check ? (
-          <p>
-            <strong>
-              Check {check.number}: {check.name}.
-            </strong>{" "}
-            {check.look_for}. Based on {check.source}.
-          </p>
+          <>
+            <p>
+              <strong>
+                {FRAMEWORK_NAME}, check {check.number}: {check.name}.
+              </strong>{" "}
+              {check.look_for}.
+            </p>
+            <p>Built on: {basis(check).join(" · ")}. Source: {check.source}.</p>
+          </>
         ) : null}
-        <p>
-          {finding.entry_id ? `Critique entry ${finding.entry_id}.` : "No critique entry yet; this rests on the check alone."}
-        </p>
-        {FRAMEWORK_IS_PLACEHOLDER ? (
-          <p className="help">Framework: {FRAMEWORK_NAME}. These checks are provisional.</p>
-        ) : null}
+        <p>{entry ? `Draws on critique entry ${entry.id}: ${entry.issue}` : "No critique entry yet; this rests on the check alone."}</p>
       </div>
 
       <div className="card-actions" role="group" aria-label={`Feedback on finding ${index}`}>
@@ -97,4 +96,14 @@ export default function FindingCard({ finding, index, onDismiss }: { finding: Fi
       ) : null}
     </article>
   );
+}
+
+function basis(check: NonNullable<ReturnType<typeof getCheck>>): string[] {
+  const { wcag, heuristic, principle, load } = check.layers;
+  return [
+    wcag && `WCAG ${wcag}`,
+    heuristic && `Nielsen heuristic ${heuristic}`,
+    principle && `design principle: ${principle.toLowerCase()}`,
+    `${load} load`,
+  ].filter(Boolean) as string[];
 }

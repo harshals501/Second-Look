@@ -1,9 +1,29 @@
 import { NextResponse } from "next/server";
-import { runReview, SCENARIOS, type Scenario } from "@/lib/review-placeholder";
+import { ReviewFailure, runReview } from "@/lib/review";
 import { ACCEPTED_TYPES, MAX_CONTEXT_CHARS, MAX_FILE_BYTES, type ReviewError } from "@/lib/types";
+
+// Opus with an image usually answers well inside this; Vercel Hobby allows 60 s.
+export const maxDuration = 60;
+
+// Best-effort limit per server instance. The real limit is a Vercel WAF rule
+// set at deploy time (PRD 4.6); this only stops one tab hammering the route.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 8;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > MAX_PER_WINDOW;
+}
 
 // The image lives in memory for this request only and is never stored.
 export async function POST(req: Request) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (rateLimited(ip)) return fail(429, "rate_limited", "Too many reviews in a short time. Wait a few minutes and try again.");
+
   let form: FormData;
   try {
     form = await req.formData();
@@ -13,7 +33,6 @@ export async function POST(req: Request) {
 
   const image = form.get("image");
   const context = String(form.get("context") ?? "").trim();
-  const scenarioRaw = String(form.get("scenario") ?? "result");
 
   if (!(image instanceof Blob) || image.size === 0) return fail(400, "no_file", "Add a screenshot to review.");
   if (!(ACCEPTED_TYPES as readonly string[]).includes(image.type))
@@ -22,17 +41,19 @@ export async function POST(req: Request) {
   if (context.length > MAX_CONTEXT_CHARS)
     return fail(400, "context_too_long", `Keep the context to ${MAX_CONTEXT_CHARS} characters.`);
 
-  // Draft-one preview only: lets the UI show the error and rate-limit states.
-  if (scenarioRaw === "rate_limited") return fail(429, "rate_limited", "Too many reviews in a short time. Wait a minute and try again.");
-  if (scenarioRaw === "error") return fail(500, "server_error", "Something went wrong on our side. Your screenshot wasn't stored. Try again.");
-
-  const scenario: Scenario = (SCENARIOS as string[]).includes(scenarioRaw) ? (scenarioRaw as Scenario) : "result";
-
   try {
-    const result = await runReview(image, context, scenario);
-    return NextResponse.json(result);
-  } catch {
-    return fail(500, "server_error", "Something went wrong on our side. Your screenshot wasn't stored. Try again.");
+    return NextResponse.json(await runReview(image, context));
+  } catch (err) {
+    console.log(JSON.stringify({ event: "review_failed", error_type: err instanceof ReviewFailure ? err.code : "server_error" }));
+    if (err instanceof ReviewFailure) {
+      if (err.code === "not_configured")
+        return fail(503, "not_configured", "Second Look isn't connected to its review model yet. Nothing was stored.");
+      if (err.code === "declined")
+        return fail(422, "declined", "Second Look couldn't review this screenshot. Try a different one. Nothing was stored.");
+      if (err.code === "incomplete")
+        return fail(502, "incomplete", "The review didn't finish. Try again. Nothing was stored.");
+    }
+    return fail(502, "server_error", "Something went wrong on our side. Your screenshot wasn't stored. Try again.");
   }
 }
 

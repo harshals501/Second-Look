@@ -28,7 +28,9 @@ export interface ReviewResult {
   screen_profile: ScreenProfile | null;
   not_sure: { flag: boolean; reason: string | null };
   findings: Finding[];
-  /** True while the review logic is a placeholder. The UI shows a banner. */
+  /** The model that served this review. */
+  model: string;
+  /** True only for fixed sample output. Real reviews are false. */
   placeholder: boolean;
 }
 
@@ -38,6 +40,9 @@ export type ReviewErrorCode =
   | "no_file"
   | "context_too_long"
   | "rate_limited"
+  | "declined"
+  | "incomplete"
+  | "not_configured"
   | "server_error";
 
 export interface ReviewError {
