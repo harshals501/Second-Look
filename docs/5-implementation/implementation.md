@@ -152,6 +152,13 @@ Each step below is one prompt in the [prompt log](../../prompts/README.md). The 
 6. `GET /api/health` creates the table if needed and answers `{database, sign_in}`: ready, not configured or error. It shows no rows.
 7. A short privacy line beside the sign-up button, on the demo and on the product page says exactly what is kept.
 
+#### Step 12: the product side ([prompt 014](../../prompts/014-product-side-after-sign-in.md))
+
+1. `/` is the marketing side, with a Sign in button in the top bar (Open app when signed in).
+2. `/app` (`app/app/page.tsx`) is the product side for signed-in people: `AppSidebar` on the left (New review, links, free plan and reviews used, initials, name, Sign out) and the review workspace (`DemoApp` with `inApp`) in the centre.
+3. Sign-in lands on `/app`; a signed-in `/demo` goes to `/app`; a signed-out `/app` goes to `/demo`; sign-out goes to `/`.
+4. The workspace tells the sidebar about allowance changes through a window event, and the sidebar's New review clears the workspace the same way.
+
 ## 3. The system at a glance
 
 ```mermaid

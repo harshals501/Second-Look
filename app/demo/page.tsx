@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { authConfigured } from "@/auth";
+import { redirect } from "next/navigation";
+import { auth, authConfigured } from "@/auth";
 // Read sign-in setup per request, so it always matches the environment.
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,11 @@ export const metadata: Metadata = {
   description: "Upload one screenshot of any screen and get the five most serious UX problems. Your first review is free.",
 };
 
-export default function DemoPage() {
+export default async function DemoPage() {
+  // Signed in: the product, not the marketing side.
+  if (authConfigured) {
+    const session = await auth().catch(() => null);
+    if (session?.user?.email) redirect("/app");
+  }
   return <DemoApp signIn={signInWithGoogle} signOut={signOutOfSecondLook} authReady={authConfigured} />;
 }

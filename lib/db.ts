@@ -82,7 +82,12 @@ export async function dbStatus(): Promise<"not_configured" | "ready" | "error"> 
   if (!sql) return "not_configured";
   try {
     await ensureTable();
-    await sql`SELECT 1 FROM users LIMIT 1`;
+    const rows = (await sql`SELECT count(*)::int AS users, count(*) FILTER (WHERE reviews_used > 0)::int AS reviewed FROM users`) as {
+      users: number;
+      reviewed: number;
+    }[];
+    // Counts only, in the server log: no names or emails.
+    console.log(JSON.stringify({ event: "db_health", users: rows[0]?.users ?? 0, reviewed: rows[0]?.reviewed ?? 0 }));
     return "ready";
   } catch (e) {
     console.error(JSON.stringify({ event: "db_error", message: e instanceof Error ? e.message : "unknown" }));

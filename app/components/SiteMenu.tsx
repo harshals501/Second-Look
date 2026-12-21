@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 export type Page = "product" | "demo";
 
@@ -13,7 +13,16 @@ const ITEMS = [
 ] as const;
 
 /** The shared header: wordmark, one contextual link and the Menu popover. */
-export default function SiteHeader({ current, contextLink }: { current: Page; contextLink?: { href: string; label: string } }) {
+export default function SiteHeader({
+  current,
+  contextLink,
+  action,
+}: {
+  current: Page;
+  contextLink?: { href: string; label: string };
+  /** Sign in, or Open app when signed in. */
+  action?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -50,6 +59,7 @@ export default function SiteHeader({ current, contextLink }: { current: Page; co
             {contextLink.label}
           </Link>
         ) : null}
+        {action}
         <div className="menu-wrap" ref={wrapRef}>
           <button
             ref={buttonRef}

@@ -26,14 +26,22 @@ function lockedCount(r: ReviewResult): number {
   return r.locked?.findings.length ?? 0;
 }
 
+// Signed-in pages listen for these: the sidebar shows the latest allowance,
+// and its New review button empties the workspace.
+export const USAGE_EVENT = "sl-usage";
+export const NEW_REVIEW_EVENT = "sl-new-review";
+
 export default function DemoApp({
   signIn,
   signOut,
   authReady,
+  inApp = false,
 }: {
   signIn: () => Promise<void>;
   signOut: () => Promise<void>;
   authReady: boolean;
+  /** Inside the signed-in app shell: no site header, the sidebar shows the account. */
+  inApp?: boolean;
 }) {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -102,6 +110,24 @@ export default function DemoApp({
       })
       .catch(() => setUnlockNote("We couldn't reach Second Look to unlock the change prompts."));
   }, [usage?.signedIn]);
+
+  useEffect(() => {
+    if (usage) window.dispatchEvent(new CustomEvent(USAGE_EVENT, { detail: usage }));
+  }, [usage]);
+
+  useEffect(() => {
+    function reset() {
+      setState(null);
+      setDialogOpen(false);
+      setUnlockNote(null);
+      setFile(null);
+      setContext("");
+      setFileError(null);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+    window.addEventListener(NEW_REVIEW_EVENT, reset);
+    return () => window.removeEventListener(NEW_REVIEW_EVENT, reset);
+  }, []);
 
   useEffect(() => {
     if (!file) return setPreviewUrl(null);
@@ -202,19 +228,29 @@ export default function DemoApp({
   ) : null;
 
   return (
-    <div className={`app${started && !mobile ? " review-started" : ""}`}>
+    <div className={`app${inApp ? " in-app" : ""}${started && !mobile ? " review-started" : ""}`}>
       <section className="control" aria-labelledby="demo-title">
-        <SiteHeader current="demo" contextLink={{ href: "/", label: "Product page" }} />
+        {inApp ? null : <SiteHeader current="demo" contextLink={{ href: "/", label: "Product page" }} />}
 
         <main id="main">
-          <p className="eyebrow">Try the demo</p>
-          <h1 id="demo-title">Review one screen.</h1>
-          <p className="intro">
-            Upload a screenshot of any web or mobile screen. Second Look runs its must-have expert checks across The
-            Friction Map and shows the five most serious problems.
-          </p>
-
-          <Allowance usage={usage} signIn={signIn} signOut={signOut} />
+          {inApp ? (
+            <>
+              <h1 id="demo-title" tabIndex={-1}>
+                New review
+              </h1>
+              <p className="intro">One screenshot. The five most serious problems, each with a change prompt.</p>
+            </>
+          ) : (
+            <>
+              <p className="eyebrow">Try the demo</p>
+              <h1 id="demo-title">Review one screen.</h1>
+              <p className="intro">
+                Upload a screenshot of any web or mobile screen. Second Look runs its must-have expert checks across The
+                Friction Map and shows the five most serious problems.
+              </p>
+              <Allowance usage={usage} signIn={signIn} signOut={signOut} />
+            </>
+          )}
 
           <form onSubmit={submit} noValidate aria-label="Review a screenshot">
             <div

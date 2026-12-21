@@ -1,5 +1,10 @@
 import Link from "next/link";
 import SiteHeader from "./components/SiteMenu";
+import { auth, authConfigured } from "@/auth";
+import { signInWithGoogle } from "./demo/actions";
+
+// Reads the session, so the top bar shows Sign in or Open app.
+export const dynamic = "force-dynamic";
 
 // The Friction Map: how the Second Look brain reads a screen.
 const STEPS = [
@@ -10,25 +15,32 @@ const STEPS = [
   { n: "05", name: "Reach", q: "Easy to tap?" },
 ];
 
-const FLOW = [
-  { n: "01", icon: "↑", title: "Upload a screenshot" },
-  { n: "02", icon: "◎", title: "The brain reads it" },
-  { n: "03", icon: "✓", title: "Get the five fixes" },
-];
-
 const BRAIN = [
   { big: "14 years", note: "of UX judgment" },
   { big: "140+", note: "expert checks" },
   { big: "~1 min", note: "per review" },
 ];
 
-export default function ProductPage() {
+export default async function ProductPage() {
   const auditEmail = process.env.NEXT_PUBLIC_AUDIT_EMAIL;
+  const session = authConfigured ? await auth().catch(() => null) : null;
+  const signedIn = Boolean(session?.user?.email);
+  const action = !authConfigured ? null : signedIn ? (
+    <Link className="btn primary btn-small" href="/app">
+      Open app
+    </Link>
+  ) : (
+    <form action={signInWithGoogle}>
+      <button type="submit" className="btn primary btn-small">
+        Sign in
+      </button>
+    </form>
+  );
 
   return (
     <>
       <div className="wrap">
-        <SiteHeader current="product" contextLink={{ href: "/demo", label: "Open demo ↗" }} />
+        <SiteHeader current="product" contextLink={{ href: "/demo", label: "Open demo ↗" }} action={action} />
       </div>
 
       <main id="main">
@@ -93,26 +105,47 @@ export default function ProductPage() {
 
         <section className="section tint" id="how" aria-labelledby="how-title">
           <div className="wrap">
-            <p className="kicker">How it works</p>
-            <h2 id="how-title">Three steps.</h2>
-            <ol className="flow">
-              {FLOW.map((f) => (
-                <li key={f.n}>
-                  <span className="flow-icon" aria-hidden="true">
-                    {f.icon}
-                  </span>
-                  <span className="flow-num">{f.n}</span>
-                  <h3>{f.title}</h3>
-                </li>
-              ))}
+            <div className="section-head">
+              <div>
+                <p className="kicker">How it works</p>
+                <h2 id="how-title">Small input. Useful judgment.</h2>
+              </div>
+              <p className="section-intro">
+                No audit theatre. Just a focused read of the moment your user is trying to get through.
+              </p>
+            </div>
+            <ol className="steps">
+              <li className="step">
+                <span className="step-num">01 / Upload</span>
+                <h3>Upload a screenshot</h3>
+                <p>One screen at a time. Add a line of context if it helps Second Look see the moment.</p>
+                <div className="arrow" aria-hidden="true">↘</div>
+              </li>
+              <li className="step">
+                <span className="step-num">02 / Review</span>
+                <h3>The brain reads it</h3>
+                <p>14 years of UX experience and 140-plus expert checks walk your screen along The Friction Map.</p>
+                <div className="arrow" aria-hidden="true">↘</div>
+              </li>
+              <li className="step">
+                <span className="step-num">03 / Return</span>
+                <h3>Get the next moves</h3>
+                <p>The five most serious problems, with the reason and a practical fix for each.</p>
+                <div className="arrow" aria-hidden="true">↗</div>
+              </li>
             </ol>
           </div>
         </section>
 
         <section className="section" id="friction-map" aria-labelledby="map-title">
           <div className="wrap">
-            <p className="kicker">How the brain reads a screen</p>
-            <h2 id="map-title">The Friction Map.</h2>
+            <div className="section-head">
+              <div>
+                <p className="kicker">How the Second Look brain works</p>
+                <h2 id="map-title">The Friction Map.</h2>
+              </div>
+              <p className="section-intro">We find every spot where your screen makes people work too hard.</p>
+            </div>
             <ol className="loads">
               {STEPS.map((l) => (
                 <li className="load" key={l.n}>
