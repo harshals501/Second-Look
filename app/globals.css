@@ -1854,3 +1854,110 @@ label.btn {
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   color: var(--ink);
 }
+
+/* Product page, simplified: short visual rows, no paragraphs. */
+#how h2,
+#friction-map h2 {
+  margin-bottom: 2rem;
+}
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.875rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: flow;
+}
+.flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.25rem 1.375rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+.flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  font-size: 1.25rem;
+  color: var(--blue-2);
+  background: var(--white);
+  border-radius: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+}
+.flow-icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--mint);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.flow li:nth-child(2) .flow-icon {
+  background: var(--lavender);
+}
+.flow li:nth-child(3) .flow-icon {
+  background: var(--sky);
+}
+.flow-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--blue-2);
+}
+.flow h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+#friction-map .layers.brain {
+  margin-top: 1.25rem;
+}
+@media (max-width: 850px) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+  .flow li:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 2.1rem;
+    top: auto;
+    bottom: -0.95rem;
+    transform: none;
+  }
+}
+@media (max-width: 800px) {
+  #friction-map .load {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+  }
+  #friction-map .load-icon {
+    margin: 0;
+  }
+  #friction-map .load::after {
+    display: none;
+  }
+  #friction-map .load h3 {
+    margin: 0;
+  }
+  #friction-map .layers.brain {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
