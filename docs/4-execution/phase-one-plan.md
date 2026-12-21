@@ -95,7 +95,7 @@ Tested against local mocks of OpenRouter and the Notion API. **No real review ha
 
 ### 6a. Revamp to the design system (done Dec 21, prompt 006)
 
-- Product page at `/`, demo at `/demo`, shared Menu, copy broadened to any screen.
+- Product page at `/`, demo at `/demo`, shared Menu, copy kept to senior living screens.
 - Usage limit: one free review, then Google sign-in. Harshal adds `AUTH_SECRET`, `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` in Vercel to turn it on.
 
 ### 7. After launch

@@ -7,9 +7,6 @@ export type Severity = "critical" | "major" | "minor";
 export type Confidence = "high" | "medium" | "low";
 
 export interface ScreenProfile {
-  /** Who uses the screen, in plain words. */
-  audience: string;
-  /** Care roles, when the screen is for older adults or their carers; else empty. */
   user_roles: UserRole[];
   device: string;
   task_moment: string;

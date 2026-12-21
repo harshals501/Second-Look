@@ -21,13 +21,10 @@ const api = () => process.env.OPENROUTER_BASE_URL || "https://openrouter.ai/api/
 
 export function outputSchema(checkIds: [string, ...string[]]) {
   return z.object({
-    in_scope: z.boolean().describe("True if the image is a screenshot of a digital product screen."),
-    scope_reason: z.string().describe("One short sentence on why the image is or isn't a product screen."),
+    in_scope: z.boolean().describe("True only if the screen is used by older adults, their family caregivers or care staff."),
+    scope_reason: z.string().describe("One short sentence on why the screen is or isn't senior living."),
     screen_profile: z.object({
-      audience: z.string().describe("Who uses this screen, in plain words, under 8 words"),
-      user_roles: z
-        .array(z.enum(["older_adult", "family_caregiver", "care_staff", "operator"]))
-        .describe("Care roles, only if the screen is used by older adults, their family caregivers or care staff; otherwise empty"),
+      user_roles: z.array(z.enum(["older_adult", "family_caregiver", "care_staff", "operator"])),
       device: z.string().describe("Mobile, tablet or web"),
       task_moment: z.string().describe("Who is using it, doing what, in what moment, in under 15 words"),
     }),
@@ -71,12 +68,12 @@ export function jsonSchemaFor(schema: z.ZodType): Record<string, unknown> {
 // ---------- Prompt (the stable part is cached) ----------
 
 export function systemRules(kb: KnowledgeBase): string {
-  return `You are Second Look, an expert UX reviewer for product screens of any kind: web, mobile, tablet, desktop apps and kiosks. Your deepest expertise is screens used by older adults, their family caregivers and care staff, and you bring that lens whenever those people are the users. You review one screenshot through ${FRAMEWORK_NAME} v${FRAMEWORK_VERSION}, Second Look's own framework. Its four layers, in order: WCAG 2.2 AA (only what a screenshot can show), Nielsen's 10 usability heuristics, universal design principles, and the five loads (visual, intellectual, mental, memory, motor).
+  return `You are Second Look, an expert UX reviewer for senior living healthcare screens. You review one screenshot through ${FRAMEWORK_NAME} v${FRAMEWORK_VERSION}, Second Look's own framework. Its four layers, in order: WCAG 2.2 AA (only what a screenshot can show), Nielsen's 10 usability heuristics, universal design principles, and the five loads (visual, intellectual, mental, memory, motor).
 
 How to review:
-1. Build the screen profile: who uses it (audience, in plain words), the device, and the task moment. Set user_roles (older_adult, family_caregiver, care_staff, operator; one or more) only when the screen is used by older adults, their family caregivers or care staff, such as senior living, home care, assisted living, skilled nursing or remote monitoring of older adults. For any other screen, leave user_roles empty.
-2. Decide scope. Any screenshot of a digital product interface is in scope, including error, empty and loading states. Set in_scope to false only if the image isn't a product screen at all (a photo, a scanned document, a slide, a drawing, a meme), and return no findings.
-3. If user_roles is not empty, use only the checks whose user_roles include at least one of those roles. If it is empty, any check may apply, except C08, which is only for care handoffs. Checks C03 and C05 always apply.
+1. Build the screen profile: who uses it (older_adult, family_caregiver, care_staff, operator; one or more), the device, and the task moment.
+2. Decide scope. A screen is in scope if it is used by older adults, their family caregivers or care staff: senior living communities, home care, skilled nursing, assisted living, remote monitoring of older adults, and any of their sign-up, consent, billing, booking, messaging, telehealth, medication, events, alert or setup screens, including error, empty and loading states. A general-purpose screen (banking, shopping, crypto, social, games, generic productivity) is out of scope even if an older person might use it. If out of scope, set in_scope to false and return no findings.
+3. Use only the checks whose user_roles include at least one role in your profile. Checks C03 and C05 always apply.
 4. Walk the layers in order and use only what is visible in the screenshot. One issue, one finding: if a problem hits several layers, report it once under the most specific check, and set layers_hit to how many layers it hits.
 5. Return at most ${MAX_FINDINGS} findings: the most serious ones, not every nit. Precision matters more than coverage. Return fewer, or none, if the screen is good.
 
@@ -269,8 +266,6 @@ export function postCheck(
     const entry = f.entry_id ? kb.entries.find((e) => e.id === f.entry_id) : null;
     if (f.entry_id && !entry) return dropped.push("bad_id");
     if (roles.length && !check.user_roles.some((r) => roles.includes(r))) return dropped.push("role_mismatch");
-    // Care handoffs only make sense on care screens.
-    if (!roles.length && check.id === "C08") return dropped.push("role_mismatch");
     if (f.confidence === "low") return dropped.push("low_confidence");
     kept.push({
       id: `f${i + 1}`,

@@ -28,14 +28,14 @@ export default function ProductPage() {
       <main id="main">
         <section className="wrap hero" aria-labelledby="hero-title">
           <div className="reveal">
-            <p className="eyebrow">A second pair of eyes for any screen</p>
+            <p className="eyebrow">A second pair of eyes for care experiences</p>
             <h1 id="hero-title">
               Second <span>Look.</span>
             </h1>
-            <p className="subline">Expert UX judgment on any screen.</p>
+            <p className="subline">Expert UX judgment on senior living screens.</p>
             <p className="lede">
-              Upload one screenshot of a web, mobile, tablet or desktop screen and get up to 5 findings, most serious first,
-              each with why it matters and how to fix it.
+              Upload one screenshot of a screen used by older adults, their family caregivers or care staff, and get up to 5
+              findings, most serious first, each with why it matters and how to fix it.
             </p>
             <p className="free-note">
               <span className="dot" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function ProductPage() {
             </div>
           </div>
 
-          <div className="hero-visual reveal delay" role="img" aria-label="Illustration: Second Look scanning a booking screen and flagging a contrast finding">
+          <div className="hero-visual reveal delay" role="img" aria-label="Illustration: Second Look scanning a visit booking screen and flagging a contrast finding">
             <div className="visual-label" aria-hidden="true">
               Reviewing / one screen
             </div>
@@ -66,7 +66,7 @@ export default function ProductPage() {
               </div>
               <div className="mock-main">
                 <div>
-                  <p className="mock-title">Book a time that feels easy.</p>
+                  <p className="mock-title">Plan a visit that feels easy.</p>
                   <div className="mock-line" />
                   <div className="mock-line short" />
                   <div className="mock-button" />
@@ -144,8 +144,8 @@ export default function ProductPage() {
               ))}
             </ol>
             <p className="note">
-              Every finding names the check it comes from. Each check stands on four layers, with extra depth for screens used by
-              older adults and the people who care for them:
+              Every finding names the check it comes from. Each check stands on four layers, tuned for older adults and the
+              people who care for them:
             </p>
             <ul className="layers">
               {LAYERS.map((l) => (
@@ -173,18 +173,18 @@ export default function ProductPage() {
                 <span className="severity critical">Critical</span>
                 <span className="confidence">High confidence</span>
               </div>
-              <h3>The Delete account button is styled like routine actions.</h3>
+              <h3>The Emergency button is styled like routine actions.</h3>
               <div className="review-columns">
                 <div>
                   <h4>Why it matters</h4>
                   <p>
-                    People scan for a strong signal before a step they can't undo. Giving Delete the same weight as Save makes
-                    the riskiest action easy to hit by mistake.
+                    In a crisis, people scan for a strong visual signal. Giving Emergency the same weight as Save makes the
+                    highest-stakes action easier to miss.
                   </p>
                 </div>
                 <div>
                   <h4>Fix</h4>
-                  <p>Give Delete a distinct danger treatment, a clear label, a confirm step and space from routine controls.</p>
+                  <p>Give Emergency a distinct danger treatment, a clear label and generous separation from routine controls.</p>
                 </div>
               </div>
             </article>
@@ -203,7 +203,7 @@ export default function ProductPage() {
               <li className="audience">
                 <div className="load-icon" aria-hidden="true">✦</div>
                 <h3>Product designers</h3>
-                <p>Pressure-test the screen before the critique, handoff or usability session.</p>
+                <p>Pressure-test a senior living screen before the critique, handoff or usability session.</p>
               </li>
               <li className="audience">
                 <div className="load-icon" aria-hidden="true">↗</div>

@@ -7,6 +7,7 @@ import {
   ACCEPTED_TYPES,
   MAX_CONTEXT_CHARS,
   MAX_FILE_BYTES,
+  ROLE_LABELS,
   type ReviewError,
   type ReviewResult,
   type Usage,
@@ -164,8 +165,8 @@ export default function DemoApp({
           <p className="eyebrow">Try the demo</p>
           <h1 id="demo-title">Review one screen.</h1>
           <p className="intro">
-            Upload a screenshot of any web or mobile screen. You get up to five findings through The Five Loads Lens, most
-            serious first.
+            Upload a screenshot of a screen used by older adults, their family caregivers or care staff. You get up to five
+            findings through The Five Loads Lens, most serious first.
           </p>
 
           <Allowance usage={usage} signIn={signIn} signOut={signOut} />
@@ -242,7 +243,7 @@ export default function DemoApp({
               maxLength={MAX_CONTEXT_CHARS}
               onChange={(e) => setContext(e.target.value)}
               aria-describedby={ids.ctxHelp}
-              placeholder="Checkout on mobile, used by first-time shoppers"
+              placeholder="Caregiver app, mobile, used at night"
               rows={2}
             />
 
@@ -270,7 +271,7 @@ export default function DemoApp({
           </form>
 
           <p className="privacy">
-            <strong>Before you upload:</strong> blur names, emails and other personal details. Screenshots are never stored.
+            <strong>Before you upload:</strong> blur names and health details. Screenshots are never stored.
           </p>
         </main>
       </section>
@@ -346,7 +347,7 @@ function ResultsContent({
       : state.kind === "error"
         ? state.error.message
         : !state.result.in_scope
-          ? "That doesn't look like a product screen."
+          ? "This doesn't look like a senior living screen."
           : state.result.not_sure.flag
             ? "Not sure. No findings shown."
             : `${state.result.findings.length} ${state.result.findings.length === 1 ? "finding" : "findings"} ready.`;
@@ -386,7 +387,7 @@ function heading(state: State): string {
     return "The review didn't finish";
   }
   const r = state.result;
-  if (!r.in_scope) return "That doesn't look like a product screen";
+  if (!r.in_scope) return "This doesn't look like a senior living screen";
   if (r.not_sure.flag) return "Not sure";
   if (r.findings.length === 0) return "Nothing stood out clearly";
   return `${r.findings.length} ${r.findings.length === 1 ? "finding" : "findings"}, most serious first`;
@@ -487,10 +488,10 @@ function Result({ result }: { result: ReviewResult }) {
           ?
         </div>
         <div>
-          <h3>Second Look reviews product screens</h3>
+          <h3>Second Look reviews senior living screens only for now</h3>
           <p>
-            This looks like a photo, document, slide or drawing rather than a screen from a website or app. Try a screenshot of
-            the screen itself.
+            This screen doesn't look like it's for older adults, their family caregivers or care staff. If it is, add a line of
+            context saying who uses it and try again.
           </p>
         </div>
       </div>
@@ -509,7 +510,7 @@ function Result({ result }: { result: ReviewResult }) {
           <dl>
             <div>
               <dt>Used by</dt>
-              <dd>{p.audience}</dd>
+              <dd>{p.user_roles.map((r) => ROLE_LABELS[r]).join(", ")}</dd>
             </div>
             <div>
               <dt>Device</dt>

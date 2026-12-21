@@ -1,6 +1,6 @@
 # Second Look
 
-Expert UX judgment on any screen. Upload one screenshot of a web, mobile, tablet or desktop screen and get up to five findings, most serious first, each with why it matters, how to fix it and the check it comes from. It says "not sure" rather than guess, and declines images that aren't product screens. Its deepest expertise is screens used by older adults and the people who care for them.
+Expert UX judgment on senior living screens. Upload one screenshot of a screen used by older adults, their family caregivers or care staff, and get up to five findings, most serious first, each with why it matters, how to fix it and the check it comes from. It says "not sure" rather than guess, and declines screens that aren't senior living.
 
 **Status:** phase one. Live on Vercel as its own project. Two pages: the product page (`/`) and the demo (`/demo`), styled from [the design system](docs/6-design/design-system.md). The review calls Claude Opus 5.5 through OpenRouter and reviews through **The Five Loads Lens v1**, read from Notion at runtime. Free to use: one review without sign-in, then Google sign-in for a daily allowance.
 

@@ -164,7 +164,7 @@ What happens during one review:
 
 **Two pages, one header.**
 
-- `/` is the product page: hero ("Second Look. Expert UX judgment on any screen."), How it works, The Five Loads Lens with its four layers, a sample finding, who it's for, an honest note and the footer. It's static and has no pricing; it says the product is free to use.
+- `/` is the product page: hero ("Second Look. Expert UX judgment on senior living screens."), How it works, The Five Loads Lens with its four layers, a sample finding, who it's for, an honest note and the footer. It's static and has no pricing; it says the product is free to use.
 - `/demo` is the review tool, rendered per request so its sign-in setup always matches the environment.
 - Both use `SiteMenu.tsx`: the wordmark, one contextual link and a Menu button (at least 44 px) that opens a 240 px popover with Product page, Try the demo, How it works and The Five Loads Lens. Escape closes it and returns focus to the button; a click outside closes it; the current page has `aria-current="page"` and a mint marker.
 - Fonts are Inter and DM Mono through `next/font`. Tokens, components, motion and breakpoints are in `app/globals.css`, in rem so text scales.
@@ -180,7 +180,7 @@ What happens during one review:
 
 - *reviewing:* the uploaded screenshot in a scanning frame with a sheen and progress bar, and "About 30 seconds to complete this.";
 - *findings:* "N findings, most serious first", the screen profile (who uses it, device, moment), then the finding cards;
-- *not sure*, *no confident findings*, or *off-topic* ("That doesn't look like a product screen");
+- *not sure*, *no confident findings*, or *off-topic* ("This doesn't look like a senior living screen");
 - *sign in to keep reviewing* with a Google sign-in button, *that's today's reviews*, or an error with Try again.
 
 **Finding cards** are collapsible. The summary row is a button (`aria-expanded`) with the severity label (Critical coral, Major yellow, Minor mint, always written), the issue and the confidence. The first card starts open; Expand all and Collapse all toggle the rest. The body has Why it matters and Fix, a Source disclosure (the check, what it's built on, the critique entry), and Helpful, Not helpful (`aria-pressed`) and Dismiss. Feedback isn't recorded anywhere yet.

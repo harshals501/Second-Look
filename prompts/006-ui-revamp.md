@@ -13,13 +13,17 @@
 > 4. A usage limit, because the link is now public and each review costs him about 9 rupees: one free review with no login, then Google sign-in for more. List any env vars he has to add, such as Google OAuth credentials, and don't break reviews while they're missing.
 > 5. Keep WCAG 2.2 AA, test at 390px and at 200% text, and push to the same branch so Vercel redeploys.
 
+A correction arrived while it was being built:
+
+> Correction to point 2 of the revamp brief: don't broaden the copy to "any screen". Keep Second Look positioned for senior living screens only, everywhere: hero, product page, demo and meta text. The review checks stay as they are. Everything else in the brief stands.
+
 ## What was done
 
 - **Design system in code:** `app/globals.css` rewritten with the doc's tokens, components, motion and breakpoints; Inter and DM Mono through `next/font`.
 - **Shared header** (`SiteMenu.tsx`): wordmark, contextual link, Menu popover with Escape, outside click and `aria-current`.
-- **Product page** at `/` from the reference, with copy for any screen, a free-to-use note and no pricing. The sample finding now uses a general example (a Delete account button) instead of a care one.
+- **Product page** at `/` from the reference, positioned for senior living screens, with a free-to-use note and no pricing.
 - **Demo** at `/demo`, wired to `/api/review`: hidden results until Review, two columns on desktop, a native full-screen `<dialog>` on phones, collapsible findings with Expand all, a loading stage showing the uploaded screenshot, and no state toggle. The old `ReviewTool` and `FindingCard` were replaced.
-- **Broader review:** the prompt now reviews any product screen and keeps the senior care depth. The screen profile gained a plain `audience`; care roles are set only for care screens; off-topic now means a photo, document, slide or drawing, not a non-care screen. C08 is dropped when a screen has no care roles.
+- **Positioning:** the first push (e41f736) broadened the copy and the review scope to any screen, as point 2 asked. After the correction, a second commit put the copy back to senior living screens everywhere (hero, product page, demo, meta text) and restored the review prompt and scope rule exactly as they were before this prompt, so non-senior-living screens are declined again. The checks were never changed.
 - **Usage limit:** Auth.js with Google; one free review per browser (and 3 per network address), then a daily allowance when signed in (5 by default). Counted before the model call and given back on failure. Off until the three auth variables are set.
 
 ## Checks
