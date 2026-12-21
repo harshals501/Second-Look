@@ -22,10 +22,14 @@ Everything behind Second Look, kept next to the code so the journey from idea to
 
 - [Phase one execution plan](4-execution/phase-one-plan.md) (Dec 21, 2026): decisions so far, what's built, and the steps left before launch.
 
+## 5. Implementation
+
+- [Technical implementation](5-implementation/implementation.md) (Dec 21, 2026): how phase one was built, step by step, and how it works end to end: the UI, the review API, Opus 5.5 through OpenRouter, the Notion knowledge base and its fallbacks, the Five Loads Lens checks, the guardrails, the env vars and the Vercel deploy.
+
 ## Build log
 
 Every prompt given to Claude Code, with what came back, is in [`prompts/`](../prompts/README.md).
 
 ## How these were made
 
-Sections 1 and 2 and the OUTCOMES loop are exports of the original Claude Docs, converted to markdown on Dec 21, 2026, with the text unchanged. Code blocks were restored where the conversion flattened them. The Five Loads Lens page is sections 2 to 5 of the model and framework doc. The execution plan was written fresh from the PRD and the day's decisions. When an original Doc changes, export it again rather than editing the copy here.
+Sections 1 and 2 and the OUTCOMES loop are exports of the original Claude Docs, converted to markdown on Dec 21, 2026, with the text unchanged. Code blocks were restored where the conversion flattened them. The Five Loads Lens page is sections 2 to 5 of the model and framework doc. The execution plan and the implementation document were written fresh from the PRD and the day's decisions. When an original Doc changes, export it again rather than editing the copy here.
