@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { ReviewFailure, runReview } from "@/lib/review";
 import { reserveReview, usageKind } from "@/lib/usage";
+import { lockExtras } from "@/lib/unlock";
 import { ACCEPTED_TYPES, MAX_CONTEXT_CHARS, MAX_FILE_BYTES, type ReviewError } from "@/lib/types";
 
-// Opus with an image usually answers well inside this; Vercel Hobby allows 60 s.
-// The model call itself times out at 55 s.
-export const maxDuration = 60;
+// A full run of 140 checks can take over a minute; Vercel functions allow 300 s.
+// The model call itself times out at 110 s.
+export const maxDuration = 120;
 
 // Best-effort limit per server instance. The real limit is a Vercel WAF rule
 // set at deploy time (PRD 4.6); this only stops one tab hammering the route.
@@ -57,7 +58,9 @@ export async function POST(req: Request) {
   }
 
   try {
-    const result = await runReview(image, context, usageKind(slot.usage));
+    const full = await runReview(image, context, usageKind(slot.usage));
+    // Before sign-in, only the top five findings are sent in full.
+    const result = slot.usage.enforced && !slot.usage.signedIn ? lockExtras(full) : full;
     const res = NextResponse.json({ ...result, usage: slot.usage });
     if (slot.setCookie) res.headers.append("Set-Cookie", slot.setCookie);
     return res;

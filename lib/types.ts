@@ -7,6 +7,9 @@ export type Severity = "critical" | "major" | "minor";
 export type Confidence = "high" | "medium" | "low";
 
 export interface ScreenProfile {
+  /** Who uses the screen, in plain words. */
+  audience: string;
+  /** Care roles, when the screen is for older adults or their carers; else empty. */
   user_roles: UserRole[];
   device: string;
   task_moment: string;
@@ -58,6 +61,11 @@ export interface ReviewResult {
   };
   /** The visitor's allowance after this review (added by the route). */
   usage?: Usage;
+  /**
+   * Findings past the first five, before sign-in: only their severities, and
+   * the full findings sealed for /api/unlock (see lib/unlock.ts).
+   */
+  locked?: { findings: { id: string; severity: Severity }[]; sealed: string };
 }
 
 export interface Usage {
@@ -88,7 +96,10 @@ export interface ReviewError {
 
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 export const MAX_CONTEXT_CHARS = 200;
-export const MAX_FINDINGS = 5;
+/** Most findings one review returns: every check that clearly fails, up to this. */
+export const MAX_FINDINGS = 20;
+/** Findings shown in full before sign-in; the rest are locked. */
+export const FREE_VISIBLE = 5;
 export const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
 
 export const ROLE_LABELS: Record<UserRole, string> = {

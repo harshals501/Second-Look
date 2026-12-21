@@ -1721,3 +1721,59 @@ h4 {
 label.btn {
   cursor: pointer;
 }
+
+/* ---------- Locked findings (past the top five, before sign-in) ---------- */
+.locked {
+  position: relative;
+  margin-top: 0.625rem;
+}
+.locked-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 70px;
+  padding: 0.875rem 1.0625rem;
+}
+.locked-card:hover {
+  transform: none;
+}
+.locked-lines {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.5rem;
+  filter: blur(3px);
+}
+.locked-lines span {
+  display: block;
+  height: 0.75rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.locked-lines span + span {
+  width: 62%;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.unlock-box {
+  margin: 0.875rem 0 0;
+  padding: 1.125rem 1.25rem;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+.unlock-box h3 {
+  margin: 0 0 0.375rem;
+  font-size: 1.125rem;
+}
+.unlock-box p {
+  margin: 0 0 0.875rem;
+  color: var(--muted);
+}
+.unlock-box form {
+  margin: 0;
+}
+.unlock-note {
+  margin: 0.875rem 0 0;
+  font-weight: 600;
+}

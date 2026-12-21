@@ -20,7 +20,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 2.5.8, 2.5.5"
+      "source": "WCAG 2.5.8, 2.5.5",
+      "pack": "General"
     },
     {
       "id": "C02",
@@ -40,7 +41,8 @@
         "older_adult",
         "family_caregiver"
       ],
-      "source": "NN/g; W3C older users"
+      "source": "NN/g; W3C older users",
+      "pack": "General"
     },
     {
       "id": "C03",
@@ -62,7 +64,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 1.4.3; W3C older users"
+      "source": "WCAG 1.4.3; W3C older users",
+      "pack": "General"
     },
     {
       "id": "C04",
@@ -82,7 +85,8 @@
         "older_adult",
         "family_caregiver"
       ],
-      "source": "WCAG 1.4.4; NN/g"
+      "source": "WCAG 1.4.4; NN/g",
+      "pack": "General"
     },
     {
       "id": "C05",
@@ -104,7 +108,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 1.4.1"
+      "source": "WCAG 1.4.1",
+      "pack": "General"
     },
     {
       "id": "C06",
@@ -125,7 +130,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "Lewandowska 2020"
+      "source": "Lewandowska 2020",
+      "pack": "General"
     },
     {
       "id": "C07",
@@ -146,7 +152,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "Critique guide (inference from check 6); NN/g"
+      "source": "Critique guide (inference from check 6); NN/g",
+      "pack": "General"
     },
     {
       "id": "C08",
@@ -167,7 +174,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "AARP AgeTech Collaborative"
+      "source": "AARP AgeTech Collaborative",
+      "pack": "General"
     },
     {
       "id": "C09",
@@ -189,7 +197,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 3.3.7; LeadingAge CTO Hotline"
+      "source": "WCAG 3.3.7; LeadingAge CTO Hotline",
+      "pack": "General"
     },
     {
       "id": "C10",
@@ -209,7 +218,8 @@
         "older_adult",
         "family_caregiver"
       ],
-      "source": "WCAG 3.3.1, 3.3.3; NN/g"
+      "source": "WCAG 3.3.1, 3.3.3; NN/g",
+      "pack": "General"
     },
     {
       "id": "C11",
@@ -229,7 +239,8 @@
         "older_adult",
         "family_caregiver"
       ],
-      "source": "W3C older users; WCAG 3.3.8; NN/g"
+      "source": "W3C older users; WCAG 3.3.8; NN/g",
+      "pack": "General"
     },
     {
       "id": "C12",
@@ -249,7 +260,8 @@
         "older_adult",
         "family_caregiver"
       ],
-      "source": "NN/g"
+      "source": "NN/g",
+      "pack": "General"
     },
     {
       "id": "C13",
@@ -270,7 +282,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 2.2.1"
+      "source": "WCAG 2.2.1",
+      "pack": "General"
     },
     {
       "id": "C14",
@@ -291,7 +304,8 @@
         "older_adult",
         "family_caregiver"
       ],
-      "source": "Sun et al. 2024"
+      "source": "Sun et al. 2024",
+      "pack": "General"
     },
     {
       "id": "C15",
@@ -311,7 +325,8 @@
         "older_adult",
         "family_caregiver"
       ],
-      "source": "NN/g"
+      "source": "NN/g",
+      "pack": "General"
     },
     {
       "id": "C16",
@@ -333,7 +348,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 1.4.11"
+      "source": "WCAG 1.4.11",
+      "pack": "General"
     },
     {
       "id": "C17",
@@ -355,7 +371,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 3.3.2, 2.4.6"
+      "source": "WCAG 3.3.2, 2.4.6",
+      "pack": "General"
     },
     {
       "id": "C18",
@@ -377,7 +394,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 1.3.3"
+      "source": "WCAG 1.3.3",
+      "pack": "General"
     },
     {
       "id": "C19",
@@ -399,7 +417,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "Nielsen heuristic 2"
+      "source": "Nielsen heuristic 2",
+      "pack": "General"
     },
     {
       "id": "C20",
@@ -421,7 +440,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "Nielsen heuristic 5"
+      "source": "Nielsen heuristic 5",
+      "pack": "General"
     },
     {
       "id": "C21",
@@ -443,7 +463,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "Nielsen heuristic 7"
+      "source": "Nielsen heuristic 7",
+      "pack": "General"
     },
     {
       "id": "C22",
@@ -465,7 +486,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "Nielsen heuristic 10"
+      "source": "Nielsen heuristic 10",
+      "pack": "General"
     },
     {
       "id": "C23",
@@ -487,7 +509,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "NN/g principles of visual design"
+      "source": "NN/g principles of visual design",
+      "pack": "General"
     },
     {
       "id": "C24",
@@ -509,7 +532,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "NN/g principles of visual design; Nielsen heuristic 8"
+      "source": "NN/g principles of visual design; Nielsen heuristic 8",
+      "pack": "General"
     },
     {
       "id": "C25",
@@ -531,7 +555,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "NN/g principles of visual design"
+      "source": "NN/g principles of visual design",
+      "pack": "General"
     },
     {
       "id": "C26",
@@ -553,7 +578,8 @@
         "care_staff",
         "operator"
       ],
-      "source": "NN/g principles of visual design"
+      "source": "NN/g principles of visual design",
+      "pack": "General"
     },
     {
       "id": "C27",
@@ -575,7 +601,2611 @@
         "care_staff",
         "operator"
       ],
-      "source": "Second Look load model (motor load)"
+      "source": "Second Look load model (motor load)",
+      "pack": "General"
+    },
+    {
+      "id": "C28",
+      "number": 28,
+      "name": "One primary action stands out",
+      "look_for": "One visually dominant action per view; secondary actions quieter",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g visual hierarchy; Material button emphasis",
+      "pack": "General"
+    },
+    {
+      "id": "C29",
+      "number": 29,
+      "name": "States are visible",
+      "look_for": "Selected, active, disabled and error states clearly differ",
+      "layers": {
+        "wcag": "1.4.11",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.4.11; Material states",
+      "pack": "General"
+    },
+    {
+      "id": "C30",
+      "number": 30,
+      "name": "Clickable things look clickable",
+      "look_for": "Buttons and links have signifiers; static cards and text don't look tappable. Screenshot: Yes, the look only (not whether it works)",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g signifiers; Norman",
+      "pack": "General"
+    },
+    {
+      "id": "C31",
+      "number": 31,
+      "name": "Key content isn't cut off",
+      "look_for": "Names, amounts, dates not truncated",
+      "layers": {
+        "wcag": null,
+        "heuristic": "1",
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 1",
+      "pack": "General"
+    },
+    {
+      "id": "C32",
+      "number": 32,
+      "name": "Nothing covers the task",
+      "look_for": "Banners, chat bubbles, sticky bars or keyboard don't hide content or the main action",
+      "layers": {
+        "wcag": "2.4.11",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 2.4.11 (related); NN/g",
+      "pack": "General"
+    },
+    {
+      "id": "C33",
+      "number": 33,
+      "name": "Scannable structure",
+      "look_for": "Headings, short paragraphs, lists; no walls of text",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g scanning",
+      "pack": "General"
+    },
+    {
+      "id": "C34",
+      "number": 34,
+      "name": "Readable line length",
+      "look_for": "About 45 to 80 characters per line. Screenshot: Yes, estimated",
+      "layers": {
+        "wcag": "1.4.8",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes_estimated",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.4.8",
+      "pack": "General"
+    },
+    {
+      "id": "C35",
+      "number": 35,
+      "name": "Comfortable line spacing",
+      "look_for": "Body line height near 1.5, paragraphs separated. Screenshot: Yes, estimated",
+      "layers": {
+        "wcag": "1.4.8, 1.4.12",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes_estimated",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.4.8, 1.4.12",
+      "pack": "General"
+    },
+    {
+      "id": "C36",
+      "number": 36,
+      "name": "Small, consistent type scale",
+      "look_for": "Few sizes and weights, used the same way",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Material type scale",
+      "pack": "General"
+    },
+    {
+      "id": "C37",
+      "number": 37,
+      "name": "Colour meaning stays consistent",
+      "look_for": "Red error, green success, never swapped; few accents",
+      "layers": {
+        "wcag": null,
+        "heuristic": "4",
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 4; Material colour roles",
+      "pack": "General"
+    },
+    {
+      "id": "C38",
+      "number": 38,
+      "name": "Colour-blind safe palettes",
+      "look_for": "Charts and status avoid red/green-only pairs",
+      "layers": {
+        "wcag": "1.4.1",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.4.1",
+      "pack": "General"
+    },
+    {
+      "id": "C39",
+      "number": 39,
+      "name": "Readable charts",
+      "look_for": "Axis labels, units, legends near the data",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g dashboards",
+      "pack": "General"
+    },
+    {
+      "id": "C40",
+      "number": 40,
+      "name": "Numbers line up",
+      "look_for": "Right-aligned figures, consistent decimals in tables",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g data tables",
+      "pack": "General"
+    },
+    {
+      "id": "C41",
+      "number": 41,
+      "name": "Fits the viewport",
+      "look_for": "No horizontal overflow; inside safe areas. Screenshot: Partly: overflow and notch clipping show; other screen sizes don't",
+      "layers": {
+        "wcag": "1.4.10",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.4.10; Apple HIG",
+      "pack": "General"
+    },
+    {
+      "id": "C42",
+      "number": 42,
+      "name": "No images of text",
+      "look_for": "Text baked into images. Screenshot: Partly: blurry or styled text shows; can't confirm it's an image",
+      "layers": {
+        "wcag": "1.4.5",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 1.4.5",
+      "pack": "General"
+    },
+    {
+      "id": "C43",
+      "number": 43,
+      "name": "Dark theme contrast",
+      "look_for": "Contrast holds in dark mode. Screenshot: Yes, estimated, when the shot is dark",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes_estimated",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Material dark theme",
+      "pack": "General"
+    },
+    {
+      "id": "C44",
+      "number": 44,
+      "name": "Images earn their place",
+      "look_for": "Images carry information, not filler",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g photos as content",
+      "pack": "General"
+    },
+    {
+      "id": "C45",
+      "number": 45,
+      "name": "Clear screen purpose",
+      "look_for": "A title or heading says what the screen is for",
+      "layers": {
+        "wcag": "2.4.2, 2.4.6",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 2.4.2, 2.4.6",
+      "pack": "General"
+    },
+    {
+      "id": "C46",
+      "number": 46,
+      "name": "Where am I",
+      "look_for": "Current nav item marked; back target clear",
+      "layers": {
+        "wcag": null,
+        "heuristic": "1",
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 1; NN/g breadcrumbs",
+      "pack": "General"
+    },
+    {
+      "id": "C47",
+      "number": 47,
+      "name": "Buttons and links say what they do",
+      "look_for": "Specific verbs, not \"Click here\" or \"OK\"",
+      "layers": {
+        "wcag": "2.4.4",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 2.4.4; Apple HIG",
+      "pack": "General"
+    },
+    {
+      "id": "C48",
+      "number": 48,
+      "name": "Plain language",
+      "look_for": "Short sentences, common words",
+      "layers": {
+        "wcag": "3.1.5",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 3.1.5; W3C COGA; GOV.UK",
+      "pack": "General"
+    },
+    {
+      "id": "C49",
+      "number": 49,
+      "name": "Abbreviations explained",
+      "look_for": "Acronyms expanded or explained",
+      "layers": {
+        "wcag": "3.1.3, 3.1.4",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 3.1.3, 3.1.4",
+      "pack": "General"
+    },
+    {
+      "id": "C50",
+      "number": 50,
+      "name": "Numbers have context",
+      "look_for": "Units, comparison, normal range, trend",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g dashboards; Endsley",
+      "pack": "General"
+    },
+    {
+      "id": "C51",
+      "number": 51,
+      "name": "Dates and times unambiguous",
+      "look_for": "Year, time zone, absolute date beside \"2 days ago\"",
+      "layers": {
+        "wcag": null,
+        "heuristic": "2, 5",
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 2, 5",
+      "pack": "General"
+    },
+    {
+      "id": "C52",
+      "number": 52,
+      "name": "Consequence before commit",
+      "look_for": "Price, fees, outcome shown before the final button",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Baymard checkout; Norman; Endsley",
+      "pack": "General"
+    },
+    {
+      "id": "C53",
+      "number": 53,
+      "name": "Manageable choices",
+      "look_for": "Options grouped; not many equal buttons",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Hick's law",
+      "pack": "General"
+    },
+    {
+      "id": "C54",
+      "number": 54,
+      "name": "Sensible defaults",
+      "look_for": "Common, safe option preselected (never consent). Screenshot: Partly: what's preselected shows; whether it's the common choice is a judgement",
+      "layers": {
+        "wcag": null,
+        "heuristic": "5",
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 5",
+      "pack": "General"
+    },
+    {
+      "id": "C55",
+      "number": 55,
+      "name": "Progressive disclosure",
+      "look_for": "Essentials first, detail one step away",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g",
+      "pack": "General"
+    },
+    {
+      "id": "C56",
+      "number": 56,
+      "name": "Required and optional marked",
+      "look_for": "Every field shows whether it's required",
+      "layers": {
+        "wcag": "3.3.2",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Baymard; WCAG 3.3.2",
+      "pack": "General"
+    },
+    {
+      "id": "C57",
+      "number": 57,
+      "name": "Format shown before entry",
+      "look_for": "Date, phone, password rules up front",
+      "layers": {
+        "wcag": "3.3.2",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 3.3.2; Baymard",
+      "pack": "General"
+    },
+    {
+      "id": "C58",
+      "number": 58,
+      "name": "Ask only what's needed",
+      "look_for": "No extra fields; reason for sensitive ones",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Baymard; GOV.UK",
+      "pack": "General"
+    },
+    {
+      "id": "C59",
+      "number": 59,
+      "name": "Questions in a logical order",
+      "look_for": "Related questions grouped",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "GOV.UK form structure",
+      "pack": "General"
+    },
+    {
+      "id": "C60",
+      "number": 60,
+      "name": "Instructions come first",
+      "look_for": "Help text before the field it explains",
+      "layers": {
+        "wcag": "3.3.2",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "W3C COGA; WCAG 3.3.2",
+      "pack": "General"
+    },
+    {
+      "id": "C61",
+      "number": 61,
+      "name": "Empty states guide",
+      "look_for": "Says why it's empty and what to do. Screenshot: If the empty state is in the shot",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes_if_shown",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g empty states",
+      "pack": "General"
+    },
+    {
+      "id": "C62",
+      "number": 62,
+      "name": "Filter and search state visible",
+      "look_for": "Applied filters, query, result count",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Baymard; NN/g",
+      "pack": "General"
+    },
+    {
+      "id": "C63",
+      "number": 63,
+      "name": "Platform conventions",
+      "look_for": "Standard iOS, Android or web patterns",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Jakob's law; Apple HIG; Material",
+      "pack": "General"
+    },
+    {
+      "id": "C64",
+      "number": 64,
+      "name": "Side-by-side comparison",
+      "look_for": "Plans or options share aligned attributes",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g",
+      "pack": "General"
+    },
+    {
+      "id": "C65",
+      "number": 65,
+      "name": "Disabled controls explained",
+      "look_for": "Why it's disabled and how to enable",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g",
+      "pack": "General"
+    },
+    {
+      "id": "C66",
+      "number": 66,
+      "name": "System status visible",
+      "look_for": "Saving, syncing, offline, last updated",
+      "layers": {
+        "wcag": null,
+        "heuristic": "1",
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 1; Endsley",
+      "pack": "General"
+    },
+    {
+      "id": "C67",
+      "number": 67,
+      "name": "Feedback after action",
+      "look_for": "Success or confirmation message. Screenshot: If the message is in the shot",
+      "layers": {
+        "wcag": null,
+        "heuristic": "1",
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes_if_shown",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 1; Norman",
+      "pack": "General"
+    },
+    {
+      "id": "C68",
+      "number": 68,
+      "name": "Destructive actions look different",
+      "look_for": "Delete or cancel styled apart from safe actions",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Apple HIG",
+      "pack": "General"
+    },
+    {
+      "id": "C69",
+      "number": 69,
+      "name": "Undo or confirm for risky actions",
+      "look_for": "A way back after a risky action. Screenshot: Partly: an Undo or confirm control shows; whether it works doesn't",
+      "layers": {
+        "wcag": null,
+        "heuristic": "3, 5",
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 3, 5",
+      "pack": "General"
+    },
+    {
+      "id": "C70",
+      "number": 70,
+      "name": "Review before legal or money steps",
+      "look_for": "Summary and chance to correct before submit. Screenshot: Partly: shows when this is the review screen",
+      "layers": {
+        "wcag": "3.3.4",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 3.3.4",
+      "pack": "General"
+    },
+    {
+      "id": "C71",
+      "number": 71,
+      "name": "What happens next",
+      "look_for": "Next step, timing, who acts",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Endsley; Norman",
+      "pack": "General"
+    },
+    {
+      "id": "C72",
+      "number": 72,
+      "name": "No false urgency",
+      "look_for": "Fake countdowns, scarcity claims",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "FTC 2022; deceptive.design",
+      "pack": "General"
+    },
+    {
+      "id": "C73",
+      "number": 73,
+      "name": "No guilt-trip copy",
+      "look_for": "Confirmshaming",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "deceptive.design; FTC 2022",
+      "pack": "General"
+    },
+    {
+      "id": "C74",
+      "number": 74,
+      "name": "No pre-ticked opt-ins",
+      "look_for": "Consent and add-ons not preselected",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "FTC 2022",
+      "pack": "General"
+    },
+    {
+      "id": "C75",
+      "number": 75,
+      "name": "Fair choice design",
+      "look_for": "Decline not a faint link beside a bright Accept",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "FTC 2022; CCPA regs §7004",
+      "pack": "General"
+    },
+    {
+      "id": "C76",
+      "number": 76,
+      "name": "Easy way out",
+      "look_for": "Cancel, unsubscribe, close visible. Screenshot: Partly: whether the control is visible; not the cancel flow",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "FTC 2022",
+      "pack": "General"
+    },
+    {
+      "id": "C77",
+      "number": 77,
+      "name": "No needless interruptions",
+      "look_for": "Modals and pop-ups don't block the task",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g modals",
+      "pack": "General"
+    },
+    {
+      "id": "C78",
+      "number": 78,
+      "name": "Badges in proportion",
+      "look_for": "Not everything flagged",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Apple HIG notifications",
+      "pack": "General"
+    },
+    {
+      "id": "C79",
+      "number": 79,
+      "name": "Trust at sensitive moments",
+      "look_for": "Security cue near payment or data entry",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Baymard",
+      "pack": "General"
+    },
+    {
+      "id": "C80",
+      "number": 80,
+      "name": "Sensitive data shown carefully",
+      "look_for": "Account and health data masked where others may see",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "HIPAA guidance; inference",
+      "pack": "General"
+    },
+    {
+      "id": "C81",
+      "number": 81,
+      "name": "Motion can be paused",
+      "look_for": "Carousels and video have controls. Screenshot: Partly: missing pause controls show; whether it moves doesn't",
+      "layers": {
+        "wcag": "2.2.2",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 2.2.2",
+      "pack": "General"
+    },
+    {
+      "id": "C82",
+      "number": 82,
+      "name": "Waits are explained",
+      "look_for": "Progress bar or skeleton with time expectation. Screenshot: If the loading state is in the shot",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes_if_shown",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g",
+      "pack": "General"
+    },
+    {
+      "id": "C83",
+      "number": 83,
+      "name": "Error and offline states recover",
+      "look_for": "Retry, work saved, no dead end. Screenshot: If the error state is in the shot",
+      "layers": {
+        "wcag": null,
+        "heuristic": "9",
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes_if_shown",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 9",
+      "pack": "General"
+    },
+    {
+      "id": "C84",
+      "number": 84,
+      "name": "Icons have text labels",
+      "look_for": "Key icons carry a visible label",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "memory"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g icon usability",
+      "pack": "General"
+    },
+    {
+      "id": "C85",
+      "number": 85,
+      "name": "Key destinations not hidden",
+      "look_for": "Main sections not buried in a hamburger",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "memory"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g",
+      "pack": "General"
+    },
+    {
+      "id": "C86",
+      "number": 86,
+      "name": "Earlier choices carried forward",
+      "look_for": "Summary of picks visible in later steps",
+      "layers": {
+        "wcag": null,
+        "heuristic": "6",
+        "principle": null,
+        "load": [
+          "memory"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 6",
+      "pack": "General"
+    },
+    {
+      "id": "C87",
+      "number": 87,
+      "name": "Progress in multi-step flows",
+      "look_for": "\"Step 2 of 4\", steps named",
+      "layers": {
+        "wcag": null,
+        "heuristic": "1",
+        "principle": null,
+        "load": [
+          "memory"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 1",
+      "pack": "General"
+    },
+    {
+      "id": "C88",
+      "number": 88,
+      "name": "Same thing, same name",
+      "look_for": "One term per concept",
+      "layers": {
+        "wcag": null,
+        "heuristic": "4",
+        "principle": null,
+        "load": [
+          "memory"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Nielsen 4",
+      "pack": "General"
+    },
+    {
+      "id": "C89",
+      "number": 89,
+      "name": "Long numbers chunked",
+      "look_for": "Card, phone, reference numbers in groups",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "memory"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Laws of UX, chunking",
+      "pack": "General"
+    },
+    {
+      "id": "C92",
+      "number": 90,
+      "name": "Dragging has a tap alternative",
+      "look_for": "Sliders and drag have buttons too. Screenshot: Partly: a drag handle with no buttons shows; hidden alternatives don't",
+      "layers": {
+        "wcag": "2.5.7",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "motor"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 2.5.7",
+      "pack": "General"
+    },
+    {
+      "id": "C94",
+      "number": 91,
+      "name": "Close and dismiss easy to hit",
+      "look_for": "No tiny X on modals or banners",
+      "layers": {
+        "wcag": "2.5.8",
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "motor"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "WCAG 2.5.8; Apple HIG 44 pt; Android 48 dp",
+      "pack": "General"
+    },
+    {
+      "id": "C95",
+      "number": 92,
+      "name": "Main actions within thumb reach",
+      "look_for": "Primary actions in the lower area on phones. Screenshot: Yes, phone shots",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "motor"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Hoober 2013; Smashing",
+      "pack": "General"
+    },
+    {
+      "id": "C96",
+      "number": 93,
+      "name": "Big targets for frequent actions",
+      "look_for": "Size fits how often it's used. Screenshot: Partly: size shows; frequency is a guess",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "motor"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Fitts's law",
+      "pack": "General"
+    },
+    {
+      "id": "C97",
+      "number": 94,
+      "name": "Less typing",
+      "look_for": "Pickers and defaults instead of free text. Screenshot: Partly: free-text fields show; keyboard type only if open",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "motor"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Baymard mobile forms",
+      "pack": "General"
+    },
+    {
+      "id": "C98",
+      "number": 95,
+      "name": "Key action not buried",
+      "look_for": "Main action not far below a long scroll. Screenshot: Partly: only with a full-page screenshot",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "motor"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "NN/g scrolling",
+      "pack": "General"
+    },
+    {
+      "id": "C100",
+      "number": 96,
+      "name": "Field size fits the input",
+      "look_for": "Field width matches the expected answer",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "motor"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Baymard",
+      "pack": "General"
+    },
+    {
+      "id": "R01",
+      "number": 97,
+      "name": "Reject on the first layer of a cookie banner",
+      "look_for": "A Reject option on the cookie banner's first layer (EU). Flags a risk to check with legal; never proves compliance",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "GDPR and ePrivacy; EDPB cookie banner taskforce (2023)",
+      "pack": "Privacy"
+    },
+    {
+      "id": "R02",
+      "number": 98,
+      "name": "No pre-ticked consent boxes",
+      "look_for": "Consent boxes are not ticked in advance (EU). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "GDPR Art 7; CJEU Planet49",
+      "pack": "Privacy"
+    },
+    {
+      "id": "R03",
+      "number": 99,
+      "name": "Accept and reject equally prominent",
+      "look_for": "Accept and Reject look equally prominent (EU, California). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "EDPB taskforce; CCPA regs §7004",
+      "pack": "Privacy"
+    },
+    {
+      "id": "R04",
+      "number": 100,
+      "name": "Purpose stated where data is collected",
+      "look_for": "Why the data is asked for, stated at the point of collection (EU). Flags a risk to check with legal. Screenshot: Partly: purpose text and link show; the notice itself doesn't",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "GDPR Art 13",
+      "pack": "Privacy"
+    },
+    {
+      "id": "R06",
+      "number": 101,
+      "name": "Privacy opt-out link visible",
+      "look_for": "A \"Do Not Sell or Share\" link (California). Flags a risk to check with legal. Screenshot: Partly: only if the footer is in the shot",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "memory"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "CCPA \"Do Not Sell or Share\"",
+      "pack": "Privacy"
+    },
+    {
+      "id": "R07",
+      "number": 102,
+      "name": "Final order button says it commits to pay",
+      "look_for": "The final order button says it means paying, such as \"Order with obligation to pay\" (EU). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "EU Consumer Rights Directive Art 8(2)",
+      "pack": "E-commerce"
+    },
+    {
+      "id": "R08",
+      "number": 103,
+      "name": "Discount shows lowest price of last 30 days",
+      "look_for": "A discount shows the prior lowest price of the last 30 days (EU). Flags a risk to check with legal. Screenshot: Partly: whether a prior price shows, not whether it's right",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Omnibus Directive, PID Art 6a",
+      "pack": "E-commerce"
+    },
+    {
+      "id": "R09",
+      "number": 104,
+      "name": "Subscription terms shown before paying",
+      "look_for": "Subscription price, renewal and how to cancel shown before paying (US, EU). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "FTC ROSCA; EU consumer law",
+      "pack": "E-commerce"
+    },
+    {
+      "id": "R10",
+      "number": 105,
+      "name": "Total price with mandatory fees up front",
+      "look_for": "The total price includes mandatory fees up front (EU, US). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "EU consumer law; FTC fees rule (tickets, lodging)",
+      "pack": "E-commerce"
+    },
+    {
+      "id": "R11",
+      "number": 106,
+      "name": "Amount and payee on the payment approval screen",
+      "look_for": "The approval screen shows the amount and the payee (EU, UK). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "PSD2 RTS Art 5 dynamic linking",
+      "pack": "Fintech"
+    },
+    {
+      "id": "R12",
+      "number": 107,
+      "name": "Payee name check shown before sending",
+      "look_for": "The payee name check result shows before sending (UK, EU). Flags a risk to check with legal. Screenshot: If the check result is in the shot",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes_if_shown",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "UK Confirmation of Payee; EU Verification of Payee",
+      "pack": "Fintech"
+    },
+    {
+      "id": "R13",
+      "number": 108,
+      "name": "Fees, rate and amount received before paying",
+      "look_for": "A money transfer shows fees, exchange rate and amount received before paying (US). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "CFPB Remittance Transfer Rule (Reg E)",
+      "pack": "Fintech"
+    },
+    {
+      "id": "R14",
+      "number": 109,
+      "name": "APR and finance charge most prominent",
+      "look_for": "Credit offers show the APR and finance charge most prominently (US). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "TILA, Regulation Z",
+      "pack": "Fintech"
+    },
+    {
+      "id": "R15",
+      "number": 110,
+      "name": "People told they're dealing with AI",
+      "look_for": "An AI system says it's AI at the start of the interaction (EU, from 2 Aug 2026). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "EU AI Act Art 50",
+      "pack": "AI products"
+    },
+    {
+      "id": "R16",
+      "number": 111,
+      "name": "Only the health data the task needs",
+      "look_for": "A health screen shows only the health data the task needs (US). Flags a risk to check with legal. Screenshot: Partly: what's shown is visible; \"needed\" is a judgement",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "HIPAA minimum necessary",
+      "pack": "Healthcare"
+    },
+    {
+      "id": "R17",
+      "number": 112,
+      "name": "Identifiers masked in lists and shared views",
+      "look_for": "Patient identifiers are masked in lists and shared views (US). Flags a risk to check with legal",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "HIPAA incidental disclosure; inference",
+      "pack": "Healthcare"
+    },
+    {
+      "id": "R18",
+      "number": 113,
+      "name": "Two patient identifiers in patient context",
+      "look_for": "A patient screen shows two identifiers, such as name and date of birth",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "memory"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Joint Commission NPSG.01.01.01",
+      "pack": "Healthcare"
+    },
+    {
+      "id": "R19",
+      "number": 114,
+      "name": "No error-prone abbreviations or dose formats",
+      "look_for": "No error-prone abbreviations or dose formats, such as \"U\", \"QD\" or trailing zeros",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "ISMP list",
+      "pack": "Healthcare"
+    },
+    {
+      "id": "R20",
+      "number": 115,
+      "name": "Look-alike drug names told apart",
+      "look_for": "Look-alike drug names told apart with tall man lettering",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "ISMP tall man lettering",
+      "pack": "Healthcare"
+    },
+    {
+      "id": "P01",
+      "number": 116,
+      "name": "Units always shown with vitals and doses",
+      "look_for": "Every vital sign and dose shows its unit",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Inference from ISMP",
+      "pack": "Healthcare"
+    },
+    {
+      "id": "P02",
+      "number": 117,
+      "name": "Alarm priority levels look different",
+      "look_for": "High, medium and low alarms look clearly different",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "IEC 60601-1-8",
+      "pack": "Healthcare"
+    },
+    {
+      "id": "P03",
+      "number": 118,
+      "name": "Amounts show currency, sign, consistent decimals",
+      "look_for": "Money amounts show currency, sign and consistent decimals",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Inference",
+      "pack": "Fintech"
+    },
+    {
+      "id": "P04",
+      "number": 119,
+      "name": "Pending and completed transactions look different",
+      "look_for": "Pending and completed transactions are visibly different",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Inference",
+      "pack": "Fintech"
+    },
+    {
+      "id": "P05",
+      "number": 120,
+      "name": "Warning before an instant, irreversible transfer",
+      "look_for": "A clear warning before an instant transfer that can't be undone. Screenshot: If the confirm screen is in the shot",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes_if_shown",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Inference",
+      "pack": "Fintech"
+    },
+    {
+      "id": "P06",
+      "number": 121,
+      "name": "Delivery cost and date before checkout",
+      "look_for": "Delivery cost and date shown before checkout",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Baymard checkout",
+      "pack": "E-commerce"
+    },
+    {
+      "id": "P07",
+      "number": 122,
+      "name": "Guest checkout offered",
+      "look_for": "Checkout offers a guest option, not only account creation",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Baymard checkout",
+      "pack": "E-commerce"
+    },
+    {
+      "id": "P08",
+      "number": 123,
+      "name": "Data freshness shown",
+      "look_for": "A dashboard says how fresh its data is",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Inference from Endsley",
+      "pack": "Dashboards"
+    },
+    {
+      "id": "P09",
+      "number": 124,
+      "name": "Permission explained before the system prompt",
+      "look_for": "An app explains why it needs a permission before the system prompt. Screenshot: If the pre-prompt is in the shot",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes_if_shown",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Apple HIG",
+      "pack": "Mobile apps"
+    },
+    {
+      "id": "P10",
+      "number": 125,
+      "name": "Sources or reasons shown for an AI answer",
+      "look_for": "An AI answer shows its sources or reasons",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Microsoft HAX G11; Google PAIR",
+      "pack": "AI products"
+    },
+    {
+      "id": "P11",
+      "number": 126,
+      "name": "Easy to correct or edit AI output",
+      "look_for": "AI output has a visible way to correct or edit it. Screenshot: Yes, the control",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "motor"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Microsoft HAX G9",
+      "pack": "AI products"
+    },
+    {
+      "id": "P12",
+      "number": 127,
+      "name": "States what the AI can and can't do",
+      "look_for": "The product says what the AI can and can't do",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Microsoft HAX G1, G2",
+      "pack": "AI products"
+    },
+    {
+      "id": "P13",
+      "number": 128,
+      "name": "Limits or uncertainty shown in context",
+      "look_for": "AI limits or uncertainty shown next to the answer",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Google PAIR",
+      "pack": "AI products"
+    },
+    {
+      "id": "A01",
+      "number": 129,
+      "name": "Placeholder text left in",
+      "look_for": "Lorem ipsum, \"Your title here\", \"Jane Doe\"",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A02",
+      "number": 130,
+      "name": "Made-up or impossible data",
+      "look_for": "Invented stats, totals that don't add up",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual",
+          "mental"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A03",
+      "number": 131,
+      "name": "Generic template look",
+      "look_for": "Hero, three cards, gradient, nothing about the product's job",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A04",
+      "number": 132,
+      "name": "Spacing drifts",
+      "look_for": "Mixed paddings and gaps, no scale",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A05",
+      "number": 133,
+      "name": "Component drift",
+      "look_for": "Several button, card or icon styles on one screen",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual",
+          "memory"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A06",
+      "number": 134,
+      "name": "Weak hierarchy",
+      "look_for": "Everything the same weight",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A07",
+      "number": 135,
+      "name": "Trendy low-contrast styling",
+      "look_for": "Light grey text, glass effects, text on gradients",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A08",
+      "number": 136,
+      "name": "Icon soup",
+      "look_for": "Decorative icons or emoji on every item",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual",
+          "memory"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A09",
+      "number": 137,
+      "name": "Copy that sounds generated",
+      "look_for": "\"Unlock\", \"seamless\", no specifics",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A12",
+      "number": 138,
+      "name": "Wrong domain conventions",
+      "look_for": "Units, currency or dates that don't fit the domain",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A13",
+      "number": 139,
+      "name": "Vanity dashboard",
+      "look_for": "Many charts with no decision attached",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual",
+          "intellectual"
+        ]
+      },
+      "judgeable": "yes",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
+    },
+    {
+      "id": "A14",
+      "number": 140,
+      "name": "Content too tidy",
+      "look_for": "Every name short, so real data will break the layout. Screenshot: Partly: a guess from the sample data",
+      "layers": {
+        "wcag": null,
+        "heuristic": null,
+        "principle": null,
+        "load": [
+          "visual"
+        ]
+      },
+      "judgeable": "partly",
+      "user_roles": [
+        "older_adult",
+        "family_caregiver",
+        "care_staff",
+        "operator"
+      ],
+      "source": "Practitioner write-ups; inference",
+      "pack": "AI-generated"
     }
   ],
   "entries": [],

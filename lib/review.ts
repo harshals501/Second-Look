@@ -1,5 +1,5 @@
-// The review: one screenshot in, a screen profile and up to 5 grounded
-// findings out. The model is Claude Opus 5.5, called through OpenRouter
+// The review: one screenshot in, a screen profile and every grounded
+// finding out (up to MAX_FINDINGS). The model is Claude Opus 5.5, called through OpenRouter
 // with the OpenRouter key. OpenRouter falls back to a backup model
 // (OPENROUTER_BACKUP_MODEL, a Gemini model) only if Opus is down or
 // overloaded. The knowledge base comes from Notion (lib/kb).
@@ -14,17 +14,21 @@ import { MAX_FINDINGS, type CheckInfo, type Finding, type ReviewResult, type Use
 // overrides it.
 export const DEFAULT_MODEL = "anthropic/claude-opus-5.5";
 const MAX_TOKENS = 16000;
-const TIMEOUT_MS = 55_000;
+// A full run of every check can return up to 20 findings, so allow longer.
+const TIMEOUT_MS = 110_000;
 const api = () => process.env.OPENROUTER_BASE_URL || "https://openrouter.ai/api/v1";
 
 // ---------- Output schema (PRD 5.4, plus layers_hit for ranking) ----------
 
 export function outputSchema(checkIds: [string, ...string[]]) {
   return z.object({
-    in_scope: z.boolean().describe("True only if the screen is used by older adults, their family caregivers or care staff."),
-    scope_reason: z.string().describe("One short sentence on why the screen is or isn't senior living."),
+    in_scope: z.boolean().describe("True if the image is a screenshot of a digital product screen."),
+    scope_reason: z.string().describe("One short sentence on why the image is or isn't a product screen."),
     screen_profile: z.object({
-      user_roles: z.array(z.enum(["older_adult", "family_caregiver", "care_staff", "operator"])),
+      audience: z.string().describe("Who uses this screen, in plain words, under 8 words"),
+      user_roles: z
+        .array(z.enum(["older_adult", "family_caregiver", "care_staff", "operator"]))
+        .describe("Care roles, only if the screen is used by older adults, their family caregivers or care staff; otherwise empty"),
       device: z.string().describe("Mobile, tablet or web"),
       task_moment: z.string().describe("Who is using it, doing what, in what moment, in under 15 words"),
     }),
@@ -68,14 +72,15 @@ export function jsonSchemaFor(schema: z.ZodType): Record<string, unknown> {
 // ---------- Prompt (the stable part is cached) ----------
 
 export function systemRules(kb: KnowledgeBase): string {
-  return `You are Second Look, an expert UX reviewer for senior living healthcare screens. You review one screenshot through ${FRAMEWORK_NAME} v${FRAMEWORK_VERSION}, Second Look's own framework. Its four layers, in order: WCAG 2.2 AA (only what a screenshot can show), Nielsen's 10 usability heuristics, universal design principles, and the five loads (visual, intellectual, mental, memory, motor).
+  return `You are Second Look, an expert UX reviewer for product screens of any kind: web, mobile, tablet, desktop apps and kiosks. Your deepest expertise is screens used by older adults, their family caregivers and care staff, and you bring that lens whenever those people are the users. You review one screenshot through ${FRAMEWORK_NAME} v${FRAMEWORK_VERSION}, Second Look's own framework. Its four layers, in order: WCAG 2.2 AA (only what a screenshot can show), Nielsen's 10 usability heuristics, universal design principles, and the five loads (visual, intellectual, mental, memory, motor).
 
 How to review:
-1. Build the screen profile: who uses it (older_adult, family_caregiver, care_staff, operator; one or more), the device, and the task moment.
-2. Decide scope. A screen is in scope if it is used by older adults, their family caregivers or care staff: senior living communities, home care, skilled nursing, assisted living, remote monitoring of older adults, and any of their sign-up, consent, billing, booking, messaging, telehealth, medication, events, alert or setup screens, including error, empty and loading states. A general-purpose screen (banking, shopping, crypto, social, games, generic productivity) is out of scope even if an older person might use it. If out of scope, set in_scope to false and return no findings.
-3. Use only the checks whose user_roles include at least one role in your profile. Checks C03 and C05 always apply.
-4. Walk the layers in order and use only what is visible in the screenshot. One issue, one finding: if a problem hits several layers, report it once under the most specific check, and set layers_hit to how many layers it hits.
-5. Return at most ${MAX_FINDINGS} findings: the most serious ones, not every nit. Precision matters more than coverage. Return fewer, or none, if the screen is good.
+1. Build the screen profile: who uses it (audience, in plain words), the device, and the task moment. Set user_roles (older_adult, family_caregiver, care_staff, operator; one or more) only when the screen is used by older adults, their family caregivers or care staff, such as senior living, home care, assisted living, skilled nursing or remote monitoring of older adults. For any other screen, leave user_roles empty.
+2. Decide scope. Any screenshot of a digital product interface is in scope, including error, empty and loading states. Set in_scope to false only if the image isn't a product screen at all (a photo, a scanned document, a slide, a drawing, a meme), and return no findings.
+3. Pick the checks that apply. Every check has a pack. "General" checks apply to every screen. A domain pack (Privacy, E-commerce, Fintech, Healthcare, AI products, Dashboards, Mobile apps) applies only when the screen is in that domain or shows that kind of element, such as a cookie banner for Privacy. "AI-generated" checks apply to any screen: they catch the marks of a screen generated by an AI tool. If user_roles is not empty, also use only checks whose user_roles include one of those roles. If it is empty, skip C08, which is only for care handoffs. Checks C03 and C05 always apply.
+4. Run every check that applies, walking the layers in order and using only what is visible in the screenshot. One issue, one finding: if a problem hits several checks or layers, report it once under the most specific check, and set layers_hit to how many layers it hits.
+5. Report every check that clearly fails on this screen, up to ${MAX_FINDINGS}, most serious first. Don't report checks that pass. Precision matters more than coverage: a doubtful finding is worse than a missing one. Return fewer, or none, if the screen is good.
+6. Regulation checks (ids starting with R) flag a risk worth checking with legal or compliance. Never say a screen is or isn't compliant.
 
 Severity:
 - critical: blocks the task or puts someone's health or safety at risk (SOS unreachable, a missed dose hidden).
@@ -101,9 +106,25 @@ Rules:
 Reply with only the JSON object the response schema describes. The knowledge base follows as JSON.`;
 }
 
+const ALL_ROLES = 4;
+
+// Compact on purpose: 140 checks go into every review, so empty layers are
+// left out, and user_roles only when a check is not for every role.
 export function knowledgeBaseText(kb: KnowledgeBase): string {
   const entries = kb.entries.map(({ example_screen: _x, ...e }) => e);
-  return JSON.stringify({ checks: kb.checks, critique_entries: entries });
+  const checks = kb.checks.map((c) => ({
+    id: c.id,
+    name: c.name,
+    look_for: c.look_for,
+    pack: c.pack,
+    load: c.layers.load,
+    ...(c.layers.wcag ? { wcag: c.layers.wcag } : {}),
+    ...(c.layers.heuristic ? { heuristic: c.layers.heuristic } : {}),
+    ...(c.layers.principle ? { principle: c.layers.principle } : {}),
+    ...(c.judgeable !== "yes" ? { judgeable: c.judgeable } : {}),
+    ...(c.user_roles.length < ALL_ROLES ? { user_roles: c.user_roles } : {}),
+  }));
+  return JSON.stringify({ checks, critique_entries: entries });
 }
 
 function userText(context: string): string {
@@ -266,6 +287,8 @@ export function postCheck(
     const entry = f.entry_id ? kb.entries.find((e) => e.id === f.entry_id) : null;
     if (f.entry_id && !entry) return dropped.push("bad_id");
     if (roles.length && !check.user_roles.some((r) => roles.includes(r))) return dropped.push("role_mismatch");
+    // Care handoffs only make sense on care screens.
+    if (!roles.length && check.id === "C08") return dropped.push("role_mismatch");
     if (f.confidence === "low") return dropped.push("low_confidence");
     kept.push({
       id: `f${i + 1}`,

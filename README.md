@@ -1,6 +1,6 @@
 # Second Look
 
-Expert UX judgment on senior living screens. Upload one screenshot of a screen used by older adults, their family caregivers or care staff, and get up to five findings, most serious first, each with why it matters, how to fix it and the check it comes from. It says "not sure" rather than guess, and declines screens that aren't senior living.
+Expert UX judgment on any product screen: web, mobile, tablet or desktop. Upload one screenshot and Second Look runs every one of its 140 checks that applies, then shows the checks the screen fails, most serious first, each with why it matters, how to fix it and the check it comes from. It says "not sure" rather than guess, and declines images that aren't product screens. Before sign-in the top 5 findings are shown in full and the rest are locked; free Google sign-in unlocks them.
 
 **Status:** phase one. Live on Vercel as its own project. Two pages: the product page (`/`) and the demo (`/demo`), styled from [the design system](docs/6-design/design-system.md). The review calls Claude Opus 5.5 through OpenRouter and reviews through **The Five Loads Lens v1**, read from Notion at runtime. Free to use: one review without sign-in, then Google sign-in for a daily allowance.
 
@@ -17,7 +17,7 @@ Copy `.env.example` to `.env.local` and set:
 - `OPENROUTER_API_KEY`: the review model. Without it the page loads but every review returns "isn't connected to its review model yet".
 - `NOTION_TOKEN`: a Notion internal integration token, with the "Second Look knowledge base" page shared with that integration. Without it the review uses `kb/snapshot.json`.
 
-- `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`: turn on the usage limit (one free review, then Google sign-in). Without all three, reviews are unlimited. See `.env.example` for the optional daily limit and Redis store.
+- `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`: turn on the usage limit (one free review, then Google sign-in) and the lock on findings past the top 5. Without all three, reviews are unlimited and every finding is shown. See `.env.example` for the optional daily limit and Redis store.
 
 `npm run kb:pull` refreshes `kb/snapshot.json` from Notion. Commit it after a pull that changed it, so the fallback stays current.
 
@@ -25,7 +25,7 @@ Copy `.env.example` to `.env.local` and set:
 
 It lives in Notion, under the Second Look page, in "Second Look knowledge base":
 
-- **Five Loads Lens checks**: 27 checks (ID, name, what to look for, the WCAG, heuristic, principle and load layers, user roles, source, Active), plus 8 "Never claim" rows: what one screenshot can't show.
+- **Five Loads Lens checks**: 140 checks (ID, name, what to look for, the WCAG, heuristic, principle and load layers, user roles, pack, source, Active), plus 8 "Never claim" rows: what one screenshot can't show. IDs are `C01`–`C98` (core), `R01`–`R20` (regulation risk), `P01`–`P13` (patterns) and `A01`–`A14` (AI-generated screens), with gaps where a candidate wasn't approved. **Pack** says where a check applies: General (every screen), a domain (Privacy, E-commerce, Fintech, Healthcare, AI products, Dashboards, Mobile apps), or AI-generated (any screen).
 - **Critique entries**: Harshal's critiques, one row per issue. Only rows with Status "Ready" reach the model.
 
 The server reads both through the Notion API and keeps the copy for 5 minutes, so an edit in Notion reaches the next review within about 5 minutes with no redeploy. A row that doesn't fit the format is skipped and logged (`kb_loaded`). If Notion can't be read, the review uses the last good copy, then `kb/snapshot.json` (`kb_fallback`).
@@ -35,8 +35,9 @@ The server reads both through the Notion API and keeps the copy for 5 minutes, s
 1. The browser scales screenshots larger than 2576 px on the long edge, then posts one image and an optional context line to `/api/review`.
 2. The route checks type (PNG, JPG, WebP), size (5 MB) and context length (200 characters), and applies a small per-instance rate limit.
 3. The knowledge base is loaded (from the 5-minute copy or from Notion). One call to Claude Opus 5.5 through OpenRouter, with structured output (a strict JSON schema) and the review rules plus knowledge base as a cached system prompt. The model builds the screen profile, decides scope and returns findings that can only cite real check ids.
-4. Code checks then drop any finding that cites an unknown id, a check that doesn't apply to the screen's user roles, or low confidence; rank by severity, then by how many layers it hits; cap at 5. If only low-confidence issues were found, the result becomes "not sure".
-5. If `OPENROUTER_BACKUP_MODEL` is set, OpenRouter moves to that model (Gemini) only when Opus errors: an outage, overload or rate limit. A refusal is not retried elsewhere.
+4. Code checks then drop any finding that cites an unknown id, a check that doesn't apply to the screen's user roles, or low confidence; rank by severity, then by how many layers it hits; cap at 20. If only low-confidence issues were found, the result becomes "not sure".
+5. If the visitor isn't signed in and the limit is on, findings past the top 5 are sealed (AES-256-GCM, keyed from `AUTH_SECRET`, 2-hour expiry). The browser gets only their severities and the sealed text. After Google sign-in, `/api/unlock` opens the sealed text and returns those findings, so the review isn't rerun and nothing is stored.
+6. If `OPENROUTER_BACKUP_MODEL` is set, OpenRouter moves to that model (Gemini) only when Opus errors: an outage, overload or rate limit. A refusal is not retried elsewhere.
 
 The screenshot is held in memory for the request and never stored. Server logs carry only counts, roles, severities, latency and token usage.
 
@@ -51,6 +52,7 @@ The screenshot is held in memory for the request and never stored. Server logs c
 | `app/demo/actions.ts` | Google sign-in and sign-out (server actions) |
 | `app/api/review/route.ts` | Upload checks, usage limit, then the review |
 | `app/api/usage/route.ts` | The visitor's remaining reviews |
+| `app/api/unlock/route.ts`, `lib/unlock.ts` | Seal findings past the top 5; open them after sign-in |
 | `auth.ts`, `lib/usage.ts` | Google sign-in (Auth.js) and the usage counts |
 | `app/globals.css` | Design system tokens and components |
 | `lib/review.ts` | Prompt, OpenRouter call, code checks |

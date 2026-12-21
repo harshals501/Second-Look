@@ -7,7 +7,6 @@ import {
   ACCEPTED_TYPES,
   MAX_CONTEXT_CHARS,
   MAX_FILE_BYTES,
-  ROLE_LABELS,
   type ReviewError,
   type ReviewResult,
   type Usage,
@@ -19,6 +18,13 @@ type State =
   | { kind: "error"; error: ReviewError };
 
 const MOBILE = "(max-width: 800px)";
+// A locked review waits here while the visitor signs in with Google, so the
+// same review can be unlocked when they come back. The tab's own storage only.
+const PENDING = "sl_pending_unlock";
+
+function lockedCount(r: ReviewResult): number {
+  return r.locked?.findings.length ?? 0;
+}
 
 export default function DemoApp({
   signIn,
@@ -39,6 +45,7 @@ export default function DemoApp({
   const [usage, setUsage] = useState<Usage | null>(null);
   const [mobile, setMobile] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [unlockNote, setUnlockNote] = useState<string | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -59,6 +66,42 @@ export default function DemoApp({
       .then((u: Usage | null) => u && setUsage(u))
       .catch(() => {});
   }, []);
+
+  // Back from Google sign-in with a locked review waiting: unlock it.
+  useEffect(() => {
+    if (!usage?.signedIn) return;
+    let pending: ReviewResult | null = null;
+    try {
+      const raw = sessionStorage.getItem(PENDING);
+      sessionStorage.removeItem(PENDING);
+      pending = raw ? (JSON.parse(raw) as ReviewResult) : null;
+    } catch {
+      pending = null;
+    }
+    if (!pending?.locked) return;
+    const waiting = pending;
+    setState({ kind: "result", result: waiting });
+    setDialogOpen(true);
+    setUnlockNote("Unlocking the rest of your findings…");
+    fetch("/api/unlock", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ sealed: waiting.locked!.sealed }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => null);
+        if (res.ok && Array.isArray(data?.findings)) {
+          const { locked: _locked, ...rest } = waiting;
+          setState({ kind: "result", result: { ...rest, findings: [...waiting.findings, ...data.findings] } });
+          setUnlockNote("Every finding is unlocked.");
+        } else {
+          setUnlockNote(
+            data?.message ?? "We couldn't unlock these findings. Review the screen again to see every finding.",
+          );
+        }
+      })
+      .catch(() => setUnlockNote("We couldn't reach Second Look. Review the screen again to see every finding."));
+  }, [usage?.signedIn]);
 
   useEffect(() => {
     if (!file) return setPreviewUrl(null);
@@ -106,6 +149,7 @@ export default function DemoApp({
         return;
       }
       setState({ kind: "reviewing" });
+      setUnlockNote(null);
       setDialogOpen(true);
       const body = new FormData();
       body.append("image", await scaleForReview(file));
@@ -153,6 +197,7 @@ export default function DemoApp({
       onClose={() => setDialogOpen(false)}
       signIn={signIn}
       authReady={authReady}
+      unlockNote={unlockNote}
     />
   ) : null;
 
@@ -165,8 +210,8 @@ export default function DemoApp({
           <p className="eyebrow">Try the demo</p>
           <h1 id="demo-title">Review one screen.</h1>
           <p className="intro">
-            Upload a screenshot of a screen used by older adults, their family caregivers or care staff. You get up to five
-            findings through The Five Loads Lens, most serious first.
+            Upload a screenshot of any web or mobile screen. Second Look runs every check that applies through The Five Loads
+            Lens and shows what fails, most serious first.
           </p>
 
           <Allowance usage={usage} signIn={signIn} signOut={signOut} />
@@ -243,7 +288,7 @@ export default function DemoApp({
               maxLength={MAX_CONTEXT_CHARS}
               onChange={(e) => setContext(e.target.value)}
               aria-describedby={ids.ctxHelp}
-              placeholder="Caregiver app, mobile, used at night"
+              placeholder="Checkout on mobile, used by first-time shoppers"
               rows={2}
             />
 
@@ -271,7 +316,7 @@ export default function DemoApp({
           </form>
 
           <p className="privacy">
-            <strong>Before you upload:</strong> blur names and health details. Screenshots are never stored.
+            <strong>Before you upload:</strong> blur names, emails and other personal details. Screenshots are never stored.
           </p>
         </main>
       </section>
@@ -312,7 +357,7 @@ function Allowance({
         {usage.signedIn
           ? `${usage.name ? `Signed in as ${usage.name.split(" ")[0]}. ` : ""}${left} today.`
           : usage.remaining > 0
-            ? "Your first review is free, no sign-in needed."
+            ? "Your first review is free, no sign-in needed. It shows the top 5 findings."
             : "Sign in with Google for more free reviews."}
       </p>
       <form action={usage.signedIn ? signOut : signIn}>
@@ -332,6 +377,7 @@ function ResultsContent({
   onClose,
   signIn,
   authReady,
+  unlockNote,
 }: {
   state: State;
   previewUrl: string | null;
@@ -340,6 +386,7 @@ function ResultsContent({
   onClose: () => void;
   signIn: () => Promise<void>;
   authReady: boolean;
+  unlockNote: string | null;
 }) {
   const live =
     state.kind === "reviewing"
@@ -347,10 +394,12 @@ function ResultsContent({
       : state.kind === "error"
         ? state.error.message
         : !state.result.in_scope
-          ? "This doesn't look like a senior living screen."
+          ? "That doesn't look like a product screen."
           : state.result.not_sure.flag
             ? "Not sure. No findings shown."
-            : `${state.result.findings.length} ${state.result.findings.length === 1 ? "finding" : "findings"} ready.`;
+            : `${countText(state.result)} ready.${
+                lockedCount(state.result) ? ` ${lockedCount(state.result)} of them are locked until you sign in.` : ""
+              }`;
 
   return (
     <>
@@ -372,7 +421,9 @@ function ResultsContent({
       <div className="state" key={state.kind}>
         {state.kind === "reviewing" ? <Loading previewUrl={previewUrl} /> : null}
         {state.kind === "error" ? <ErrorNotice error={state.error} onRetry={onRetry} signIn={signIn} authReady={authReady} /> : null}
-        {state.kind === "result" ? <Result result={state.result} /> : null}
+        {state.kind === "result" ? (
+          <Result result={state.result} signIn={signIn} authReady={authReady} unlockNote={unlockNote} />
+        ) : null}
       </div>
     </>
   );
@@ -387,10 +438,15 @@ function heading(state: State): string {
     return "The review didn't finish";
   }
   const r = state.result;
-  if (!r.in_scope) return "This doesn't look like a senior living screen";
+  if (!r.in_scope) return "That doesn't look like a product screen";
   if (r.not_sure.flag) return "Not sure";
   if (r.findings.length === 0) return "Nothing stood out clearly";
-  return `${r.findings.length} ${r.findings.length === 1 ? "finding" : "findings"}, most serious first`;
+  return `${countText(r)}, most serious first`;
+}
+
+function countText(r: ReviewResult): string {
+  const n = r.findings.length + lockedCount(r);
+  return `${n} ${n === 1 ? "finding" : "findings"}`;
 }
 
 function Loading({ previewUrl }: { previewUrl: string | null }) {
@@ -477,7 +533,17 @@ function ErrorNotice({
   );
 }
 
-function Result({ result }: { result: ReviewResult }) {
+function Result({
+  result,
+  signIn,
+  authReady,
+  unlockNote,
+}: {
+  result: ReviewResult;
+  signIn: () => Promise<void>;
+  authReady: boolean;
+  unlockNote: string | null;
+}) {
   const [dismissed, setDismissed] = useState<string[]>([]);
   const [open, setOpen] = useState<string[]>(() => (result.findings[0] ? [result.findings[0].id] : []));
 
@@ -488,10 +554,10 @@ function Result({ result }: { result: ReviewResult }) {
           ?
         </div>
         <div>
-          <h3>Second Look reviews senior living screens only for now</h3>
+          <h3>Second Look reviews product screens</h3>
           <p>
-            This screen doesn't look like it's for older adults, their family caregivers or care staff. If it is, add a line of
-            context saying who uses it and try again.
+            This looks like a photo, document, slide or drawing rather than a screen from a website or app. Try a screenshot of
+            the screen itself.
           </p>
         </div>
       </div>
@@ -510,7 +576,7 @@ function Result({ result }: { result: ReviewResult }) {
           <dl>
             <div>
               <dt>Used by</dt>
-              <dd>{p.user_roles.map((r) => ROLE_LABELS[r]).join(", ")}</dd>
+              <dd>{p.audience}</dd>
             </div>
             <div>
               <dt>Device</dt>
@@ -580,8 +646,15 @@ function Result({ result }: { result: ReviewResult }) {
               ))}
             </ol>
           )}
+          {result.locked ? <Locked result={result} signIn={signIn} authReady={authReady} /> : null}
         </>
       )}
+
+      {unlockNote ? (
+        <p className="unlock-note" role="status">
+          {unlockNote}
+        </p>
+      ) : null}
 
       <footer className="result-footer">
         <p>
@@ -622,4 +695,68 @@ async function scaleForReview(file: File): Promise<Blob> {
   } catch {
     return file;
   }
+}
+
+const SEV_LABEL = { critical: "Critical", major: "Major", minor: "Minor" } as const;
+
+// The findings past the top five. Only their severity reaches the browser
+// before sign-in; the placeholder lines are drawn, not blurred real text.
+function Locked({
+  result,
+  signIn,
+  authReady,
+}: {
+  result: ReviewResult;
+  signIn: () => Promise<void>;
+  authReady: boolean;
+}) {
+  const titleId = useId();
+  const locked = result.locked!.findings;
+  const counts = (["critical", "major", "minor"] as const)
+    .map((s) => [s, locked.filter((f) => f.severity === s).length] as const)
+    .filter(([, n]) => n > 0)
+    .map(([s, n]) => `${n} ${SEV_LABEL[s].toLowerCase()}`)
+    .join(", ");
+
+  function keepForLater() {
+    try {
+      sessionStorage.setItem(PENDING, JSON.stringify(result));
+    } catch {
+      // Storage is off: they can still sign in and review again.
+    }
+  }
+
+  return (
+    <section className="locked" aria-labelledby={titleId}>
+      <ol className="findings locked-list" aria-hidden="true">
+        {locked.map((f) => (
+          <li key={f.id}>
+            <div className="finding locked-card">
+              <span className={`severity ${f.severity}`}>{SEV_LABEL[f.severity]}</span>
+              <span className="locked-lines">
+                <span />
+                <span />
+              </span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="unlock-box">
+        <h3 id={titleId}>
+          {locked.length} more {locked.length === 1 ? "finding" : "findings"} locked
+        </h3>
+        <p>
+          {counts}. Sign up free with Google to see every finding and get 5 reviews a day. Your screen isn&apos;t
+          reviewed again.
+        </p>
+        {authReady ? (
+          <form action={signIn} onSubmit={keepForLater}>
+            <button type="submit" className="btn primary">
+              Sign up to unlock
+            </button>
+          </form>
+        ) : null}
+      </div>
+    </section>
+  );
 }

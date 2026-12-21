@@ -11,8 +11,25 @@ export const FRAMEWORK_VERSION = "1";
 export const Role = z.enum(["older_adult", "family_caregiver", "care_staff", "operator"]);
 export const Load = z.enum(["visual", "intellectual", "mental", "memory", "motor"]);
 
+// Where a check applies: General on every screen; a domain pack only when the
+// screen is in that domain; AI-generated when the screen shows signs of it.
+export const Pack = z.enum([
+  "General",
+  "Privacy",
+  "E-commerce",
+  "Fintech",
+  "Healthcare",
+  "AI products",
+  "Dashboards",
+  "Mobile apps",
+  "AI-generated",
+]);
+
+// C01 to C100 are general checks; R are regulation, P domain and A AI-generated checks.
+const CheckId = z.string().regex(/^[CRPA]\d{2,3}$/, "ID must look like C01, R01, P01 or A01");
+
 export const CheckSchema = z.object({
-  id: z.string().regex(/^C\d{2}$/, "ID must look like C01"),
+  id: CheckId,
   number: z.number().int().positive(),
   name: z.string().min(1),
   look_for: z.string().min(1),
@@ -25,12 +42,13 @@ export const CheckSchema = z.object({
   judgeable: z.string().min(1),
   user_roles: z.array(Role).min(1),
   source: z.string().min(1),
+  pack: Pack.default("General"),
 });
 
 // Fields from the critique guide, plus user_roles (PRD 5.4).
 export const EntrySchema = z.object({
   id: z.string().min(1),
-  check: z.string().regex(/^C\d{2}$/),
+  check: CheckId,
   screen_type: z.string(),
   user_roles: z.array(Role).min(1),
   user_moment: z.string(),
