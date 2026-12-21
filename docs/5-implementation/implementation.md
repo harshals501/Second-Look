@@ -149,7 +149,8 @@ Each step below is one prompt in the [prompt log](../../prompts/README.md). The 
 3. Each Google sign-in adds the person or refreshes their name (an Auth.js `signIn` event in `auth.ts`).
 4. A signed-in person's free-review count is read from and added to the table, alongside the counts in `lib/usage.ts`; the highest wins. A review done before signing up is marked used when it's unlocked.
 5. Screenshots and findings are never written there. If the database is missing or fails, sign-in and reviews keep working.
-6. A short privacy line beside the sign-up button, on the demo and on the product page says exactly what is kept.
+6. `GET /api/health` creates the table if needed and answers `{database, sign_in}`: ready, not configured or error. It shows no rows.
+7. A short privacy line beside the sign-up button, on the demo and on the product page says exactly what is kept.
 
 ## 3. The system at a glance
 

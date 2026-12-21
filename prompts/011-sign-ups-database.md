@@ -32,3 +32,7 @@ Harshal's own words, as relayed:
 The code is committed on `claude/eloquent-archimedes-54m69s` and deployed by Vercel. It does nothing until the database exists.
 
 **Waiting on Harshal:** creating the store means accepting Neon's terms, which only he can do: Vercel, the second-look project, Storage, Create Database, Neon, the Free plan, accept the terms, then connect it to second-look in all environments. Google sign-in also still needs AUTH_SECRET, AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET.
+
+## Follow-up: the store is connected
+
+Harshal created the Neon store in Vercel and connected it to second-look for Preview and Production. A new `GET /api/health` route creates the `users` table and reports whether the database is ready, without showing any rows. Pushing it redeployed production with the new variables.

@@ -76,3 +76,16 @@ export function markReviewUsed(email: string): Promise<void> {
       WHERE email = ${email.toLowerCase()}`;
   }, undefined);
 }
+
+/** For /api/health: creates the table if needed and says whether it can be read. */
+export async function dbStatus(): Promise<"not_configured" | "ready" | "error"> {
+  if (!sql) return "not_configured";
+  try {
+    await ensureTable();
+    await sql`SELECT 1 FROM users LIMIT 1`;
+    return "ready";
+  } catch (e) {
+    console.error(JSON.stringify({ event: "db_error", message: e instanceof Error ? e.message : "unknown" }));
+    return "error";
+  }
+}
