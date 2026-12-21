@@ -87,3 +87,30 @@ export async function pageMarkdown(token: string, pageId: string, depth = 0): Pr
   const md = lines.join("\n").replace(/\n{3,}/g, "\n\n");
   return depth === 0 ? md.trim() : md;
 }
+
+export const SKILL_PAGE_TITLE = "Second Look skill";
+let foundPageId: string | undefined;
+
+/** The instructions page: SECOND_LOOK_SKILL_PAGE_ID, or the shared page titled "Second Look skill". */
+export async function skillPageId(token: string): Promise<string | undefined> {
+  if (process.env.SECOND_LOOK_SKILL_PAGE_ID) return process.env.SECOND_LOOK_SKILL_PAGE_ID;
+  if (foundPageId) return foundPageId;
+  const res = await fetch(`${api()}/search`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Notion-Version": NOTION_VERSION, "Content-Type": "application/json" },
+    body: JSON.stringify({ query: SKILL_PAGE_TITLE, filter: { property: "object", value: "page" }, page_size: 20 }),
+    signal: AbortSignal.timeout(8000),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Notion search returned ${res.status}`);
+  const body = (await res.json()) as {
+    results: { id: string; archived?: boolean; in_trash?: boolean; properties?: Record<string, { type: string; title?: { plain_text: string }[] }> }[];
+  };
+  const match = body.results.find((p) => {
+    if (p.archived || p.in_trash) return false;
+    const t = Object.values(p.properties ?? {}).find((v) => v.type === "title")?.title;
+    return (t ?? []).map((x) => x.plain_text).join("").trim().toLowerCase() === SKILL_PAGE_TITLE.toLowerCase();
+  });
+  foundPageId = match?.id;
+  return foundPageId;
+}
