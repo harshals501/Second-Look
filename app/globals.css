@@ -1773,6 +1773,9 @@ label.btn {
 .unlock-box form {
   margin: 0;
 }
+.unlock-box .signup-privacy {
+  font-size: 0.875rem;
+}
 .unlock-note {
   margin: 0.875rem 0 0;
   font-weight: 600;

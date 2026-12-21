@@ -316,7 +316,8 @@ export default function DemoApp({
           </form>
 
           <p className="privacy">
-            <strong>Before you upload:</strong> blur names, emails and other personal details. Screenshots are never stored.
+            <strong>Before you upload:</strong> blur names, emails and other personal details. Screenshots are never stored. If you sign up with
+            Google, only your name, email, account ID and review count are kept.
           </p>
         </main>
       </section>
@@ -753,6 +754,10 @@ function Locked({
         <p>
           {locked.length ? `${counts}. ` : ""}Sign up free with Google to copy a change prompt for each finding, ready to
           paste into your AI tool. Your screen isn&apos;t reviewed again.
+        </p>
+        <p className="signup-privacy">
+          Signing up saves your name, email, Google account ID and how many reviews you&apos;ve used, so your free
+          review counts once. It&apos;s never shared or sold, and screenshots are never stored.
         </p>
         {authReady ? (
           <form action={signIn} onSubmit={keepForLater}>

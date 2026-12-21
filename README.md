@@ -17,7 +17,8 @@ Copy `.env.example` to `.env.local` and set:
 - `OPENROUTER_API_KEY`: the review model. Without it the page loads but every review returns "isn't connected to its review model yet".
 - `NOTION_TOKEN`: a Notion internal integration token, with the "Second Look knowledge base" page shared with that integration. Without it the review uses `kb/snapshot.json`.
 
-- `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`: turn on the usage limit (one free review per person) and the lock on change prompts and on findings past the top 5. Without all three, reviews are unlimited and every finding and prompt is shown. See `.env.example` for the optional daily limit and Redis store.
+- `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`: turn on the usage limit (one free review per person) and the lock on change prompts and on findings past the top 5. Without all three, reviews are unlimited and every finding and prompt is shown. See `.env.example` for the optional Redis store.
+- `DATABASE_URL` (optional, added by Vercel when a Neon Postgres store is connected): saves each Google sign-up's account ID, name, email and free reviews used (`lib/db.ts`). Screenshots and findings are never stored.
 
 `npm run kb:pull` refreshes `kb/snapshot.json` from Notion. Commit it after a pull that changed it, so the fallback stays current.
 

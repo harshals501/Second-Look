@@ -39,7 +39,7 @@ export default function ProductPage() {
             </p>
             <p className="free-note">
               <span className="dot" aria-hidden="true" />
-              <span>Your first review is free and needs no sign-in. Sign up free with Google to copy a change prompt for each finding. The full review, with all 140-plus expert checks, is coming with paid plans.</span>
+              <span>Your first review is free and needs no sign-in. Sign up free with Google to copy a change prompt for each finding. The full review, with all 140-plus expert checks, is coming with paid plans. Signing up keeps only your name, email, Google account ID and review count; screenshots are never stored.</span>
             </p>
             <div className="actions">
               <Link className="btn primary" href="/demo">

@@ -8,10 +8,14 @@
 // this server instance's memory plus a signed cookie. The cookie is enough to
 // stop a normal visitor; Redis also stops someone who clears cookies.
 //
+// For a signed-in person, the sign-ups database (lib/db.ts) also keeps their
+// count, when it is connected.
+//
 // If Google sign-in isn't configured, the limit is off so reviews never break.
 
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { auth, authConfigured } from "@/auth";
+import { addReviewsUsed, reviewsUsed } from "./db";
 
 export const FREE_REVIEWS = 1;
 // Free reviews one network address can use, so clearing cookies doesn't
@@ -119,7 +123,7 @@ export function visitorCookie(id: string, used: number): string {
 
 type Subject =
   | { kind: "off" }
-  | { kind: "person"; id: string; cookieUsed: number; keys: string[]; ipKey: string; signedIn: boolean; name: string | null };
+  | { kind: "person"; id: string; cookieUsed: number; keys: string[]; ipKey: string; signedIn: boolean; name: string | null; email: string | null };
 
 async function subject(req: Request): Promise<Subject> {
   if (!authConfigured) return { kind: "off" };
@@ -137,13 +141,18 @@ async function subject(req: Request): Promise<Subject> {
     ipKey: `sl:ip:${hash(clientIp(req))}`,
     signedIn: Boolean(email),
     name: email ? (session?.user?.name ?? null) : null,
+    email: email ?? null,
   };
 }
 
 async function usageFor(s: Subject): Promise<Usage> {
   if (s.kind === "off") return { enforced: false, signedIn: false, name: null, remaining: 1, limit: 1 };
-  const [ipCount, ...counts] = await Promise.all([s.ipKey, ...s.keys].map(getCount));
-  const used = Math.max(s.cookieUsed, ...counts);
+  const [ipCount, dbUsed, ...counts] = await Promise.all([
+    getCount(s.ipKey),
+    s.email ? reviewsUsed(s.email) : Promise.resolve(0),
+    ...s.keys.map(getCount),
+  ]);
+  const used = Math.max(s.cookieUsed, dbUsed, ...counts);
   const remaining = ipCount >= FREE_PER_IP ? 0 : Math.max(0, FREE_REVIEWS - used);
   return { enforced: true, signedIn: s.signedIn, name: s.name, remaining, limit: FREE_REVIEWS };
 }
@@ -164,12 +173,13 @@ export async function reserveReview(req: Request): Promise<Reservation> {
   if (usage.remaining <= 0) return { ok: false, usage, reason: "paid_required" };
   const year = DAY_SECONDS * 365;
   const keys = [s.ipKey, ...s.keys];
-  await Promise.all(keys.map((k) => addCount(k, 1, year)));
+  const email = s.email;
+  await Promise.all([...keys.map((k) => addCount(k, 1, year)), email ? addReviewsUsed(email, 1) : null]);
   return {
     ok: true,
     usage: { ...usage, remaining: usage.remaining - 1 },
     release: async () => {
-      await Promise.all(keys.map((k) => addCount(k, -1, year)));
+      await Promise.all([...keys.map((k) => addCount(k, -1, year)), email ? addReviewsUsed(email, -1) : null]);
     },
     // The cookie records the free review only once the review succeeds.
     setCookie: visitorCookie(s.id, s.cookieUsed + 1),
