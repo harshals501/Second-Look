@@ -4,7 +4,7 @@ Second Look's review framework, v1 (Dec 21, 2026). Every review runs through it.
 
 This page is taken word for word from sections 2 to 5 of [Second Look: model choice and review framework](../2-research/model-choice-and-review-framework.md). Section 5 (the name and public description) is moved to the top; sections 2, 3 and 4 follow in their original order. Notes in the original that speak to Harshal ("your load model") are kept as written.
 
-The machine-readable version the review actually uses is [`kb/checks.json`](../../kb/checks.json): 27 checks, each tagged with its WCAG criterion, Nielsen heuristic, design principle and load. Checks 1 to 15 are the critique guide's; 16 to 27 are the additions listed in section 3 below.
+The version the review actually uses lives in Notion, in the "Five Loads Lens checks" database under the Second Look knowledge base page, with [`kb/snapshot.json`](../../kb/snapshot.json) as the fallback copy: 27 checks, each tagged with its WCAG criterion, Nielsen heuristic, design principle and load. Checks 1 to 15 are the critique guide's; 16 to 27 are the additions listed in section 3 below.
 
 ## Packaging it as Second Look’s own framework
 

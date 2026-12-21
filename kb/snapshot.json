@@ -1,18 +1,4 @@
 {
-  "framework": "The Five Loads Lens",
-  "version": "1",
-  "updated": "2026-12-21",
-  "notes": "Checks 1-15 come from the senior living critique guide (Dec 16, 2026). Checks 16-27 cover what the framework adds beyond them (framework doc section 3). Role mapping for 1-15 is from PRD v1 section 4.4; checks 3 and 5 always apply; operator is treated like care staff and checks 16-27 apply to every role (both inference, to confirm).",
-  "not_judgeable_from_screenshot": [
-    "Alt text (WCAG 1.1.1)",
-    "Code structure (1.3.1)",
-    "Keyboard use (2.1.1)",
-    "Focus visible (2.4.7, 2.4.11)",
-    "Reflow (1.4.10)",
-    "Text spacing (1.4.12)",
-    "Name and role (4.1.2)",
-    "Text resize to 200% (1.4.4)"
-  ],
   "checks": [
     {
       "id": "C01",
@@ -23,7 +9,9 @@
         "wcag": "2.5.8",
         "heuristic": null,
         "principle": "White space",
-        "load": "motor"
+        "load": [
+          "motor"
+        ]
       },
       "judgeable": "partly",
       "user_roles": [
@@ -32,8 +20,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 2.5.8, 2.5.5",
-      "added_by": "critique guide"
+      "source": "WCAG 2.5.8, 2.5.5"
     },
     {
       "id": "C02",
@@ -44,15 +31,16 @@
         "wcag": "2.5.8",
         "heuristic": null,
         "principle": "Proximity",
-        "load": "motor"
+        "load": [
+          "motor"
+        ]
       },
       "judgeable": "partly",
       "user_roles": [
         "older_adult",
         "family_caregiver"
       ],
-      "source": "NN/g; W3C older users",
-      "added_by": "critique guide"
+      "source": "NN/g; W3C older users"
     },
     {
       "id": "C03",
@@ -63,7 +51,9 @@
         "wcag": "1.4.3",
         "heuristic": null,
         "principle": "Contrast",
-        "load": "visual"
+        "load": [
+          "visual"
+        ]
       },
       "judgeable": "yes_estimated",
       "user_roles": [
@@ -72,8 +62,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 1.4.3; W3C older users",
-      "added_by": "critique guide"
+      "source": "WCAG 1.4.3; W3C older users"
     },
     {
       "id": "C04",
@@ -84,15 +73,16 @@
         "wcag": "1.4.4",
         "heuristic": null,
         "principle": "Visual hierarchy and scale",
-        "load": "visual"
+        "load": [
+          "visual"
+        ]
       },
       "judgeable": "partly",
       "user_roles": [
         "older_adult",
         "family_caregiver"
       ],
-      "source": "WCAG 1.4.4; NN/g",
-      "added_by": "critique guide"
+      "source": "WCAG 1.4.4; NN/g"
     },
     {
       "id": "C05",
@@ -103,7 +93,9 @@
         "wcag": "1.4.1",
         "heuristic": "1",
         "principle": "Similarity",
-        "load": "visual"
+        "load": [
+          "visual"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -112,8 +104,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 1.4.1",
-      "added_by": "critique guide"
+      "source": "WCAG 1.4.1"
     },
     {
       "id": "C06",
@@ -124,7 +115,9 @@
         "wcag": "1.4.1",
         "heuristic": "1, 8",
         "principle": "Visual hierarchy, contrast",
-        "load": "mental"
+        "load": [
+          "mental"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -132,8 +125,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "Lewandowska 2020",
-      "added_by": "critique guide"
+      "source": "Lewandowska 2020"
     },
     {
       "id": "C07",
@@ -144,7 +136,9 @@
         "wcag": null,
         "heuristic": "8",
         "principle": "Visual hierarchy",
-        "load": "intellectual"
+        "load": [
+          "intellectual"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -152,8 +146,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "Critique guide (inference from check 6); NN/g",
-      "added_by": "critique guide"
+      "source": "Critique guide (inference from check 6); NN/g"
     },
     {
       "id": "C08",
@@ -164,7 +157,9 @@
         "wcag": null,
         "heuristic": "1",
         "principle": null,
-        "load": "memory"
+        "load": [
+          "memory"
+        ]
       },
       "judgeable": "partly",
       "user_roles": [
@@ -172,8 +167,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "AARP AgeTech Collaborative",
-      "added_by": "critique guide"
+      "source": "AARP AgeTech Collaborative"
     },
     {
       "id": "C09",
@@ -184,7 +178,10 @@
         "wcag": "3.3.7",
         "heuristic": "7",
         "principle": null,
-        "load": "memory, motor"
+        "load": [
+          "memory",
+          "motor"
+        ]
       },
       "judgeable": "partly",
       "user_roles": [
@@ -192,8 +189,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 3.3.7; LeadingAge CTO Hotline",
-      "added_by": "critique guide"
+      "source": "WCAG 3.3.7; LeadingAge CTO Hotline"
     },
     {
       "id": "C10",
@@ -204,15 +200,16 @@
         "wcag": "3.3.1, 3.3.3",
         "heuristic": "9, 5",
         "principle": null,
-        "load": "mental"
+        "load": [
+          "mental"
+        ]
       },
       "judgeable": "yes_if_shown",
       "user_roles": [
         "older_adult",
         "family_caregiver"
       ],
-      "source": "WCAG 3.3.1, 3.3.3; NN/g",
-      "added_by": "critique guide"
+      "source": "WCAG 3.3.1, 3.3.3; NN/g"
     },
     {
       "id": "C11",
@@ -223,15 +220,16 @@
         "wcag": "3.3.8",
         "heuristic": "6",
         "principle": null,
-        "load": "memory"
+        "load": [
+          "memory"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
         "older_adult",
         "family_caregiver"
       ],
-      "source": "W3C older users; WCAG 3.3.8; NN/g",
-      "added_by": "critique guide"
+      "source": "W3C older users; WCAG 3.3.8; NN/g"
     },
     {
       "id": "C12",
@@ -242,15 +240,16 @@
         "wcag": "3.2.3",
         "heuristic": "4",
         "principle": "Harmony and consistency",
-        "load": "memory"
+        "load": [
+          "memory"
+        ]
       },
       "judgeable": "barely",
       "user_roles": [
         "older_adult",
         "family_caregiver"
       ],
-      "source": "NN/g",
-      "added_by": "critique guide"
+      "source": "NN/g"
     },
     {
       "id": "C13",
@@ -261,7 +260,9 @@
         "wcag": "2.2.1",
         "heuristic": "3",
         "principle": null,
-        "load": "mental"
+        "load": [
+          "mental"
+        ]
       },
       "judgeable": "only_if_timer_shows",
       "user_roles": [
@@ -269,8 +270,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 2.2.1",
-      "added_by": "critique guide"
+      "source": "WCAG 2.2.1"
     },
     {
       "id": "C14",
@@ -281,15 +281,17 @@
         "wcag": null,
         "heuristic": "2, 3",
         "principle": null,
-        "load": "intellectual, mental"
+        "load": [
+          "intellectual",
+          "mental"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
         "older_adult",
         "family_caregiver"
       ],
-      "source": "Sun et al. 2024",
-      "added_by": "critique guide"
+      "source": "Sun et al. 2024"
     },
     {
       "id": "C15",
@@ -300,15 +302,16 @@
         "wcag": null,
         "heuristic": "9, 10",
         "principle": null,
-        "load": "mental"
+        "load": [
+          "mental"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
         "older_adult",
         "family_caregiver"
       ],
-      "source": "NN/g",
-      "added_by": "critique guide"
+      "source": "NN/g"
     },
     {
       "id": "C16",
@@ -319,7 +322,9 @@
         "wcag": "1.4.11",
         "heuristic": null,
         "principle": "Contrast",
-        "load": "visual"
+        "load": [
+          "visual"
+        ]
       },
       "judgeable": "yes_estimated",
       "user_roles": [
@@ -328,8 +333,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 1.4.11",
-      "added_by": "Five Loads Lens v1"
+      "source": "WCAG 1.4.11"
     },
     {
       "id": "C17",
@@ -340,7 +344,9 @@
         "wcag": "3.3.2, 2.4.6",
         "heuristic": "6",
         "principle": null,
-        "load": "memory"
+        "load": [
+          "memory"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -349,8 +355,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 3.3.2, 2.4.6",
-      "added_by": "Five Loads Lens v1"
+      "source": "WCAG 3.3.2, 2.4.6"
     },
     {
       "id": "C18",
@@ -361,7 +366,9 @@
         "wcag": "1.3.3",
         "heuristic": null,
         "principle": null,
-        "load": "intellectual"
+        "load": [
+          "intellectual"
+        ]
       },
       "judgeable": "partly",
       "user_roles": [
@@ -370,8 +377,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "WCAG 1.3.3",
-      "added_by": "Five Loads Lens v1"
+      "source": "WCAG 1.3.3"
     },
     {
       "id": "C19",
@@ -382,7 +388,9 @@
         "wcag": null,
         "heuristic": "2",
         "principle": null,
-        "load": "intellectual"
+        "load": [
+          "intellectual"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -391,8 +399,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "Nielsen heuristic 2",
-      "added_by": "Five Loads Lens v1"
+      "source": "Nielsen heuristic 2"
     },
     {
       "id": "C20",
@@ -403,7 +410,9 @@
         "wcag": null,
         "heuristic": "5",
         "principle": null,
-        "load": "mental"
+        "load": [
+          "mental"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -412,8 +421,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "Nielsen heuristic 5",
-      "added_by": "Five Loads Lens v1"
+      "source": "Nielsen heuristic 5"
     },
     {
       "id": "C21",
@@ -424,7 +432,9 @@
         "wcag": null,
         "heuristic": "7",
         "principle": null,
-        "load": "motor"
+        "load": [
+          "motor"
+        ]
       },
       "judgeable": "partly",
       "user_roles": [
@@ -433,8 +443,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "Nielsen heuristic 7",
-      "added_by": "Five Loads Lens v1"
+      "source": "Nielsen heuristic 7"
     },
     {
       "id": "C22",
@@ -445,7 +454,9 @@
         "wcag": null,
         "heuristic": "10",
         "principle": null,
-        "load": "mental"
+        "load": [
+          "mental"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -454,8 +465,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "Nielsen heuristic 10",
-      "added_by": "Five Loads Lens v1"
+      "source": "Nielsen heuristic 10"
     },
     {
       "id": "C23",
@@ -466,7 +476,9 @@
         "wcag": null,
         "heuristic": null,
         "principle": "Alignment, proximity, common region",
-        "load": "visual"
+        "load": [
+          "visual"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -475,8 +487,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "NN/g principles of visual design",
-      "added_by": "Five Loads Lens v1"
+      "source": "NN/g principles of visual design"
     },
     {
       "id": "C24",
@@ -487,7 +498,9 @@
         "wcag": null,
         "heuristic": "8",
         "principle": "Balance, visual hierarchy",
-        "load": "visual"
+        "load": [
+          "visual"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -496,8 +509,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "NN/g principles of visual design; Nielsen heuristic 8",
-      "added_by": "Five Loads Lens v1"
+      "source": "NN/g principles of visual design; Nielsen heuristic 8"
     },
     {
       "id": "C25",
@@ -508,7 +520,9 @@
         "wcag": null,
         "heuristic": null,
         "principle": "White space",
-        "load": "visual"
+        "load": [
+          "visual"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -517,8 +531,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "NN/g principles of visual design",
-      "added_by": "Five Loads Lens v1"
+      "source": "NN/g principles of visual design"
     },
     {
       "id": "C26",
@@ -529,7 +542,9 @@
         "wcag": "1.4.3",
         "heuristic": null,
         "principle": "Figure and ground",
-        "load": "visual"
+        "load": [
+          "visual"
+        ]
       },
       "judgeable": "yes",
       "user_roles": [
@@ -538,8 +553,7 @@
         "care_staff",
         "operator"
       ],
-      "source": "NN/g principles of visual design",
-      "added_by": "Five Loads Lens v1"
+      "source": "NN/g principles of visual design"
     },
     {
       "id": "C27",
@@ -550,7 +564,9 @@
         "wcag": null,
         "heuristic": null,
         "principle": null,
-        "load": "motor"
+        "load": [
+          "motor"
+        ]
       },
       "judgeable": "partly",
       "user_roles": [
@@ -559,8 +575,19 @@
         "care_staff",
         "operator"
       ],
-      "source": "Second Look load model (motor load)",
-      "added_by": "Five Loads Lens v1"
+      "source": "Second Look load model (motor load)"
     }
-  ]
+  ],
+  "entries": [],
+  "never_claim": [
+    "Alt text (WCAG 1.1.1)",
+    "Code structure (1.3.1)",
+    "Keyboard use (2.1.1)",
+    "Focus visible (2.4.7, 2.4.11)",
+    "Reflow (1.4.10)",
+    "Text spacing (1.4.12)",
+    "Name and role (4.1.2)",
+    "Text resize to 200% (1.4.4)"
+  ],
+  "updated": "2026-12-21"
 }

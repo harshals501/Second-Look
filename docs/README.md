@@ -15,7 +15,7 @@ Everything behind Second Look, kept next to the code so the journey from idea to
 
 ## 3. Frameworks
 
-- [The Five Loads Lens](3-frameworks/five-loads-lens.md): Second Look's own review framework, taken from the model and framework doc. Its machine-readable form is [`kb/checks.json`](../kb/checks.json).
+- [The Five Loads Lens](3-frameworks/five-loads-lens.md): Second Look's own review framework, taken from the model and framework doc. The review reads it from the Notion "Five Loads Lens checks" database, with [`kb/snapshot.json`](../kb/snapshot.json) as a fallback copy.
 - [The OUTCOMES loop](3-frameworks/outcomes-loop.md): Harshal's builder framework.
 
 ## 4. Execution

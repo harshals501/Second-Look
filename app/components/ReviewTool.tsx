@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import FindingCard from "./FindingCard";
-import { FRAMEWORK_NAME, FRAMEWORK_VERSION, NOT_JUDGEABLE } from "@/lib/framework";
 import {
   ACCEPTED_TYPES,
   MAX_CONTEXT_CHARS,
@@ -208,7 +207,6 @@ function Result({ result, headingRef }: { result: ReviewResult; headingRef: Reac
           This screen doesn't look like it's for older adults, their family caregivers or care staff. If it is, add a line of
           context saying who uses it and try again.
         </p>
-        {result.placeholder ? <PlaceholderNote /> : null}
       </div>
     );
   }
@@ -221,7 +219,6 @@ function Result({ result, headingRef }: { result: ReviewResult; headingRef: Reac
         <h2 ref={headingRef} tabIndex={-1}>
           Who this screen is for
         </h2>
-        {result.placeholder ? <PlaceholderNote /> : null}
         {result.screen_profile ? (
           <dl className="profile">
             <div>
@@ -265,7 +262,11 @@ function Result({ result, headingRef }: { result: ReviewResult; headingRef: Reac
             <ol className="findings">
               {visible.map((f, i) => (
                 <li key={f.id}>
-                  <FindingCard finding={f} index={i + 1} onDismiss={() => setDismissed((d) => [...d, f.id])} />
+                  <FindingCard
+                    finding={f}
+                    index={i + 1}
+                    framework={result.framework.name}
+                    onDismiss={() => setDismissed((d) => [...d, f.id])} />
                 </li>
               ))}
             </ol>
@@ -273,14 +274,16 @@ function Result({ result, headingRef }: { result: ReviewResult; headingRef: Reac
         </>
       )}
       <p className="help method-note">
-        Reviewed through {FRAMEWORK_NAME} v{FRAMEWORK_VERSION} by {result.model}. One screenshot can't show some things, so
-        Second Look never checks them: {NOT_JUDGEABLE.join("; ")}.
+        Reviewed through {result.framework.name} v{result.framework.version} by {result.model}, with the knowledge base as
+        of {result.framework.kb_updated}
+        {result.framework.kb_source === "snapshot" ? " (a saved copy, because the live one couldn't be reached)" : ""}. One
+        screenshot can't show some things, so Second Look never checks them: {result.framework.never_claim.join("; ")}.
       </p>
     </div>
   );
 }
 
-// Claude reads screenshots best at native size up to 2576 px on the long edge.
+// Opus reads screenshots best at native size up to 2576 px on the long edge.
 // Larger images are scaled down here so the upload stays small.
 const MAX_EDGE = 2576;
 
@@ -302,11 +305,3 @@ async function scaleForReview(file: File): Promise<Blob> {
   }
 }
 
-function PlaceholderNote() {
-  return (
-    <p className="placeholder-note" role="note">
-      <strong>Sample output.</strong> The review logic isn't built yet, so this result is fixed sample text, not a review of
-      your screenshot.
-    </p>
-  );
-}

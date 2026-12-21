@@ -1,5 +1,6 @@
-// Output schema from PRD v1, section 5.4. The UI renders exactly this shape,
-// so swapping the placeholder for the real model call needs no UI change.
+// Output schema from PRD v1, section 5.4, plus what the UI needs to show a
+// finding's source. The knowledge base lives on the server (read from
+// Notion), so each finding carries its own check and entry details.
 
 export type UserRole = "older_adult" | "family_caregiver" | "care_staff" | "operator";
 export type Severity = "critical" | "major" | "minor";
@@ -21,6 +22,21 @@ export interface Finding {
   issue: string;
   why_it_matters: string;
   fix: string;
+  /** The check this finding cites, as the knowledge base had it. */
+  check: CheckInfo;
+  /** The critique entry it draws on, if any. */
+  entry: { id: string; issue: string } | null;
+}
+
+export interface CheckInfo {
+  number: number;
+  name: string;
+  look_for: string;
+  wcag: string | null;
+  heuristic: string | null;
+  principle: string | null;
+  load: string[];
+  source: string;
 }
 
 export interface ReviewResult {
@@ -30,8 +46,16 @@ export interface ReviewResult {
   findings: Finding[];
   /** The model that served this review. */
   model: string;
-  /** True only for fixed sample output. Real reviews are false. */
-  placeholder: boolean;
+  framework: {
+    name: string;
+    version: string;
+    /** Date of the latest edit to the knowledge base. */
+    kb_updated: string;
+    /** "notion" normally; "snapshot" if Notion couldn't be read. */
+    kb_source: "notion" | "snapshot";
+    /** What one screenshot can't show, so Second Look never checks it. */
+    never_claim: string[];
+  };
 }
 
 export type ReviewErrorCode =

@@ -3,6 +3,7 @@ import { ReviewFailure, runReview } from "@/lib/review";
 import { ACCEPTED_TYPES, MAX_CONTEXT_CHARS, MAX_FILE_BYTES, type ReviewError } from "@/lib/types";
 
 // Opus with an image usually answers well inside this; Vercel Hobby allows 60 s.
+// The model call itself times out at 55 s.
 export const maxDuration = 60;
 
 // Best-effort limit per server instance. The real limit is a Vercel WAF rule
@@ -44,7 +45,13 @@ export async function POST(req: Request) {
   try {
     return NextResponse.json(await runReview(image, context));
   } catch (err) {
-    console.log(JSON.stringify({ event: "review_failed", error_type: err instanceof ReviewFailure ? err.code : "server_error" }));
+    console.log(
+      JSON.stringify({
+        event: "review_failed",
+        error_type: err instanceof ReviewFailure ? err.code : "server_error",
+        detail: err instanceof ReviewFailure ? err.detail : err instanceof Error ? err.name : undefined,
+      }),
+    );
     if (err instanceof ReviewFailure) {
       if (err.code === "not_configured")
         return fail(503, "not_configured", "Second Look isn't connected to its review model yet. Nothing was stored.");

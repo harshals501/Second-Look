@@ -1,8 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { FRAMEWORK_NAME, getCheck, getEntry } from "@/lib/framework";
-import type { Finding } from "@/lib/types";
+import type { CheckInfo, Finding } from "@/lib/types";
 
 const SEVERITY = {
   critical: { label: "Critical", icon: "!", note: "Blocks the task or risks safety" },
@@ -14,14 +13,23 @@ const CONFIDENCE = { high: "High confidence", medium: "Medium confidence", low: 
 
 type Vote = "helpful" | "not_helpful" | null;
 
-export default function FindingCard({ finding, index, onDismiss }: { finding: Finding; index: number; onDismiss: () => void }) {
+export default function FindingCard({
+  finding,
+  index,
+  framework,
+  onDismiss,
+}: {
+  finding: Finding;
+  index: number;
+  framework: string;
+  onDismiss: () => void;
+}) {
   const [showSource, setShowSource] = useState(false);
   const [vote, setVote] = useState<Vote>(null);
   const sourceId = useId();
   const titleId = useId();
   const sev = SEVERITY[finding.severity];
-  const check = getCheck(finding.check_id);
-  const entry = finding.entry_id ? getEntry(finding.entry_id) : undefined;
+  const { check, entry } = finding;
 
   return (
     <article className={`card card-${finding.severity}`} aria-labelledby={titleId}>
@@ -54,17 +62,13 @@ export default function FindingCard({ finding, index, onDismiss }: { finding: Fi
         {showSource ? "Hide source" : "Source"}
       </button>
       <div id={sourceId} className="source" hidden={!showSource}>
-        {check ? (
-          <>
-            <p>
-              <strong>
-                {FRAMEWORK_NAME}, check {check.number}: {check.name}.
-              </strong>{" "}
-              {check.look_for}.
-            </p>
-            <p>Built on: {basis(check).join(" · ")}. Source: {check.source}.</p>
-          </>
-        ) : null}
+        <p>
+          <strong>
+            {framework}, check {check.number}: {check.name}.
+          </strong>{" "}
+          {check.look_for}.
+        </p>
+        <p>Built on: {basis(check).join(" · ")}. Source: {check.source}.</p>
         <p>{entry ? `Draws on critique entry ${entry.id}: ${entry.issue}` : "No critique entry yet; this rests on the check alone."}</p>
       </div>
 
@@ -98,12 +102,12 @@ export default function FindingCard({ finding, index, onDismiss }: { finding: Fi
   );
 }
 
-function basis(check: NonNullable<ReturnType<typeof getCheck>>): string[] {
-  const { wcag, heuristic, principle, load } = check.layers;
+function basis(check: CheckInfo): string[] {
+  const { wcag, heuristic, principle, load } = check;
   return [
     wcag && `WCAG ${wcag}`,
     heuristic && `Nielsen heuristic ${heuristic}`,
     principle && `design principle: ${principle.toLowerCase()}`,
-    `${load} load`,
+    `${load.join(" and ")} load`,
   ].filter(Boolean) as string[];
 }

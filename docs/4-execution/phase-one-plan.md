@@ -1,6 +1,6 @@
 # Phase one execution plan
 
-Written Dec 21, 2026, from [PRD v1](../1-product-requirements/prd-v1.md) and the decisions made today. It covers what has been built, what is left, and the order to do it in. Lines marked (inference) are the plan's own judgement, not a decision Harshal has made.
+Written Dec 21, 2026, and updated the same day for the move to OpenRouter and a Notion knowledge base. It draws on [PRD v1](../1-product-requirements/prd-v1.md) and the decisions made today. It covers what has been built, what is left, and the order to do it in. Lines marked (inference) are the plan's own judgement, not a decision Harshal has made.
 
 ## Goal
 
@@ -10,8 +10,9 @@ Phase one (PRD section 4.4) is one page. A builder uploads one screenshot of a s
 
 | Decision | Status | Where it's recorded |
 |---|---|---|
-| Review model | Claude Opus 5.5 on the Anthropic API, effort medium. No model bake-off. | [Model and framework doc](../2-research/model-choice-and-review-framework.md), Dec 21 |
-| Backup model | Gemini through OpenRouter, for Anthropic outages only | Same doc, Dec 21 |
+| Review model | Claude Opus 5.5, called through OpenRouter with the OpenRouter key (no separate Anthropic key). No model bake-off. | Model and framework doc, then Harshal's change, Dec 21 |
+| Backup model | Gemini through OpenRouter, used only if Opus errors | Same doc, Dec 21 |
+| Knowledge base | Lives in Notion under the Second Look page. The backend reads it at runtime, with `kb/snapshot.json` as a fallback. | Harshal, Dec 21 |
 | Framework | The Five Loads Lens v1: WCAG 2.2 AA, Nielsen's 10 heuristics, universal design principles, and the five loads (visual, intellectual, mental, memory, motor) | [The Five Loads Lens](../3-frameworks/five-loads-lens.md), Dec 21 |
 | Input | One screenshot per review. PDF and flows come later. | Same doc, section 4 |
 | Live tool or recorded demo | Live: the review calls the model | Implied by wiring the live review, Dec 21 |
@@ -44,22 +45,23 @@ Requirement IDs are from PRD section 5.2.
 | F1.12 | Public eval table and build log pages | **Not built** |
 | F1.13 | Clear errors with retry | Built |
 
-Also built: the knowledge base validator, a structured server log line per review with no image data, a small per-instance rate limit, and the server-side refusal fallback.
+Also built: the Notion knowledge base (two databases) and its reader, with row validation, a 5-minute copy and fallbacks; a structured server log line per review with no image data; and a small per-instance rate limit.
 
-Tested against a local mock of the Anthropic API only. **No real review has run yet.** See [prompt 002](../../prompts/002-review-logic.md).
+Tested against local mocks of OpenRouter and the Notion API. **No real review has run yet.** See [prompt 004](../../prompts/004-end-to-end.md).
 
 ## Steps, in order
 
 ### 1. First real reviews (today)
 
-- Run it locally: put `ANTHROPIC_API_KEY` in `.env.local`, then `npm install && npm run dev`. Or approve a private preview (step 6).
+- Connect it: create a Notion internal integration and share the "Second Look knowledge base" page with it, then put `NOTION_TOKEN` and `OPENROUTER_API_KEY` in `.env.local` and run `npm install && npm run dev`. Or approve a private preview (step 6).
+- Confirm OpenRouter's slug for Opus 5.5 on openrouter.ai/models. The default is `anthropic/claude-opus-5.5`; set `OPENROUTER_MODEL` if it differs.
 - Try 3 to 5 screens: at least one starter screen from the critique guide, one other senior living screen and one off-topic screen.
 - Read every finding against the screenshot. Note anything wrong, vague or overclaimed. That becomes the first error analysis.
-- Check the server log for `cache_read` above 0 on the second review, which shows the knowledge base is being cached.
+- Check the server log: `kb_loaded` with source notion, and `cache_read` above 0 on the second review, which shows the knowledge base is being cached.
 
 ### 2. Knowledge base
 
-- Add Harshal's critique entries to `kb/entries.json`, using the critique guide's fields plus `user_roles`. The validator fails the build on a missing field, a repeated id or an unknown check.
+- Add Harshal's critique entries as rows in the Notion "Critique entries" database and set Status to Ready. A row with a missing field or an unknown check is skipped and named in the `kb_loaded` log line.
 - Confirm the role mapping assumptions: operator treated like care staff, and checks 16 to 27 applying to every role.
 - Decide on the seeding session (PRD: one 60 to 90 minute session could add 15 to 20 entries).
 
@@ -85,8 +87,8 @@ Tested against a local mock of the Anthropic API only. **No real review has run 
 ### 6. Deploy (each step waits on Harshal's yes)
 
 1. Create a separate Vercel project for this repo, not attached to harshalsonar.in.
-2. Set the environment variables: `ANTHROPIC_API_KEY`, plus optionally `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` and `NEXT_PUBLIC_AUDIT_EMAIL`.
-3. Set a monthly spend limit on the key in the Anthropic Console, and add one Vercel WAF rate-limit rule.
+2. Set the environment variables: `OPENROUTER_API_KEY` and `NOTION_TOKEN`, plus optionally `OPENROUTER_MODEL`, `OPENROUTER_BACKUP_MODEL` and `NEXT_PUBLIC_AUDIT_EMAIL`.
+3. Set a monthly credit limit on the OpenRouter key, and add one Vercel WAF rate-limit rule.
 4. Private preview deploy. Re-run the step 1 screens on it.
 5. Go or no-go against the launch bar. The page has `noindex` until the go.
 6. Public launch with the eval table and build log. Where it's linked from, and the subdomain, are Harshal's call.
@@ -102,4 +104,4 @@ The PRD planned launch for Mon Dec 21, 2026, today. It also says that when time 
 
 ## Costs to watch
 
-The framework doc estimates about 8 cents per review on Claude Opus 5.5, or about $8 for 100 reviews a day, before real usage numbers exist (inference in that doc). The spend limit in step 6 caps it.
+The framework doc estimates about 8 cents per review on Claude Opus 5.5 (OpenRouter charges the provider's price; its log line now reports the cost per review), or about $8 for 100 reviews a day, before real usage numbers exist (inference in that doc). The spend limit in step 6 caps it.
