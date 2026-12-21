@@ -1,6 +1,6 @@
 # Second Look
 
-Expert UX judgment on any product screen: web, mobile, tablet or desktop. Upload one screenshot and Second Look runs every one of its 140 checks that applies, then shows the checks the screen fails, most serious first, each with why it matters, how to fix it and the check it comes from. It says "not sure" rather than guess, and declines images that aren't product screens. Before sign-in the top 5 findings are shown in full and the rest are locked; free Google sign-in unlocks them.
+Expert UX judgment on any product screen: web, mobile, tablet or desktop. Upload one screenshot and the free review runs Second Look's 51 must-have checks (of 140) and shows the 5 most serious findings, each with why it matters, how to fix it and a change prompt to paste into an AI tool (unlocked by free Google sign-up). It says "not sure" rather than guess, and declines images that aren't product screens. The full 140-check review is for paid plans, not built yet.
 
 **Status:** phase one. Live on Vercel as its own project. Two pages: the product page (`/`) and the demo (`/demo`), styled from [the design system](docs/6-design/design-system.md). The review calls Claude Opus 5.5 through OpenRouter and reviews through **The Five Loads Lens v1**, read from Notion at runtime. One free review per person. Free Google sign-up unlocks that review's change prompts (a copyable prompt per finding) and the findings past the top 5; more reviews are coming with paid plans.
 
@@ -35,7 +35,7 @@ The server reads both through the Notion API and keeps the copy for 5 minutes, s
 1. The browser scales screenshots larger than 2576 px on the long edge, then posts one image and an optional context line to `/api/review`.
 2. The route checks type (PNG, JPG, WebP), size (5 MB) and context length (200 characters), and applies a small per-instance rate limit.
 3. The knowledge base is loaded (from the 5-minute copy or from Notion). One call to Claude Opus 5.5 through OpenRouter, with structured output (a strict JSON schema) and the review rules plus knowledge base as a cached system prompt. The model builds the screen profile, decides scope and returns findings that can only cite real check ids.
-4. Code checks then drop any finding that cites an unknown id, a check that doesn't apply to the screen's user roles, or low confidence; rank by severity, then by how many layers it hits; cap at 20. If only low-confidence issues were found, the result becomes "not sure".
+4. Code checks then drop any finding that cites an unknown id, a check that doesn't apply to the screen's user roles, or low confidence; rank by severity, then by how many layers it hits; cap at 5. If only low-confidence issues were found, the result becomes "not sure".
 5. If the visitor isn't signed in and the limit is on, findings past the top 5 are sealed (AES-256-GCM, keyed from `AUTH_SECRET`, 2-hour expiry). The browser gets only their severities and the sealed text. After Google sign-in, `/api/unlock` opens the sealed text and returns those findings, so the review isn't rerun and nothing is stored.
 6. If `OPENROUTER_BACKUP_MODEL` is set, OpenRouter moves to that model (Gemini) only when Opus errors: an outage, overload or rate limit. A refusal is not retried elsewhere.
 
@@ -54,6 +54,8 @@ The screenshot is held in memory for the request and never stored. Server logs c
 | `app/api/usage/route.ts` | The visitor's remaining reviews |
 | `app/api/unlock/route.ts`, `lib/unlock.ts` | Seal findings and change prompts before sign-in; open them after |
 | `lib/changePrompt.ts` | Writes each finding's change prompt |
+| `lib/kb/mustHave.ts` | The must-have checks the free review runs (add an ID to grow it, or tick "Must have" in Notion) |
+| `lib/publicResult.ts` | Strips check names and standards from what the browser gets |
 | `auth.ts`, `lib/usage.ts` | Google sign-in (Auth.js) and the usage counts |
 | `app/globals.css` | Design system tokens and components |
 | `lib/review.ts` | Prompt, OpenRouter call, code checks |

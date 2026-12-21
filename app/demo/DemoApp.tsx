@@ -93,7 +93,7 @@ export default function DemoApp({
         if (res.ok && Array.isArray(data?.findings)) {
           const { locked: _locked, ...rest } = waiting;
           setState({ kind: "result", result: { ...rest, findings: data.findings } });
-          setUnlockNote("Every finding and change prompt is unlocked.");
+          setUnlockNote("Your change prompts are unlocked.");
         } else {
           setUnlockNote(
             data?.message ?? "We couldn't unlock the change prompts. Nothing was stored.",
@@ -210,8 +210,8 @@ export default function DemoApp({
           <p className="eyebrow">Try the demo</p>
           <h1 id="demo-title">Review one screen.</h1>
           <p className="intro">
-            Upload a screenshot of any web or mobile screen. Second Look runs 140-plus expert checks across The Friction Map
-            and shows what fails, most serious first.
+            Upload a screenshot of any web or mobile screen. Second Look runs its must-have expert checks across The
+            Friction Map and shows the five most serious problems.
           </p>
 
           <Allowance usage={usage} signIn={signIn} signOut={signOut} />
@@ -651,6 +651,11 @@ function Result({
         </p>
       ) : null}
 
+      <p className="full-review-note">
+        This free review ran Second Look&apos;s must-have checks and shows up to the 5 most serious findings. The full
+        review runs all 140-plus expert checks. It&apos;s coming with paid plans.
+      </p>
+
       <footer className="result-footer">
         <p>
           Reviewed by the Second Look brain on <strong>{result.framework.name}</strong>, using {result.model}, with checks
@@ -746,8 +751,8 @@ function Locked({
             : "Get a change prompt for each finding"}
         </h3>
         <p>
-          {locked.length ? `${counts}. ` : ""}Sign up free with Google to {locked.length ? "see every finding and " : ""}copy a
-          change prompt for each one, ready to paste into your AI tool. Your screen isn&apos;t reviewed again.
+          {locked.length ? `${counts}. ` : ""}Sign up free with Google to copy a change prompt for each finding, ready to
+          paste into your AI tool. Your screen isn&apos;t reviewed again.
         </p>
         {authReady ? (
           <form action={signIn} onSubmit={keepForLater}>

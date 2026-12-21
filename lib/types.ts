@@ -103,8 +103,8 @@ export interface ReviewError {
 
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
 export const MAX_CONTEXT_CHARS = 200;
-/** Most findings one review returns: every check that clearly fails, up to this. */
-export const MAX_FINDINGS = 20;
+/** Most findings one review returns. The free review shows the 5 most serious. */
+export const MAX_FINDINGS = 5;
 /** Findings shown in full before sign-in; the rest are locked. */
 export const FREE_VISIBLE = 5;
 export const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;

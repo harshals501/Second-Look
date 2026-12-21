@@ -27,7 +27,7 @@ Written Dec 21, 2026. This document covers how phase one of Second Look was buil
 A builder uploads one screenshot of any product screen: web, mobile, tablet or desktop. (Until prompt 007 it accepted senior living screens only.) Second Look returns:
 
 - a **screen profile**: who the screen is for, the device, and the moment of use;
-- **every check that clearly fails**, up to 20, most serious first. Each has a severity, a confidence level, the issue, why it matters for this user, and one fix, and each names the check from **The Five Loads Lens** that it comes from. Before sign-in, the top 5 are shown in full and the rest are locked (section 5a);
+- the **5 most serious findings** from the must-have checks (since prompt 010; before that, every failing check up to 20), most serious first. Each has a severity, a confidence level, the issue, why it matters for this user, and one fix, and each names the check from **The Five Loads Lens** that it comes from. Before sign-in, the top 5 are shown in full and the rest are locked (section 5a);
 - **"not sure"** instead of a guess when the screenshot can't support a finding;
 - a polite **decline** when the image isn't a product screen at all.
 
@@ -134,6 +134,14 @@ Each step below is one prompt in the [prompt log](../../prompts/README.md). The 
 3. The prompt now tells the model never to name a standard, guideline number, heuristic, principle, load or check in a finding.
 4. Internally nothing changed: the knowledge base, the checks and the review logic are the same.
 
+#### Step 10: the must-have free review ([prompt 010](../../prompts/010-must-have-free-review.md))
+
+1. The free review sends the model only the **must-have checks**: 51 of the 140, listed in `lib/kb/mustHave.ts`. A check ticked "Must have" in Notion counts too, so the list can grow from either place. Critique entries go along only when their check is in scope. Prompt lines about checks that aren't sent are left out.
+2. At most 5 findings, the most serious. No locked or blurred cards; under the findings, a plain line says the full review runs all 140-plus checks and is coming with paid plans.
+3. Sign-up unlocks only the change prompts for that review.
+4. The Notion checks database got a "Must have" checkbox. It's ticked on 9 of the 51; the other 42 are set by the list in code, because ticking them one page at a time through the Notion connector asked for approval on every page.
+5. Input to the model fell from about 8,000 to about 3,400 tokens of rules and checks.
+
 ## 3. The system at a glance
 
 ```mermaid
@@ -146,7 +154,7 @@ flowchart LR
   O --> M[Claude Opus 5.5]
   O -. "only if Opus errors" .-> G[Gemini backup]
   R --> C[Code checks on findings]
-  C -- "profile + up to 20 findings (5 shown before sign-in)" --> U
+  C -- "profile + up to 5 findings" --> U
 ```
 
 What happens during one review:
@@ -468,7 +476,7 @@ The rules in `systemRules()`, in summary:
 2. **Scope:** any screenshot of a digital product interface is in scope, including error, empty and loading states. Only an image that isn't a product screen at all (a photo, a scanned document, a slide, a drawing) is declined. `user_roles` is set only for screens used by older adults, their caregivers or care staff.
 3. **Checks by pack:** General checks apply everywhere; a domain pack only in its domain or when that kind of element is shown; AI-generated checks on any screen. When `user_roles` is set, only checks for those roles. C03 and C05 always apply.
 4. **Run every check that applies**, walking the layers in order, using only what is visible. One issue, one finding, filed under the most specific check, with `layers_hit` set.
-5. **Report every clear failure, up to 20**, and no passes. Precision over coverage: a doubtful finding is worse than a missing one. Regulation (R) checks flag a risk worth checking with legal or compliance and never claim a screen is or isn't compliant.
+5. **Report the 5 most serious clear failures** (since prompt 010), and no passes. Precision over coverage: a doubtful finding is worse than a missing one. Regulation (R) checks flag a risk worth checking with legal or compliance and never claim a screen is or isn't compliant.
 6. **Severity:** critical blocks the task or risks health or safety; major slows or confuses, or likely fails WCAG AA; minor is polish. Raise one level in time-critical care moments.
 7. **Confidence:** high means plainly visible, medium means estimated from pixels, low means hinted at. Leave low out.
 8. **Measurements are estimates:** say "likely below 4.5:1" and suggest confirming with a contrast checker or the design file.

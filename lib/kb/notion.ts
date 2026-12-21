@@ -127,6 +127,7 @@ export function mapCheckRows(rows: Row[]): { checks: Check[]; never_claim: strin
       user_roles: list(p["User roles"]),
       source: text(p["Source"]),
       pack: text(p["Pack"]) ?? "General",
+      must_have: checked(p["Must have"]),
     });
     if (parsed.success) checks.push(parsed.data);
     else skipped.push({ id, reason: firstIssue(parsed.error) });

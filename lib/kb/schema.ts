@@ -43,6 +43,8 @@ export const CheckSchema = z.object({
   user_roles: z.array(Role).min(1),
   source: z.string().min(1),
   pack: Pack.default("General"),
+  /** Runs in the free review (see lib/kb/mustHave.ts). */
+  must_have: z.boolean().default(false),
 });
 
 // Fields from the critique guide, plus user_roles (PRD 5.4).

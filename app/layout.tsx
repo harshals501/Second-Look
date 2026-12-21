@@ -8,7 +8,7 @@ const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "
 export const metadata: Metadata = {
   title: "Second Look: expert UX judgment on any screen",
   description:
-    "Upload one screenshot of any web or mobile screen and see every expert UX check it fails, most serious first, each with why it matters and how to fix it. Your first review is free.",
+    "Upload one screenshot of any web or mobile screen and get the five most serious UX problems, each with why it matters and how to fix it. Your first review is free.",
   // Kept out of search engines until Harshal says the link can be found by search.
   robots: { index: false, follow: false },
 };

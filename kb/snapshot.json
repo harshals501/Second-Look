@@ -21,7 +21,8 @@
         "operator"
       ],
       "source": "WCAG 2.5.8, 2.5.5",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C02",
@@ -42,7 +43,8 @@
         "family_caregiver"
       ],
       "source": "NN/g; W3C older users",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C03",
@@ -65,7 +67,8 @@
         "operator"
       ],
       "source": "WCAG 1.4.3; W3C older users",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C04",
@@ -86,7 +89,8 @@
         "family_caregiver"
       ],
       "source": "WCAG 1.4.4; NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C05",
@@ -109,7 +113,8 @@
         "operator"
       ],
       "source": "WCAG 1.4.1",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C06",
@@ -131,7 +136,8 @@
         "operator"
       ],
       "source": "Lewandowska 2020",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C07",
@@ -153,7 +159,8 @@
         "operator"
       ],
       "source": "Critique guide (inference from check 6); NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C08",
@@ -175,7 +182,8 @@
         "operator"
       ],
       "source": "AARP AgeTech Collaborative",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C09",
@@ -198,7 +206,8 @@
         "operator"
       ],
       "source": "WCAG 3.3.7; LeadingAge CTO Hotline",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C10",
@@ -219,7 +228,8 @@
         "family_caregiver"
       ],
       "source": "WCAG 3.3.1, 3.3.3; NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C11",
@@ -240,7 +250,8 @@
         "family_caregiver"
       ],
       "source": "W3C older users; WCAG 3.3.8; NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C12",
@@ -261,7 +272,8 @@
         "family_caregiver"
       ],
       "source": "NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C13",
@@ -283,7 +295,8 @@
         "operator"
       ],
       "source": "WCAG 2.2.1",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C14",
@@ -305,7 +318,8 @@
         "family_caregiver"
       ],
       "source": "Sun et al. 2024",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C15",
@@ -326,7 +340,8 @@
         "family_caregiver"
       ],
       "source": "NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C16",
@@ -349,7 +364,8 @@
         "operator"
       ],
       "source": "WCAG 1.4.11",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C17",
@@ -372,7 +388,8 @@
         "operator"
       ],
       "source": "WCAG 3.3.2, 2.4.6",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C18",
@@ -395,7 +412,8 @@
         "operator"
       ],
       "source": "WCAG 1.3.3",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C19",
@@ -418,7 +436,8 @@
         "operator"
       ],
       "source": "Nielsen heuristic 2",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C20",
@@ -441,7 +460,8 @@
         "operator"
       ],
       "source": "Nielsen heuristic 5",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C21",
@@ -464,7 +484,8 @@
         "operator"
       ],
       "source": "Nielsen heuristic 7",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C22",
@@ -487,7 +508,8 @@
         "operator"
       ],
       "source": "Nielsen heuristic 10",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C23",
@@ -510,7 +532,8 @@
         "operator"
       ],
       "source": "NN/g principles of visual design",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C24",
@@ -533,7 +556,8 @@
         "operator"
       ],
       "source": "NN/g principles of visual design; Nielsen heuristic 8",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C25",
@@ -556,7 +580,8 @@
         "operator"
       ],
       "source": "NN/g principles of visual design",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C26",
@@ -579,7 +604,8 @@
         "operator"
       ],
       "source": "NN/g principles of visual design",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C27",
@@ -602,7 +628,8 @@
         "operator"
       ],
       "source": "Second Look load model (motor load)",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C28",
@@ -625,7 +652,8 @@
         "operator"
       ],
       "source": "NN/g visual hierarchy; Material button emphasis",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C29",
@@ -648,7 +676,8 @@
         "operator"
       ],
       "source": "WCAG 1.4.11; Material states",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C30",
@@ -671,7 +700,8 @@
         "operator"
       ],
       "source": "NN/g signifiers; Norman",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C31",
@@ -694,7 +724,8 @@
         "operator"
       ],
       "source": "Nielsen 1",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C32",
@@ -717,7 +748,8 @@
         "operator"
       ],
       "source": "WCAG 2.4.11 (related); NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C33",
@@ -740,7 +772,8 @@
         "operator"
       ],
       "source": "NN/g scanning",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C34",
@@ -763,7 +796,8 @@
         "operator"
       ],
       "source": "WCAG 1.4.8",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C35",
@@ -786,7 +820,8 @@
         "operator"
       ],
       "source": "WCAG 1.4.8, 1.4.12",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C36",
@@ -809,7 +844,8 @@
         "operator"
       ],
       "source": "Material type scale",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C37",
@@ -832,7 +868,8 @@
         "operator"
       ],
       "source": "Nielsen 4; Material colour roles",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C38",
@@ -855,7 +892,8 @@
         "operator"
       ],
       "source": "WCAG 1.4.1",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C39",
@@ -878,7 +916,8 @@
         "operator"
       ],
       "source": "NN/g dashboards",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C40",
@@ -901,7 +940,8 @@
         "operator"
       ],
       "source": "NN/g data tables",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C41",
@@ -924,7 +964,8 @@
         "operator"
       ],
       "source": "WCAG 1.4.10; Apple HIG",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C42",
@@ -947,7 +988,8 @@
         "operator"
       ],
       "source": "WCAG 1.4.5",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C43",
@@ -970,7 +1012,8 @@
         "operator"
       ],
       "source": "Material dark theme",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C44",
@@ -993,7 +1036,8 @@
         "operator"
       ],
       "source": "NN/g photos as content",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C45",
@@ -1016,7 +1060,8 @@
         "operator"
       ],
       "source": "WCAG 2.4.2, 2.4.6",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C46",
@@ -1039,7 +1084,8 @@
         "operator"
       ],
       "source": "Nielsen 1; NN/g breadcrumbs",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C47",
@@ -1062,7 +1108,8 @@
         "operator"
       ],
       "source": "WCAG 2.4.4; Apple HIG",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C48",
@@ -1085,7 +1132,8 @@
         "operator"
       ],
       "source": "WCAG 3.1.5; W3C COGA; GOV.UK",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C49",
@@ -1108,7 +1156,8 @@
         "operator"
       ],
       "source": "WCAG 3.1.3, 3.1.4",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C50",
@@ -1131,7 +1180,8 @@
         "operator"
       ],
       "source": "NN/g dashboards; Endsley",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C51",
@@ -1154,7 +1204,8 @@
         "operator"
       ],
       "source": "Nielsen 2, 5",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C52",
@@ -1177,7 +1228,8 @@
         "operator"
       ],
       "source": "Baymard checkout; Norman; Endsley",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C53",
@@ -1200,7 +1252,8 @@
         "operator"
       ],
       "source": "Hick's law",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C54",
@@ -1223,7 +1276,8 @@
         "operator"
       ],
       "source": "Nielsen 5",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C55",
@@ -1246,7 +1300,8 @@
         "operator"
       ],
       "source": "NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C56",
@@ -1269,7 +1324,8 @@
         "operator"
       ],
       "source": "Baymard; WCAG 3.3.2",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C57",
@@ -1292,7 +1348,8 @@
         "operator"
       ],
       "source": "WCAG 3.3.2; Baymard",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C58",
@@ -1315,7 +1372,8 @@
         "operator"
       ],
       "source": "Baymard; GOV.UK",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C59",
@@ -1338,7 +1396,8 @@
         "operator"
       ],
       "source": "GOV.UK form structure",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C60",
@@ -1361,7 +1420,8 @@
         "operator"
       ],
       "source": "W3C COGA; WCAG 3.3.2",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C61",
@@ -1384,7 +1444,8 @@
         "operator"
       ],
       "source": "NN/g empty states",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C62",
@@ -1407,7 +1468,8 @@
         "operator"
       ],
       "source": "Baymard; NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C63",
@@ -1430,7 +1492,8 @@
         "operator"
       ],
       "source": "Jakob's law; Apple HIG; Material",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C64",
@@ -1453,7 +1516,8 @@
         "operator"
       ],
       "source": "NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C65",
@@ -1476,7 +1540,8 @@
         "operator"
       ],
       "source": "NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C66",
@@ -1499,7 +1564,8 @@
         "operator"
       ],
       "source": "Nielsen 1; Endsley",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C67",
@@ -1522,7 +1588,8 @@
         "operator"
       ],
       "source": "Nielsen 1; Norman",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C68",
@@ -1545,7 +1612,8 @@
         "operator"
       ],
       "source": "Apple HIG",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C69",
@@ -1568,7 +1636,8 @@
         "operator"
       ],
       "source": "Nielsen 3, 5",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C70",
@@ -1591,7 +1660,8 @@
         "operator"
       ],
       "source": "WCAG 3.3.4",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C71",
@@ -1614,7 +1684,8 @@
         "operator"
       ],
       "source": "Endsley; Norman",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C72",
@@ -1637,7 +1708,8 @@
         "operator"
       ],
       "source": "FTC 2022; deceptive.design",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C73",
@@ -1660,7 +1732,8 @@
         "operator"
       ],
       "source": "deceptive.design; FTC 2022",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C74",
@@ -1683,7 +1756,8 @@
         "operator"
       ],
       "source": "FTC 2022",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C75",
@@ -1706,7 +1780,8 @@
         "operator"
       ],
       "source": "FTC 2022; CCPA regs §7004",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C76",
@@ -1729,7 +1804,8 @@
         "operator"
       ],
       "source": "FTC 2022",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C77",
@@ -1752,7 +1828,8 @@
         "operator"
       ],
       "source": "NN/g modals",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C78",
@@ -1775,7 +1852,8 @@
         "operator"
       ],
       "source": "Apple HIG notifications",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C79",
@@ -1798,7 +1876,8 @@
         "operator"
       ],
       "source": "Baymard",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C80",
@@ -1821,7 +1900,8 @@
         "operator"
       ],
       "source": "HIPAA guidance; inference",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C81",
@@ -1844,7 +1924,8 @@
         "operator"
       ],
       "source": "WCAG 2.2.2",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C82",
@@ -1867,7 +1948,8 @@
         "operator"
       ],
       "source": "NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C83",
@@ -1890,7 +1972,8 @@
         "operator"
       ],
       "source": "Nielsen 9",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C84",
@@ -1913,7 +1996,8 @@
         "operator"
       ],
       "source": "NN/g icon usability",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C85",
@@ -1936,7 +2020,8 @@
         "operator"
       ],
       "source": "NN/g",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C86",
@@ -1959,7 +2044,8 @@
         "operator"
       ],
       "source": "Nielsen 6",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C87",
@@ -1982,7 +2068,8 @@
         "operator"
       ],
       "source": "Nielsen 1",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C88",
@@ -2005,7 +2092,8 @@
         "operator"
       ],
       "source": "Nielsen 4",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C89",
@@ -2028,7 +2116,8 @@
         "operator"
       ],
       "source": "Laws of UX, chunking",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C92",
@@ -2051,7 +2140,8 @@
         "operator"
       ],
       "source": "WCAG 2.5.7",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C94",
@@ -2074,7 +2164,8 @@
         "operator"
       ],
       "source": "WCAG 2.5.8; Apple HIG 44 pt; Android 48 dp",
-      "pack": "General"
+      "pack": "General",
+      "must_have": true
     },
     {
       "id": "C95",
@@ -2097,7 +2188,8 @@
         "operator"
       ],
       "source": "Hoober 2013; Smashing",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C96",
@@ -2120,7 +2212,8 @@
         "operator"
       ],
       "source": "Fitts's law",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C97",
@@ -2143,7 +2236,8 @@
         "operator"
       ],
       "source": "Baymard mobile forms",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C98",
@@ -2166,7 +2260,8 @@
         "operator"
       ],
       "source": "NN/g scrolling",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "C100",
@@ -2189,7 +2284,8 @@
         "operator"
       ],
       "source": "Baymard",
-      "pack": "General"
+      "pack": "General",
+      "must_have": false
     },
     {
       "id": "R01",
@@ -2212,7 +2308,8 @@
         "operator"
       ],
       "source": "GDPR and ePrivacy; EDPB cookie banner taskforce (2023)",
-      "pack": "Privacy"
+      "pack": "Privacy",
+      "must_have": true
     },
     {
       "id": "R02",
@@ -2235,7 +2332,8 @@
         "operator"
       ],
       "source": "GDPR Art 7; CJEU Planet49",
-      "pack": "Privacy"
+      "pack": "Privacy",
+      "must_have": true
     },
     {
       "id": "R03",
@@ -2258,7 +2356,8 @@
         "operator"
       ],
       "source": "EDPB taskforce; CCPA regs §7004",
-      "pack": "Privacy"
+      "pack": "Privacy",
+      "must_have": true
     },
     {
       "id": "R04",
@@ -2281,7 +2380,8 @@
         "operator"
       ],
       "source": "GDPR Art 13",
-      "pack": "Privacy"
+      "pack": "Privacy",
+      "must_have": false
     },
     {
       "id": "R06",
@@ -2304,7 +2404,8 @@
         "operator"
       ],
       "source": "CCPA \"Do Not Sell or Share\"",
-      "pack": "Privacy"
+      "pack": "Privacy",
+      "must_have": false
     },
     {
       "id": "R07",
@@ -2327,7 +2428,8 @@
         "operator"
       ],
       "source": "EU Consumer Rights Directive Art 8(2)",
-      "pack": "E-commerce"
+      "pack": "E-commerce",
+      "must_have": true
     },
     {
       "id": "R08",
@@ -2350,7 +2452,8 @@
         "operator"
       ],
       "source": "Omnibus Directive, PID Art 6a",
-      "pack": "E-commerce"
+      "pack": "E-commerce",
+      "must_have": false
     },
     {
       "id": "R09",
@@ -2373,7 +2476,8 @@
         "operator"
       ],
       "source": "FTC ROSCA; EU consumer law",
-      "pack": "E-commerce"
+      "pack": "E-commerce",
+      "must_have": true
     },
     {
       "id": "R10",
@@ -2396,7 +2500,8 @@
         "operator"
       ],
       "source": "EU consumer law; FTC fees rule (tickets, lodging)",
-      "pack": "E-commerce"
+      "pack": "E-commerce",
+      "must_have": true
     },
     {
       "id": "R11",
@@ -2419,7 +2524,8 @@
         "operator"
       ],
       "source": "PSD2 RTS Art 5 dynamic linking",
-      "pack": "Fintech"
+      "pack": "Fintech",
+      "must_have": true
     },
     {
       "id": "R12",
@@ -2442,7 +2548,8 @@
         "operator"
       ],
       "source": "UK Confirmation of Payee; EU Verification of Payee",
-      "pack": "Fintech"
+      "pack": "Fintech",
+      "must_have": false
     },
     {
       "id": "R13",
@@ -2465,7 +2572,8 @@
         "operator"
       ],
       "source": "CFPB Remittance Transfer Rule (Reg E)",
-      "pack": "Fintech"
+      "pack": "Fintech",
+      "must_have": true
     },
     {
       "id": "R14",
@@ -2488,7 +2596,8 @@
         "operator"
       ],
       "source": "TILA, Regulation Z",
-      "pack": "Fintech"
+      "pack": "Fintech",
+      "must_have": false
     },
     {
       "id": "R15",
@@ -2511,7 +2620,8 @@
         "operator"
       ],
       "source": "EU AI Act Art 50",
-      "pack": "AI products"
+      "pack": "AI products",
+      "must_have": true
     },
     {
       "id": "R16",
@@ -2534,7 +2644,8 @@
         "operator"
       ],
       "source": "HIPAA minimum necessary",
-      "pack": "Healthcare"
+      "pack": "Healthcare",
+      "must_have": false
     },
     {
       "id": "R17",
@@ -2557,7 +2668,8 @@
         "operator"
       ],
       "source": "HIPAA incidental disclosure; inference",
-      "pack": "Healthcare"
+      "pack": "Healthcare",
+      "must_have": false
     },
     {
       "id": "R18",
@@ -2580,7 +2692,8 @@
         "operator"
       ],
       "source": "Joint Commission NPSG.01.01.01",
-      "pack": "Healthcare"
+      "pack": "Healthcare",
+      "must_have": true
     },
     {
       "id": "R19",
@@ -2603,7 +2716,8 @@
         "operator"
       ],
       "source": "ISMP list",
-      "pack": "Healthcare"
+      "pack": "Healthcare",
+      "must_have": true
     },
     {
       "id": "R20",
@@ -2626,7 +2740,8 @@
         "operator"
       ],
       "source": "ISMP tall man lettering",
-      "pack": "Healthcare"
+      "pack": "Healthcare",
+      "must_have": false
     },
     {
       "id": "P01",
@@ -2649,7 +2764,8 @@
         "operator"
       ],
       "source": "Inference from ISMP",
-      "pack": "Healthcare"
+      "pack": "Healthcare",
+      "must_have": false
     },
     {
       "id": "P02",
@@ -2672,7 +2788,8 @@
         "operator"
       ],
       "source": "IEC 60601-1-8",
-      "pack": "Healthcare"
+      "pack": "Healthcare",
+      "must_have": false
     },
     {
       "id": "P03",
@@ -2695,7 +2812,8 @@
         "operator"
       ],
       "source": "Inference",
-      "pack": "Fintech"
+      "pack": "Fintech",
+      "must_have": false
     },
     {
       "id": "P04",
@@ -2718,7 +2836,8 @@
         "operator"
       ],
       "source": "Inference",
-      "pack": "Fintech"
+      "pack": "Fintech",
+      "must_have": false
     },
     {
       "id": "P05",
@@ -2741,7 +2860,8 @@
         "operator"
       ],
       "source": "Inference",
-      "pack": "Fintech"
+      "pack": "Fintech",
+      "must_have": false
     },
     {
       "id": "P06",
@@ -2764,7 +2884,8 @@
         "operator"
       ],
       "source": "Baymard checkout",
-      "pack": "E-commerce"
+      "pack": "E-commerce",
+      "must_have": false
     },
     {
       "id": "P07",
@@ -2787,7 +2908,8 @@
         "operator"
       ],
       "source": "Baymard checkout",
-      "pack": "E-commerce"
+      "pack": "E-commerce",
+      "must_have": false
     },
     {
       "id": "P08",
@@ -2810,7 +2932,8 @@
         "operator"
       ],
       "source": "Inference from Endsley",
-      "pack": "Dashboards"
+      "pack": "Dashboards",
+      "must_have": false
     },
     {
       "id": "P09",
@@ -2833,7 +2956,8 @@
         "operator"
       ],
       "source": "Apple HIG",
-      "pack": "Mobile apps"
+      "pack": "Mobile apps",
+      "must_have": false
     },
     {
       "id": "P10",
@@ -2856,7 +2980,8 @@
         "operator"
       ],
       "source": "Microsoft HAX G11; Google PAIR",
-      "pack": "AI products"
+      "pack": "AI products",
+      "must_have": false
     },
     {
       "id": "P11",
@@ -2879,7 +3004,8 @@
         "operator"
       ],
       "source": "Microsoft HAX G9",
-      "pack": "AI products"
+      "pack": "AI products",
+      "must_have": false
     },
     {
       "id": "P12",
@@ -2902,7 +3028,8 @@
         "operator"
       ],
       "source": "Microsoft HAX G1, G2",
-      "pack": "AI products"
+      "pack": "AI products",
+      "must_have": false
     },
     {
       "id": "P13",
@@ -2925,7 +3052,8 @@
         "operator"
       ],
       "source": "Google PAIR",
-      "pack": "AI products"
+      "pack": "AI products",
+      "must_have": false
     },
     {
       "id": "A01",
@@ -2948,7 +3076,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": true
     },
     {
       "id": "A02",
@@ -2972,7 +3101,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": true
     },
     {
       "id": "A03",
@@ -2995,7 +3125,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": false
     },
     {
       "id": "A04",
@@ -3018,7 +3149,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": true
     },
     {
       "id": "A05",
@@ -3042,7 +3174,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": true
     },
     {
       "id": "A06",
@@ -3065,7 +3198,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": true
     },
     {
       "id": "A07",
@@ -3088,7 +3222,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": true
     },
     {
       "id": "A08",
@@ -3112,7 +3247,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": false
     },
     {
       "id": "A09",
@@ -3135,7 +3271,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": false
     },
     {
       "id": "A12",
@@ -3158,7 +3295,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": true
     },
     {
       "id": "A13",
@@ -3182,7 +3320,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": false
     },
     {
       "id": "A14",
@@ -3205,7 +3344,8 @@
         "operator"
       ],
       "source": "Practitioner write-ups; inference",
-      "pack": "AI-generated"
+      "pack": "AI-generated",
+      "must_have": false
     }
   ],
   "entries": [],

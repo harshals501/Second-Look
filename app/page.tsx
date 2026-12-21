@@ -34,12 +34,12 @@ export default function ProductPage() {
             </h1>
             <p className="subline">Expert UX judgment on any screen.</p>
             <p className="lede">
-              Upload one screenshot of a web, mobile, tablet or desktop screen. Second Look runs every check that applies and
-              shows what fails, most serious first, each with why it matters and how to fix it.
+              Upload one screenshot of a web, mobile, tablet or desktop screen. Second Look finds the five problems that
+              matter most, most serious first, each with why it matters and how to fix it.
             </p>
             <p className="free-note">
               <span className="dot" aria-hidden="true" />
-              <span>Your first review is free, needs no sign-in and shows the top 5 findings. Sign up free with Google to see every finding and copy a change prompt for each. More reviews are coming with paid plans.</span>
+              <span>Your first review is free and needs no sign-in. Sign up free with Google to copy a change prompt for each finding. The full review, with all 140-plus expert checks, is coming with paid plans.</span>
             </p>
             <div className="actions">
               <Link className="btn primary" href="/demo">
@@ -116,7 +116,7 @@ export default function ProductPage() {
               <li className="step">
                 <span className="step-num">03 / Return</span>
                 <h3>Get the next moves</h3>
-                <p>Every failing check, most serious first, with the reason and a practical fix for each.</p>
+                <p>The five most serious problems, with the reason and a practical fix for each.</p>
                 <div className="arrow" aria-hidden="true">↗</div>
               </li>
             </ol>

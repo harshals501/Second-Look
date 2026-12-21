@@ -1842,3 +1842,12 @@ label.btn {
   color: var(--blue-2);
   margin-right: 0.375rem;
 }
+
+.full-review-note {
+  margin: 1.25rem 0 0;
+  padding: 0.875rem 1rem;
+  border-left: 3px solid var(--blue-2);
+  background: color-mix(in srgb, var(--white) 80%, transparent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--ink);
+}
