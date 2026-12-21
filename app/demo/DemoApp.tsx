@@ -659,7 +659,7 @@ function Result({
 
       <footer className="result-footer">
         <p>
-          Reviewed by the Second Look brain on <strong>{result.framework.name}</strong>, using {result.model}, with checks
+          Reviewed by the Second Look brain on <strong>{result.framework.name}</strong>, with checks
           as of {result.framework.kb_updated}
           {result.framework.kb_source === "snapshot" ? " (a saved copy, because the live one couldn't be reached)" : ""}.
         </p>
@@ -676,7 +676,7 @@ function Result({
   );
 }
 
-// Opus reads screenshots best at native size up to 2576 px on the long edge.
+// The model reads screenshots best at native size up to 2576 px on the long edge.
 // Larger images are scaled down here so the upload stays small.
 const MAX_EDGE = 2576;
 

@@ -54,8 +54,8 @@ export interface ReviewResult {
   screen_profile: ScreenProfile | null;
   not_sure: { flag: boolean; reason: string | null };
   findings: Finding[];
-  /** The model that served this review. */
-  model: string;
+  /** The model that served this review. Server only: toPublic drops it. */
+  model?: string;
   framework: {
     name: string;
     version: string;

@@ -21,7 +21,7 @@ export function stepOf(f: Finding): Step {
   return (load && STEPS[load]) || "Glance";
 }
 
-export function toPublic(r: ReviewResult): ReviewResult {
+export function toPublic({ model: _model, ...r }: ReviewResult): ReviewResult {
   return {
     ...r,
     findings: r.findings.map(({ check_id: _id, check: _check, entry, entry_id: _e, ...f }) => ({
