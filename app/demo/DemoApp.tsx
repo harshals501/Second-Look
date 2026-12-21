@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import SiteHeader from "../components/SiteMenu";
+import Brand from "../components/Brand";
 import FindingCard from "./FindingCard";
 import {
   ACCEPTED_TYPES,
@@ -230,7 +230,7 @@ export default function DemoApp({
   return (
     <div className={`app${inApp ? " in-app" : ""}${started && !mobile ? " review-started" : ""}`}>
       <section className="control" aria-labelledby="demo-title">
-        {inApp ? null : <SiteHeader current="demo" contextLink={{ href: "/", label: "Product page" }} />}
+        {inApp ? null : <Brand />}
 
         <main id="main">
           {inApp ? (
@@ -242,12 +242,8 @@ export default function DemoApp({
             </>
           ) : (
             <>
-              <p className="eyebrow">Try the demo</p>
-              <h1 id="demo-title">Review one screen.</h1>
-              <p className="intro">
-                Upload a screenshot of any web or mobile screen. Second Look runs its must-have expert checks across The
-                Friction Map and shows the five most serious problems.
-              </p>
+              <h1 id="demo-title">Get a second look.</h1>
+              <p className="intro">Upload one screen. You&apos;ll get the five most serious problems, each with a fix.</p>
               <Allowance usage={usage} signIn={signIn} signOut={signOut} />
             </>
           )}

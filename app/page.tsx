@@ -1,9 +1,10 @@
 import Link from "next/link";
-import SiteHeader from "./components/SiteMenu";
+import Brand from "./components/Brand";
+import SampleFindings from "./components/SampleFindings";
 import { auth, authConfigured } from "@/auth";
 import { signInWithGoogle } from "./demo/actions";
 
-// Reads the session, so the top bar shows Sign in or Open app.
+// Reads the session: the footer offers Sign in to people who aren't signed in.
 export const dynamic = "force-dynamic";
 
 // The Friction Map: how the Second Look brain reads a screen.
@@ -16,31 +17,50 @@ const STEPS = [
 ];
 
 const BRAIN = [
-  { big: "14 years", note: "of UX judgment" },
+  { big: "14 years", note: "of UX in fintech and healthcare" },
   { big: "140+", note: "expert checks" },
   { big: "~1 min", note: "per review" },
 ];
+
+const FAQ = [
+  {
+    q: "Is my screenshot stored?",
+    a: "No. It's reviewed and then discarded. Screenshots and findings are never saved.",
+  },
+  {
+    q: "What's free?",
+    a: "Your first review: the five most serious problems on your screen, each with why it matters and how to fix it. No sign-in needed. Paid plans with more reviews are coming.",
+  },
+  {
+    q: "What does signing up add?",
+    a: "A change prompt for each finding, ready to paste into your AI design or coding tool. Signing up with Google keeps only your name, email, account ID and how many reviews you've used.",
+  },
+];
+
+/** The one call to action: an eye that glances at the arrow. */
+function Cta({ className = "" }: { className?: string }) {
+  return (
+    <Link className={`btn primary cta ${className}`} href="/demo">
+      <span className="cta-eye" aria-hidden="true">
+        <i />
+      </span>
+      Get a second look
+      <span className="cta-arrow" aria-hidden="true">
+        →
+      </span>
+    </Link>
+  );
+}
 
 export default async function ProductPage() {
   const auditEmail = process.env.NEXT_PUBLIC_AUDIT_EMAIL;
   const session = authConfigured ? await auth().catch(() => null) : null;
   const signedIn = Boolean(session?.user?.email);
-  const action = !authConfigured ? null : signedIn ? (
-    <Link className="btn primary btn-small" href="/app">
-      Open app
-    </Link>
-  ) : (
-    <form action={signInWithGoogle}>
-      <button type="submit" className="btn primary btn-small">
-        Sign in
-      </button>
-    </form>
-  );
 
   return (
     <>
       <div className="wrap">
-        <SiteHeader current="product" contextLink={{ href: "/demo", label: "Open demo ↗" }} action={action} />
+        <Brand />
       </div>
 
       <main id="main">
@@ -52,12 +72,10 @@ export default async function ProductPage() {
             <p className="subline">Expert UX judgment on any screen.</p>
             <p className="lede">One screenshot in. The five problems that matter most, with fixes.</p>
             <div className="actions">
-              <Link className="btn primary" href="/demo">
-                Try the demo <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="btn secondary" href="#how">
+              <Cta />
+              <a className="text-link" href="#how">
                 See how it works
-              </Link>
+              </a>
             </div>
             <p className="free-note">
               <span className="dot" aria-hidden="true" />
@@ -168,6 +186,77 @@ export default async function ProductPage() {
           </div>
         </section>
 
+        <section className="section flush-top" aria-labelledby="sample-title">
+          <div className="wrap sample">
+            <div className="sample-side">
+              <div>
+                <p className="kicker">Sample findings</p>
+                <h2 id="sample-title">Specific beats vague.</h2>
+              </div>
+              <p>Each finding says what&apos;s wrong, why it matters and the change to make.</p>
+            </div>
+            <SampleFindings />
+          </div>
+        </section>
+
+        <section className="section tint" aria-labelledby="who-title">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <p className="kicker">Made for the people in the room</p>
+                <h2 id="who-title">Useful from first draft to final handoff.</h2>
+              </div>
+            </div>
+            <ul className="audiences">
+              <li className="audience">
+                <div className="load-icon" aria-hidden="true">✦</div>
+                <h3>Product designers</h3>
+                <p>Pressure-test the screen before the critique, handoff or usability session.</p>
+              </li>
+              <li className="audience">
+                <div className="load-icon" aria-hidden="true">↗</div>
+                <h3>Product managers</h3>
+                <p>Turn “this feels hard” into a prioritised conversation your team can act on.</p>
+              </li>
+              <li className="audience">
+                <div className="load-icon" aria-hidden="true">+</div>
+                <h3>Small dev teams</h3>
+                <p>Catch high-impact friction without a dedicated research or accessibility team.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="maker-title">
+          <div className="wrap maker">
+            <div className="maker-photo" aria-hidden="true">
+              HS
+            </div>
+            <div>
+              <p className="kicker">Who&apos;s behind it</p>
+              <h2 id="maker-title">Harshal Sonar</h2>
+              <p className="maker-line">
+                14 years designing products in fintech and healthcare, where a confusing screen costs people money or
+                peace of mind. Second Look is that judgment, on call.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section flush-top" aria-labelledby="faq-title">
+          <div className="wrap faq">
+            <h2 id="faq-title">Questions</h2>
+            <div className="faq-list">
+              {FAQ.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section flush-top" aria-labelledby="honest-title">
           <div className="wrap">
             <div className="honest">
@@ -179,9 +268,7 @@ export default async function ProductPage() {
                   <strong>An honest second opinion,</strong> not a certification. Screenshots are never stored.
                 </p>
               </div>
-              <Link className="btn primary" href="/demo">
-                Try the demo <span aria-hidden="true">→</span>
-              </Link>
+              <Cta />
             </div>
           </div>
         </section>
@@ -191,6 +278,14 @@ export default async function ProductPage() {
         <span>
           <strong>Second Look</strong> · First review free
         </span>
+        {authConfigured && !signedIn ? (
+          <form action={signInWithGoogle} className="footer-signin">
+            <span>Signed up before?</span>
+            <button type="submit" className="text-btn">
+              Sign in
+            </button>
+          </form>
+        ) : null}
         {auditEmail ? (
           <a href={`mailto:${auditEmail}?subject=${encodeURIComponent("Second Look: human audit request")}`}>
             Request a human audit

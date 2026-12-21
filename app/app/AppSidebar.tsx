@@ -25,7 +25,7 @@ export default function AppSidebar({ name, signOut }: { name: string | null; sig
 
   return (
     <aside className="sidebar" aria-label="Second Look">
-      <Link className="brand" href="/" aria-label="Second Look, product page">
+      <Link className="brand" href="/app" aria-label="Second Look, new review">
         <span className="mark" aria-hidden="true" />
         Second Look
       </Link>
@@ -40,14 +40,6 @@ export default function AppSidebar({ name, signOut }: { name: string | null; sig
       >
         <span aria-hidden="true">+</span> New review
       </button>
-
-      <nav className="sidebar-nav" aria-label="App">
-        <a href="#main" aria-current="page">
-          Review
-        </a>
-        <Link href="/#friction-map">The Friction Map</Link>
-        <Link href="/">Product page</Link>
-      </nav>
 
       <div className="sidebar-plan">
         <p className="sidebar-label">Free plan</p>

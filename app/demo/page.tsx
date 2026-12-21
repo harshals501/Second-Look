@@ -8,7 +8,7 @@ import DemoApp from "./DemoApp";
 import { signInWithGoogle, signOutOfSecondLook } from "./actions";
 
 export const metadata: Metadata = {
-  title: "Try the demo · Second Look",
+  title: "Get a second look · Second Look",
   description: "Upload one screenshot of any screen and get the five most serious UX problems. Your first review is free.",
 };
 
