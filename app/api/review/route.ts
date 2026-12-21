@@ -3,6 +3,7 @@ import { ReviewFailure, runReview } from "@/lib/review";
 import { reserveReview, usageKind } from "@/lib/usage";
 import { lockForVisitor } from "@/lib/unlock";
 import { changePrompt } from "@/lib/changePrompt";
+import { toPublic } from "@/lib/publicResult";
 import { ACCEPTED_TYPES, MAX_CONTEXT_CHARS, MAX_FILE_BYTES, type ReviewError } from "@/lib/types";
 
 // A full run of 140 checks can take over a minute; Vercel functions allow 300 s.
@@ -54,10 +55,11 @@ export async function POST(req: Request) {
 
   try {
     const reviewed = await runReview(image, context, usageKind(slot.usage));
-    const full = {
+    // The public result names no checks or standards (lib/publicResult.ts).
+    const full = toPublic({
       ...reviewed,
       findings: reviewed.findings.map((f) => ({ ...f, change_prompt: changePrompt(f, reviewed.screen_profile, context) })),
-    };
+    });
     // Before sign-up: the top five findings, no change prompts, the rest sealed.
     const result = slot.usage.enforced && !slot.usage.signedIn ? lockForVisitor(full) : full;
     const res = NextResponse.json({ ...result, usage: slot.usage });

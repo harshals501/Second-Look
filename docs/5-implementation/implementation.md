@@ -127,6 +127,13 @@ Each step below is one prompt in the [prompt log](../../prompts/README.md). The 
 2. Prompts reach the browser only after Google sign-up, for the screen just reviewed; each has a Copy button with a status message.
 3. One free review per person. Sign-up gives no extra reviews; "More reviews are coming with paid plans" replaces the daily allowance.
 
+#### Step 9: The Friction Map in public ([prompt 009](../../prompts/009-friction-map.md))
+
+1. Harshal asked that the public site name no framework, standard or load, and reveal no checks. The product page's framework section became **The Friction Map**: five steps (Glance, Grasp, Decide, Remember, Reach), 14 years of UX experience built into one brain, and 140-plus expert checks.
+2. The review API no longer sends a finding's check, check ID, critique entry or the standards behind it. `lib/publicResult.ts` replaces them with the finding's Friction Map step (one step per load: visual is Glance, intellectual Grasp, mental Decide, memory Remember, motor Reach) and a flag for whether it draws on a critique. The never-claim list loses its guideline numbers. Server logs still record check IDs.
+3. The prompt now tells the model never to name a standard, guideline number, heuristic, principle, load or check in a finding.
+4. Internally nothing changed: the knowledge base, the checks and the review logic are the same.
+
 ## 3. The system at a glance
 
 ```mermaid
@@ -360,7 +367,7 @@ The Five Loads Lens v1 is Second Look's own framework. A screen is read through 
 3. **universal design principles**;
 4. **the five loads:** visual, intellectual, mental, memory and motor.
 
-Checks C01 to C15 come from the senior living critique guide. C16 to C27 cover what the framework adds beyond it. The 113 checks added later are listed in 9.1. The full rationale is in [The Five Loads Lens](../3-frameworks/five-loads-lens.md). Roles: OA older adult, FC family caregiver, CS care staff, Op operator.
+Checks C01 to C15 come from the senior living critique guide. C16 to C27 cover what the framework adds beyond it. 113 more checks were added on Dec 21, 2026 (prompt 007); they live in Notion and aren't listed here. The full rationale is in [The Five Loads Lens](../3-frameworks/five-loads-lens.md). Roles: OA older adult, FC family caregiver, CS care staff, Op operator.
 
 | ID | Check | WCAG | Heuristic | Principle | Load | Roles | From a screenshot |
 |---|---|---|---|---|---|---|---|
@@ -393,126 +400,6 @@ Checks C01 to C15 come from the senior living critique guide. C16 to C27 cover w
 | C27 | Low-effort gestures | – | – | – | motor | OA, FC, CS, Op | partly |
 
 **Never claim** (one screenshot can't show these, so no finding may cite them): alt text (1.1.1), code structure (1.3.1), keyboard use (2.1.1), focus visible (2.4.7, 2.4.11), reflow (1.4.10), text spacing (1.4.12), name and role (4.1.2), and text resize to 200% (1.4.4). The list is in Notion as the `Never claim` rows, so editing it there changes both the prompt and the note under each result.
-
-### 9.1 The 113 checks added on Dec 21, 2026
-
-Approved by Harshal from the candidate list (Group A). They apply to every user role. Checks per pack across all 140: General 96, AI-generated 12, Fintech 7, Healthcare 7, E-commerce 6, Privacy 5, AI products 5, Dashboards 1, Mobile apps 1.
-
-| ID | Check | Pack | Load | From a screenshot |
-|---|---|---|---|---|
-| C28 | One primary action stands out | General | – | yes |
-| C29 | States are visible | General | – | yes |
-| C30 | Clickable things look clickable | General | – | yes |
-| C31 | Key content isn't cut off | General | – | yes |
-| C32 | Nothing covers the task | General | – | yes |
-| C33 | Scannable structure | General | – | yes |
-| C34 | Readable line length | General | – | yes_estimated |
-| C35 | Comfortable line spacing | General | – | yes_estimated |
-| C36 | Small, consistent type scale | General | – | yes |
-| C37 | Colour meaning stays consistent | General | – | yes |
-| C38 | Colour-blind safe palettes | General | – | yes |
-| C39 | Readable charts | General | – | yes |
-| C40 | Numbers line up | General | – | yes |
-| C41 | Fits the viewport | General | – | partly |
-| C42 | No images of text | General | – | partly |
-| C43 | Dark theme contrast | General | – | yes_estimated |
-| C44 | Images earn their place | General | – | yes |
-| C45 | Clear screen purpose | General | – | yes |
-| C46 | Where am I | General | – | yes |
-| C47 | Buttons and links say what they do | General | – | yes |
-| C48 | Plain language | General | – | yes |
-| C49 | Abbreviations explained | General | – | yes |
-| C50 | Numbers have context | General | – | yes |
-| C51 | Dates and times unambiguous | General | – | yes |
-| C52 | Consequence before commit | General | – | yes |
-| C53 | Manageable choices | General | – | yes |
-| C54 | Sensible defaults | General | – | partly |
-| C55 | Progressive disclosure | General | – | yes |
-| C56 | Required and optional marked | General | – | yes |
-| C57 | Format shown before entry | General | – | yes |
-| C58 | Ask only what's needed | General | – | yes |
-| C59 | Questions in a logical order | General | – | yes |
-| C60 | Instructions come first | General | – | yes |
-| C61 | Empty states guide | General | – | yes_if_shown |
-| C62 | Filter and search state visible | General | – | yes |
-| C63 | Platform conventions | General | – | yes |
-| C64 | Side-by-side comparison | General | – | yes |
-| C65 | Disabled controls explained | General | – | yes |
-| C66 | System status visible | General | – | yes |
-| C67 | Feedback after action | General | – | yes_if_shown |
-| C68 | Destructive actions look different | General | – | yes |
-| C69 | Undo or confirm for risky actions | General | – | partly |
-| C70 | Review before legal or money steps | General | – | partly |
-| C71 | What happens next | General | – | yes |
-| C72 | No false urgency | General | – | yes |
-| C73 | No guilt-trip copy | General | – | yes |
-| C74 | No pre-ticked opt-ins | General | – | yes |
-| C75 | Fair choice design | General | – | yes |
-| C76 | Easy way out | General | – | partly |
-| C77 | No needless interruptions | General | – | yes |
-| C78 | Badges in proportion | General | – | yes |
-| C79 | Trust at sensitive moments | General | – | yes |
-| C80 | Sensitive data shown carefully | General | – | yes |
-| C81 | Motion can be paused | General | – | partly |
-| C82 | Waits are explained | General | – | yes_if_shown |
-| C83 | Error and offline states recover | General | – | yes_if_shown |
-| C84 | Icons have text labels | General | – | yes |
-| C85 | Key destinations not hidden | General | – | yes |
-| C86 | Earlier choices carried forward | General | – | yes |
-| C87 | Progress in multi-step flows | General | – | yes |
-| C88 | Same thing, same name | General | – | yes |
-| C89 | Long numbers chunked | General | – | yes |
-| C92 | Dragging has a tap alternative | General | – | partly |
-| C94 | Close and dismiss easy to hit | General | – | yes |
-| C95 | Main actions within thumb reach | General | – | yes |
-| C96 | Big targets for frequent actions | General | – | partly |
-| C97 | Less typing | General | – | partly |
-| C98 | Key action not buried | General | – | partly |
-| C100 | Field size fits the input | General | – | yes |
-| R01 | Reject on the first layer of a cookie banner | Privacy | – | yes |
-| R02 | No pre-ticked consent boxes | Privacy | – | yes |
-| R03 | Accept and reject equally prominent | Privacy | – | yes |
-| R04 | Purpose stated where data is collected | Privacy | – | partly |
-| R06 | Privacy opt-out link visible | Privacy | – | partly |
-| R07 | Final order button says it commits to pay | E-commerce | – | yes |
-| R08 | Discount shows lowest price of last 30 days | E-commerce | – | partly |
-| R09 | Subscription terms shown before paying | E-commerce | – | yes |
-| R10 | Total price with mandatory fees up front | E-commerce | – | yes |
-| R11 | Amount and payee on the payment approval screen | Fintech | – | yes |
-| R12 | Payee name check shown before sending | Fintech | – | yes_if_shown |
-| R13 | Fees, rate and amount received before paying | Fintech | – | yes |
-| R14 | APR and finance charge most prominent | Fintech | – | yes |
-| R15 | People told they're dealing with AI | AI products | – | yes |
-| R16 | Only the health data the task needs | Healthcare | – | partly |
-| R17 | Identifiers masked in lists and shared views | Healthcare | – | yes |
-| R18 | Two patient identifiers in patient context | Healthcare | – | yes |
-| R19 | No error-prone abbreviations or dose formats | Healthcare | – | yes |
-| R20 | Look-alike drug names told apart | Healthcare | – | yes |
-| P01 | Units always shown with vitals and doses | Healthcare | – | yes |
-| P02 | Alarm priority levels look different | Healthcare | – | yes |
-| P03 | Amounts show currency, sign, consistent decimals | Fintech | – | yes |
-| P04 | Pending and completed transactions look different | Fintech | – | yes |
-| P05 | Warning before an instant, irreversible transfer | Fintech | – | yes_if_shown |
-| P06 | Delivery cost and date before checkout | E-commerce | – | yes |
-| P07 | Guest checkout offered | E-commerce | – | yes |
-| P08 | Data freshness shown | Dashboards | – | yes |
-| P09 | Permission explained before the system prompt | Mobile apps | – | yes_if_shown |
-| P10 | Sources or reasons shown for an AI answer | AI products | – | yes |
-| P11 | Easy to correct or edit AI output | AI products | – | yes |
-| P12 | States what the AI can and can't do | AI products | – | yes |
-| P13 | Limits or uncertainty shown in context | AI products | – | yes |
-| A01 | Placeholder text left in | AI-generated | – | yes |
-| A02 | Made-up or impossible data | AI-generated | – | yes |
-| A03 | Generic template look | AI-generated | – | yes |
-| A04 | Spacing drifts | AI-generated | – | yes |
-| A05 | Component drift | AI-generated | – | yes |
-| A06 | Weak hierarchy | AI-generated | – | yes |
-| A07 | Trendy low-contrast styling | AI-generated | – | yes |
-| A08 | Icon soup | AI-generated | – | yes |
-| A09 | Copy that sounds generated | AI-generated | – | yes |
-| A12 | Wrong domain conventions | AI-generated | – | yes |
-| A13 | Vanity dashboard | AI-generated | – | yes |
-| A14 | Content too tidy | AI-generated | – | partly |
 
 ## 10. The Opus 5.5 call through OpenRouter
 

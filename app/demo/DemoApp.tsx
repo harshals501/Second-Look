@@ -210,8 +210,8 @@ export default function DemoApp({
           <p className="eyebrow">Try the demo</p>
           <h1 id="demo-title">Review one screen.</h1>
           <p className="intro">
-            Upload a screenshot of any web or mobile screen. Second Look runs every check that applies through The Five Loads
-            Lens and shows what fails, most serious first.
+            Upload a screenshot of any web or mobile screen. Second Look runs 140-plus expert checks across The Friction Map
+            and shows what fails, most serious first.
           </p>
 
           <Allowance usage={usage} signIn={signIn} signOut={signOut} />
@@ -475,7 +475,7 @@ function Loading({ previewUrl }: { previewUrl: string | null }) {
       </div>
       <div className="loading-box">
         <div className="pulse" aria-hidden="true" />
-        <strong>Looking through the five loads</strong>
+        <strong>Mapping the friction</strong>
         <p>About 30 seconds to complete this.</p>
       </div>
     </div>
@@ -653,8 +653,8 @@ function Result({
 
       <footer className="result-footer">
         <p>
-          Reviewed through <strong>{result.framework.name}</strong> v{result.framework.version} by {result.model}, with the
-          knowledge base as of {result.framework.kb_updated}
+          Reviewed by the Second Look brain on <strong>{result.framework.name}</strong>, using {result.model}, with checks
+          as of {result.framework.kb_updated}
           {result.framework.kb_source === "snapshot" ? " (a saved copy, because the live one couldn't be reached)" : ""}.
         </p>
         <details>

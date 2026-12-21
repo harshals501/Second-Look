@@ -1,19 +1,19 @@
 import Link from "next/link";
 import SiteHeader from "./components/SiteMenu";
 
-const LOADS = [
-  { n: "01", name: "Visual load", q: "Can people see and read it?" },
-  { n: "02", name: "Intellectual load", q: "Can people understand it?" },
-  { n: "03", name: "Mental load", q: "How much effort to decide and act?" },
-  { n: "04", name: "Memory load", q: "What do people have to remember?" },
-  { n: "05", name: "Motor load", q: "How easy is it to tap and move through?" },
+// The Friction Map: how the Second Look brain reads a screen.
+const STEPS = [
+  { n: "01", name: "Glance", q: "Can people see it at a glance?" },
+  { n: "02", name: "Grasp", q: "Does it make sense without thinking?" },
+  { n: "03", name: "Decide", q: "Is the next step effortless?" },
+  { n: "04", name: "Remember", q: "Does the screen remember, so people don't have to?" },
+  { n: "05", name: "Reach", q: "Is every tap easy to land?" },
 ];
 
-const LAYERS = [
-  { name: "WCAG 2.2", note: "The accessibility standard" },
-  { name: "Nielsen's heuristics", note: "Ten usability rules of thumb" },
-  { name: "Design principles", note: "Hierarchy, grouping, feedback" },
-  { name: "The five loads", note: "The effort a person feels" },
+const BRAIN = [
+  { big: "14 years", note: "of hands-on UX judgment, built into one brain" },
+  { big: "140+", note: "expert checks, and the list keeps growing" },
+  { big: "About a minute", note: "from one screenshot to a ranked list of fixes" },
 ];
 
 export default function ProductPage() {
@@ -84,7 +84,7 @@ export default function ProductPage() {
             <div className="finding-float" aria-hidden="true">
               <span className="severity major">Major · High confidence</span>
               <strong>Unselected dates are too close in tone to the page background.</strong>
-              <small>Visual load · contrast</small>
+              <small>Glance · contrast</small>
             </div>
           </div>
         </section>
@@ -109,8 +109,8 @@ export default function ProductPage() {
               </li>
               <li className="step">
                 <span className="step-num">02 / Review</span>
-                <h3>We apply the lens</h3>
-                <p>Second Look reads it through five kinds of effort people feel when they use an interface.</p>
+                <h3>The brain reads it</h3>
+                <p>14 years of UX experience and 140-plus expert checks walk your screen along The Friction Map.</p>
                 <div className="arrow" aria-hidden="true">↘</div>
               </li>
               <li className="step">
@@ -123,17 +123,20 @@ export default function ProductPage() {
           </div>
         </section>
 
-        <section className="section" id="lens" aria-labelledby="lens-title">
+        <section className="section" id="friction-map" aria-labelledby="map-title">
           <div className="wrap">
             <div className="section-head">
               <div>
-                <p className="kicker">The review framework</p>
-                <h2 id="lens-title">The Five Loads Lens.</h2>
+                <p className="kicker">How the Second Look brain works</p>
+                <h2 id="map-title">The Friction Map.</h2>
               </div>
-              <p className="section-intro">A plain-language way to ask where a screen is asking too much of the person using it.</p>
+              <p className="section-intro">
+                We find every spot where your screen makes people work too hard. The brain walks your screen the way a
+                seasoned designer would, in five moves, and marks each place where someone slows down, hesitates or gives up.
+              </p>
             </div>
             <ol className="loads">
-              {LOADS.map((l) => (
+              {STEPS.map((l) => (
                 <li className="load" key={l.n}>
                   <div className="load-icon" aria-hidden="true">
                     {l.n}
@@ -143,18 +146,19 @@ export default function ProductPage() {
                 </li>
               ))}
             </ol>
-            <p className="note">
-              Every finding names the check it comes from. Each check stands on four layers, with extra depth for screens used by
-              older adults and the people who care for them:
-            </p>
-            <ul className="layers">
-              {LAYERS.map((l) => (
-                <li key={l.name}>
-                  <b>{l.name}</b>
+            <ul className="layers brain">
+              {BRAIN.map((l) => (
+                <li key={l.big}>
+                  <b>{l.big}</b>
                   <span>{l.note}</span>
                 </li>
               ))}
             </ul>
+            <p className="note">
+              Fourteen years of reviewing real products, distilled into one brain that never gets tired and never skims. You
+              don&apos;t get a checklist. You get the few things that matter most on this screen, why they matter to the person
+              using it, and the change to make.
+            </p>
           </div>
         </section>
 
@@ -227,7 +231,7 @@ export default function ProductPage() {
                 What Second Look is not
               </h2>
               <p>
-                <strong>An honest second opinion.</strong> Not a WCAG certification or medical advice. One screenshot can't show
+                <strong>An honest second opinion.</strong> Not an accessibility certification or medical advice. One screenshot can't show
                 everything, like keyboard use or screen reader labels. Screenshots are never stored.
               </p>
             </div>

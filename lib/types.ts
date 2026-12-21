@@ -17,18 +17,23 @@ export interface ScreenProfile {
 
 export interface Finding {
   id: string;
-  check_id: string;
-  /** Harshal's critique entry this draws on, or null. */
-  entry_id: string | null;
+  /** Server only: the public result leaves out the check (lib/publicResult.ts). */
+  check_id?: string;
+  /** Harshal's critique entry this draws on, or null. Server only. */
+  entry_id?: string | null;
   severity: Severity;
   confidence: Confidence;
   issue: string;
   why_it_matters: string;
   fix: string;
-  /** The check this finding cites, as the knowledge base had it. */
-  check: CheckInfo;
-  /** The critique entry it draws on, if any. */
-  entry: { id: string; issue: string } | null;
+  /** The check this finding cites, as the knowledge base had it. Server only. */
+  check?: CheckInfo;
+  /** The critique entry it draws on, if any. Server only. */
+  entry?: { id: string; issue: string } | null;
+  /** The Friction Map step it sits in: Glance, Grasp, Decide, Remember or Reach. */
+  step?: string;
+  /** Whether it draws on a real critique. */
+  from_critique?: boolean;
   /** A prompt to paste into an AI tool to make the fix. Sent only after sign-in. */
   change_prompt?: string;
 }

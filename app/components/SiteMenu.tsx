@@ -9,7 +9,7 @@ const ITEMS = [
   { href: "/", label: "Product page", num: "01", page: "product" },
   { href: "/demo", label: "Try the demo", num: "02", page: "demo" },
   { href: "/#how", label: "How it works", num: "03", page: null },
-  { href: "/#lens", label: "The Five Loads Lens", num: "04", page: null },
+  { href: "/#friction-map", label: "The Friction Map", num: "04", page: null },
 ] as const;
 
 /** The shared header: wordmark, one contextual link and the Menu popover. */

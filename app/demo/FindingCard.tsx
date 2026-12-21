@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import type { CheckInfo, Finding } from "@/lib/types";
+import type { Finding } from "@/lib/types";
 
 const SEVERITY = { critical: "Critical", major: "Major", minor: "Minor" } as const;
 const CONFIDENCE = { high: "High confidence", medium: "Medium confidence", low: "Low confidence" } as const;
@@ -29,7 +29,6 @@ export default function FindingCard({
 }) {
   const [vote, setVote] = useState<Vote>(null);
   const bodyId = useId();
-  const { check, entry } = finding;
 
   return (
     <article className={`finding${open ? " open" : ""}`}>
@@ -69,19 +68,10 @@ export default function FindingCard({
           </p>
         ) : null}
 
-        <details className="source">
-          <summary>Source</summary>
-          <p>
-            <strong>
-              {framework}, check {check.number}: {check.name}.
-            </strong>{" "}
-            {check.look_for}.
-          </p>
-          <p>
-            Built on: {basis(check).join(" · ")}. Source: {check.source}.
-          </p>
-          <p>{entry ? `Draws on critique entry ${entry.id}: ${entry.issue}` : "No critique entry yet; this rests on the check alone."}</p>
-        </details>
+        <p className="step-tag">
+          <span className="mono">{framework}</span> {finding.step ?? "Glance"}
+          {finding.from_critique ? <span> · backed by a real-world critique</span> : null}
+        </p>
 
         <div className="feedback" role="group" aria-label={`Feedback on finding ${index}`}>
           <button type="button" aria-pressed={vote === "helpful"} onClick={() => setVote(vote === "helpful" ? null : "helpful")}>
@@ -106,16 +96,6 @@ export default function FindingCard({
       </div>
     </article>
   );
-}
-
-function basis(check: CheckInfo): string[] {
-  const { wcag, heuristic, principle, load } = check;
-  return [
-    wcag && `WCAG ${wcag}`,
-    heuristic && `Nielsen heuristic ${heuristic}`,
-    principle && `design principle: ${principle.toLowerCase()}`,
-    `${load.join(" and ")} load`,
-  ].filter(Boolean) as string[];
 }
 
 function ChangePrompt({ text, index }: { text: string; index: number }) {
