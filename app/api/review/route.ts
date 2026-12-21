@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { ReviewFailure, runReview } from "@/lib/review";
+import { reserveReview, usageKind } from "@/lib/usage";
 import { ACCEPTED_TYPES, MAX_CONTEXT_CHARS, MAX_FILE_BYTES, type ReviewError } from "@/lib/types";
 
 // Opus with an image usually answers well inside this; Vercel Hobby allows 60 s.
@@ -42,9 +43,26 @@ export async function POST(req: Request) {
   if (context.length > MAX_CONTEXT_CHARS)
     return fail(400, "context_too_long", `Keep the context to ${MAX_CONTEXT_CHARS} characters.`);
 
+  // Usage limit: one free review, then Google sign-in (lib/usage.ts).
+  const slot = await reserveReview(req);
+  if (!slot.ok) {
+    console.log(JSON.stringify({ event: "review_limited", reason: slot.reason }));
+    return slot.reason === "sign_in_required"
+      ? fail(401, "sign_in_required", "You've used your free review. Sign in with Google to keep going. It's free.")
+      : fail(
+          429,
+          "daily_limit",
+          `You've used today's ${slot.usage.limit} reviews. Come back tomorrow for more. Nothing was stored.`,
+        );
+  }
+
   try {
-    return NextResponse.json(await runReview(image, context));
+    const result = await runReview(image, context, usageKind(slot.usage));
+    const res = NextResponse.json({ ...result, usage: slot.usage });
+    if (slot.setCookie) res.headers.append("Set-Cookie", slot.setCookie);
+    return res;
   } catch (err) {
+    await slot.release().catch(() => {});
     console.log(
       JSON.stringify({
         event: "review_failed",

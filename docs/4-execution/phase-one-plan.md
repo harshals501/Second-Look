@@ -93,6 +93,11 @@ Tested against local mocks of OpenRouter and the Notion API. **No real review ha
 5. Go or no-go against the launch bar. The page has `noindex` until the go.
 6. Public launch with the eval table and build log. Where it's linked from, and the subdomain, are Harshal's call.
 
+### 6a. Revamp to the design system (done Dec 21, prompt 006)
+
+- Product page at `/`, demo at `/demo`, shared Menu, copy broadened to any screen.
+- Usage limit: one free review, then Google sign-in. Harshal adds `AUTH_SECRET`, `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` in Vercel to turn it on.
+
 ### 7. After launch
 
 - Read each review's log line and feedback daily; add critique entries; post a v1.1 note in the build log (PRD 9.2).

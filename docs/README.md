@@ -26,6 +26,10 @@ Everything behind Second Look, kept next to the code so the journey from idea to
 
 - [Technical implementation](5-implementation/implementation.md) (Dec 21, 2026): how phase one was built, step by step, and how it works end to end: the UI, the review API, Opus 5.5 through OpenRouter, the Notion knowledge base and its fallbacks, the Five Loads Lens checks, the guardrails, the env vars and the Vercel deploy.
 
+## 6. Design
+
+- [Second Look design system](6-design/design-system.md) (Dec 21, 2026): the source of truth for every page: tokens, Inter and DM Mono, the shared Menu, components, motion and accessibility rules.
+
 ## Build log
 
 Every prompt given to Claude Code, with what came back, is in [`prompts/`](../prompts/README.md).

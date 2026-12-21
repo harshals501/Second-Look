@@ -8,7 +8,7 @@ Written Dec 21, 2026. This document covers how phase one of Second Look was buil
 2. [How it was built](#2-how-it-was-built)
 3. [The system at a glance](#3-the-system-at-a-glance)
 4. [Repository layout](#4-repository-layout)
-5. [The UI](#5-the-ui)
+5. [The UI](#5-the-ui) and [the usage limit](#5a-the-usage-limit)
 6. [The review API](#6-the-review-api)
 7. [The review pipeline](#7-the-review-pipeline)
 8. [The Notion knowledge base and its fallbacks](#8-the-notion-knowledge-base-and-its-fallbacks)
@@ -160,44 +160,53 @@ What happens during one review:
 
 ## 5. The UI
 
-**One page, one form, one result.** It's a client component (`ReviewTool`) inside a server-rendered page.
+*Revamped on Dec 21, 2026 (prompt 006) to follow [the design system](../6-design/design-system.md), which is the source of truth for every page. The first version is described in the git history at commit 39ebf83.*
 
-**States.** The tool is always in exactly one state:
+**Two pages, one header.**
 
-- `empty`
-- `reviewing`: "Reading your screen. This can take up to 30 seconds."
-- `result`, which is one of: off-topic, not sure, no confident issues, or findings
-- `error`: "Please wait a moment" for rate limits, otherwise "The review didn't finish", with a Try again button that resends the same file and context
+- `/` is the product page: hero ("Second Look. Expert UX judgment on any screen."), How it works, The Five Loads Lens with its four layers, a sample finding, who it's for, an honest note and the footer. It's static and has no pricing; it says the product is free to use.
+- `/demo` is the review tool, rendered per request so its sign-in setup always matches the environment.
+- Both use `SiteMenu.tsx`: the wordmark, one contextual link and a Menu button (at least 44 px) that opens a 240 px popover with Product page, Try the demo, How it works and The Five Loads Lens. Escape closes it and returns focus to the button; a click outside closes it; the current page has `aria-current="page"` and a mint marker.
+- Fonts are Inter and DM Mono through `next/font`. Tokens, components, motion and breakpoints are in `app/globals.css`, in rem so text scales.
 
-**Upload.**
+**Demo layout.**
 
-- By file picker or drag and drop. PNG, JPG and WebP only, up to 5 MB, checked in the browser first.
-- A thumbnail preview is shown. The object URL is revoked when the file changes.
-- Before sending, `scaleForReview()` draws images longer than 2576 px on the long edge onto a canvas at that size. Opus reads screenshots best at native resolution up to that size, and the smaller upload is faster. PNG stays PNG; other types become JPEG at quality 0.92. If scaling fails, or the result would be over 5 MB, the original is sent.
+- Before the first Review click only the upload panel shows; there's never an empty findings column.
+- After Review, at widths over 800 px, the page splits into two columns: the upload panel (about 43%) and the results, which scroll on their own.
+- At 800 px and below, the Review button is fixed to the bottom of the screen and the results open in a native `<dialog>` shown with `showModal()`, so focus stays inside it. "Close results" or Escape closes it; "Show results" reopens it.
+- There's no demo state toggle in the live build.
 
-**Context line.** Optional, up to 200 characters, with a live count. The server treats it as content to review, never as instructions.
+**States.** The results show exactly one of:
 
-**Result.**
+- *reviewing:* the uploaded screenshot in a scanning frame with a sheen and progress bar, and "About 30 seconds to complete this.";
+- *findings:* "N findings, most serious first", the screen profile (who uses it, device, moment), then the finding cards;
+- *not sure*, *no confident findings*, or *off-topic* ("That doesn't look like a product screen");
+- *sign in to keep reviewing* with a Google sign-in button, *that's today's reviews*, or an error with Try again.
 
-- *Who this screen is for:* roles, device and moment, with "This is what Second Look assumed. If it's wrong, add context and review again."
-- *Findings:* an ordered list of cards, most serious first.
-- *Each card:*
-  - a severity badge (Critical "!", Major "▲", Minor "●"), the confidence level, the issue as a heading, then why it matters and the fix;
-  - *Source* (a toggle with `aria-expanded`) names the Five Loads Lens check, what it looks for, what it's built on (WCAG criterion, Nielsen heuristic, design principle, load) and its source, plus the critique entry it draws on, if any;
-  - *Helpful* and *Not helpful* are toggle buttons (`aria-pressed`). Feedback isn't recorded anywhere yet (see section 17).
-  - *Dismiss* hides a card for this view.
-- *Method note:* the framework name and version, the model that served the review, the knowledge base date (flagged if the saved copy was used), and the list of things one screenshot can't show.
+**Finding cards** are collapsible. The summary row is a button (`aria-expanded`) with the severity label (Critical coral, Major yellow, Minor mint, always written), the issue and the confidence. The first card starts open; Expand all and Collapse all toggle the rest. The body has Why it matters and Fix, a Source disclosure (the check, what it's built on, the critique entry), and Helpful, Not helpful (`aria-pressed`) and Dismiss. Feedback isn't recorded anywhere yet.
 
-**Accessibility choices.**
+**Upload** works as before: file picker or drag and drop; PNG, JPG and WebP up to 5 MB, checked in the browser; a preview; `scaleForReview()` scales images over 2576 px on the long edge. The context field is optional, up to 200 characters.
 
-- Focus moves to the outcome heading after each review or error.
-- Severity never relies on colour alone.
-- Targets are at least 44 px tall.
-- Sizes are in rem, so 200% text doesn't overflow at 390 px wide.
-- Errors use `role="alert"` and fields have `aria-describedby`.
-- There's a skip link.
+**The allowance bar** above the upload reads `/api/usage` and shows "Your first review is free", the reviews left today, or a Sign in with Google / Sign out button. It's hidden when the limit is off.
 
-**Draft one, on purpose:** no UI skills, no component library, no icons beyond text glyphs.
+**Accessibility (WCAG 2.2 AA).**
+
+- Focus moves to the results heading after each review or error; a polite live region announces progress and the outcome.
+- Text contrast is at least 4.5:1. Some reference colours were darkened for this: the sample panel gradient and its text, the placeholder and the field and drop zone borders.
+- Targets are at least 44 px tall. Focus is a visible coral outline, including on the drop zone when its hidden file input has focus.
+- No horizontal scroll at 390 px with text at 200%, on both pages and in the dialog.
+- Motion is 180 to 350 ms ease-out, and `prefers-reduced-motion` turns it off.
+
+## 5a. The usage limit
+
+Each review costs about 8 US cents (about 9 rupees), and the link is public, so reviews are counted.
+
+- **No sign-in:** one free review per browser (a signed, HttpOnly `sl_visitor` cookie), and at most 3 free reviews per network address, so clearing cookies doesn't reset it while a shared office network still gets a few.
+- **Signed in with Google** (Auth.js, JWT sessions, no database): `SIGNED_IN_DAILY_LIMIT` reviews a day, 5 by default, counted per hashed email per UTC day.
+- The count is taken before the model is called and given back if the review fails, so a failed review costs the visitor nothing.
+- When the limit is reached, `/api/review` answers 401 `sign_in_required` or 429 `daily_limit` without calling the model, and logs `review_limited`.
+- Counts live in Upstash Redis if its REST variables are set (they hold across server instances), otherwise in the cookie plus the server instance's memory. Keys hold only HMAC hashes, never an email or address.
+- **If `AUTH_SECRET`, `AUTH_GOOGLE_ID` or `AUTH_GOOGLE_SECRET` is missing, the limit is off** and reviews work as before. The `review_completed` log line records `allowance` as `off`, `free` or `signed_in`.
 
 ## 6. The review API
 
@@ -509,6 +518,10 @@ Every drop reason is counted in the log, which shows how often the model needs c
 | `NOTION_ENTRIES_DATA_SOURCE_ID` | Optional | Only if the critique entries database is recreated. |
 | `KB_CACHE_SECONDS` | Optional | How long a Notion read is reused (default 300). |
 | `NEXT_PUBLIC_AUDIT_EMAIL` | Optional | Shows "Request a human audit" in the footer. It's built into the page, so redeploy after changing it. |
+| `AUTH_SECRET` | For the limit | Signs sessions and the visitor cookie. Generate with `npx auth secret` or `openssl rand -base64 32`. |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | For the limit | A Google OAuth web client. Redirect URI: `https://second-look-woad-six.vercel.app/api/auth/callback/google`. Without all three auth variables the limit is off. |
+| `SIGNED_IN_DAILY_LIMIT` | Optional | Reviews per signed-in person per day (default 5). |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Optional | Upstash Redis, so counts hold across server instances. Also read as `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. |
 | `OPENROUTER_BASE_URL`, `NOTION_API_BASE` | Testing only | Point the app at the local mocks. |
 
 ## 14. The Vercel deploy
@@ -582,6 +595,7 @@ npm run dev                  # http://localhost:3000
 - **Role mapping** for operators, and C16 to C27 applying to every role, are inferences still to confirm.
 - **Feedback buttons** record nothing until telemetry is chosen (PostHog or server logs).
 - **Rate limit** is per server instance. A Vercel firewall rule should replace it before a public launch.
+- **Usage counts** without Redis live in a cookie and one instance's memory, so someone who clears cookies and lands on a fresh instance can get another free review. Connect Upstash Redis to close that.
 - **Deployment protection** may put a Vercel login in front of the page (section 14).
 - **Spend:** set a monthly credit limit on the OpenRouter key.
 - **Not built yet:** the `/eval` and `/build-log` pages (F1.12), and draft two of the UI with the vetted skills.

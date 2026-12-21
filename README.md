@@ -1,8 +1,8 @@
 # Second Look
 
-A second opinion on senior living healthcare screens. Upload one screenshot of a screen used by older adults, their family caregivers or care staff, and get up to five UX findings, each naming the check it comes from. It says "not sure" rather than guess, and declines screens that aren't senior living.
+Expert UX judgment on any screen. Upload one screenshot of a web, mobile, tablet or desktop screen and get up to five findings, most serious first, each with why it matters, how to fix it and the check it comes from. It says "not sure" rather than guess, and declines images that aren't product screens. Its deepest expertise is screens used by older adults and the people who care for them.
 
-**Status:** phase one, draft one (built without UI skills). Built end to end: the page, the review route, and a knowledge base in Notion. The review calls Claude Opus 5.5 through OpenRouter and reviews through **The Five Loads Lens v1**, read from Notion at runtime. Nothing is deployed.
+**Status:** phase one. Live on Vercel as its own project. Two pages: the product page (`/`) and the demo (`/demo`), styled from [the design system](docs/6-design/design-system.md). The review calls Claude Opus 5.5 through OpenRouter and reviews through **The Five Loads Lens v1**, read from Notion at runtime. Free to use: one review without sign-in, then Google sign-in for a daily allowance.
 
 ## Run it
 
@@ -16,6 +16,8 @@ Copy `.env.example` to `.env.local` and set:
 
 - `OPENROUTER_API_KEY`: the review model. Without it the page loads but every review returns "isn't connected to its review model yet".
 - `NOTION_TOKEN`: a Notion internal integration token, with the "Second Look knowledge base" page shared with that integration. Without it the review uses `kb/snapshot.json`.
+
+- `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`: turn on the usage limit (one free review, then Google sign-in). Without all three, reviews are unlimited. See `.env.example` for the optional daily limit and Redis store.
 
 `npm run kb:pull` refreshes `kb/snapshot.json` from Notion. Commit it after a pull that changed it, so the fallback stays current.
 
@@ -42,10 +44,15 @@ The screenshot is held in memory for the request and never stored. Server logs c
 
 | Path | What it is |
 |------|------------|
-| `app/page.tsx` | The page: intro, privacy note, footer |
-| `app/components/ReviewTool.tsx` | Upload, context, states, result |
-| `app/components/FindingCard.tsx` | One finding: severity, source, feedback |
-| `app/api/review/route.ts` | Upload checks, then the review |
+| `app/page.tsx` | The product page |
+| `app/components/SiteMenu.tsx` | Shared header: wordmark, contextual link, Menu |
+| `app/demo/DemoApp.tsx` | The demo: upload, context, states, results panel or dialog |
+| `app/demo/FindingCard.tsx` | One collapsible finding: severity, why, fix, source, feedback |
+| `app/demo/actions.ts` | Google sign-in and sign-out (server actions) |
+| `app/api/review/route.ts` | Upload checks, usage limit, then the review |
+| `app/api/usage/route.ts` | The visitor's remaining reviews |
+| `auth.ts`, `lib/usage.ts` | Google sign-in (Auth.js) and the usage counts |
+| `app/globals.css` | Design system tokens and components |
 | `lib/review.ts` | Prompt, OpenRouter call, code checks |
 | `lib/kb/notion.ts` | Reads the two Notion databases |
 | `lib/kb/index.ts` | 5-minute copy and fallbacks |
@@ -54,7 +61,7 @@ The screenshot is held in memory for the request and never stored. Server logs c
 | `scripts/pull-kb.ts` | `npm run kb:pull`: refresh the snapshot from Notion |
 | `lib/types.ts` | The review output contract (PRD v1, 5.4) |
 | `prompts/` | Numbered log of every build prompt and its result |
-| `docs/` | PRD, research, frameworks and the phase-one plan behind it all |
+| `docs/` | PRD, research, frameworks, the phase-one plan, implementation and the design system |
 
 ## Rules for this repo
 

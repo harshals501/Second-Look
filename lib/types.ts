@@ -7,6 +7,9 @@ export type Severity = "critical" | "major" | "minor";
 export type Confidence = "high" | "medium" | "low";
 
 export interface ScreenProfile {
+  /** Who uses the screen, in plain words. */
+  audience: string;
+  /** Care roles, when the screen is for older adults or their carers; else empty. */
   user_roles: UserRole[];
   device: string;
   task_moment: string;
@@ -56,6 +59,16 @@ export interface ReviewResult {
     /** What one screenshot can't show, so Second Look never checks it. */
     never_claim: string[];
   };
+  /** The visitor's allowance after this review (added by the route). */
+  usage?: Usage;
+}
+
+export interface Usage {
+  enforced: boolean;
+  signedIn: boolean;
+  name: string | null;
+  remaining: number;
+  limit: number;
 }
 
 export type ReviewErrorCode =
@@ -67,7 +80,9 @@ export type ReviewErrorCode =
   | "declined"
   | "incomplete"
   | "not_configured"
-  | "server_error";
+  | "server_error"
+  | "sign_in_required"
+  | "daily_limit";
 
 export interface ReviewError {
   error: ReviewErrorCode;

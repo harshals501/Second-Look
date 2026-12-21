@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
+import { DM_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "Second Look: a second opinion on senior living screens",
+  title: "Second Look: expert UX judgment on any screen",
   description:
-    "Upload one screenshot of a senior living healthcare screen and get up to five expert UX findings, each naming the check it comes from.",
-  robots: { index: false, follow: false }, // Not public until Harshal says yes.
+    "Upload one screenshot of any web or mobile screen and get up to five expert UX findings, most serious first, each with why it matters and how to fix it. Free to use.",
+  // Kept out of search engines until Harshal says the link can be found by search.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${dmMono.variable}`}>
       <body>
         <a className="skip-link" href="#main">
-          Skip to the review tool
+          Skip to content
         </a>
         {children}
       </body>
