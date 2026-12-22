@@ -1,11 +1,20 @@
 import Link from "next/link";
 import Brand from "./components/Brand";
+import CopyCode from "./components/CopyCode";
 
 // Second Look is a skill for Claude Code. This site explains what it does and
 // lets a developer download it. There is no product here: no uploads, no
 // sign-in, no reviews run on this site.
 
 const SKILL_FILE = "/skill/second-look/SKILL.md";
+
+// Copyable set-up lines for Step 2 and Step 3 of "How to use it".
+const MOVE_MAC = "mkdir -p ~/.claude/skills/second-look && mv ~/Downloads/SKILL.md ~/.claude/skills/second-look/SKILL.md";
+const MOVE_WIN =
+  'New-Item -ItemType Directory -Force "$HOME\\.claude\\skills\\second-look" | Out-Null; Move-Item "$HOME\\Downloads\\SKILL.md" "$HOME\\.claude\\skills\\second-look\\SKILL.md" -Force';
+const KEY_MAC = "echo 'export SECOND_LOOK_TEAM_KEY=\"your-key\"' >> ~/.zshrc";
+const KEY_WIN = 'setx SECOND_LOOK_TEAM_KEY "your-key"';
+const RUN = "/second-look review this flow https://your-app-address";
 
 const STEPS = [
   {
@@ -226,42 +235,46 @@ export default function SkillPage() {
           <div className="wrap">
             <div className="section-head">
               <div>
-                <p className="kicker">Install</p>
-                <h2 id="install-title">Three steps to set it up</h2>
+                <p className="kicker">How to use it</p>
+                <h2 id="install-title">Three steps, about two minutes</h2>
               </div>
-              <p className="section-intro">Once per machine. After that, it's always there in Claude Code.</p>
+              <p className="section-intro">Set it up once per computer. After that, it&apos;s always there in Claude Code.</p>
             </div>
             <ol className="steps install-steps">
               <li className="step">
-                <span className="step-num">01 / Download</span>
+                <span className="step-num">Step 1</span>
                 <h3>Get the file</h3>
                 <p>
                   <a href={SKILL_FILE} download="SKILL.md">
                     Download SKILL.md
                   </a>
-                  . It's a short stub with no checks in it.
+                  . It&apos;s a short file with no checks in it. Your browser saves it in your Downloads folder.
                 </p>
               </li>
               <li className="step">
-                <span className="step-num">02 / Save</span>
-                <h3>Put it where Claude Code looks</h3>
-                <p>Save it as:</p>
-                <pre className="install-code">
-                  <code>~/.claude/skills/second-look/SKILL.md</code>
-                </pre>
+                <span className="step-num">Step 2</span>
+                <h3>Put it in Claude Code</h3>
+                <p>
+                  Move the file into Claude Code&apos;s skills folder, at <code className="inline-code">~/.claude/skills/second-look/SKILL.md</code>.
+                  Run the line for your computer in a terminal:
+                </p>
+                <CopyCode label="Mac or Linux" code={MOVE_MAC} />
+                <CopyCode label="Windows (PowerShell)" code={MOVE_WIN} />
+                <p>Then add the team key Harshal gave you, so the skill can fetch its checks:</p>
+                <CopyCode label="Mac or Linux" code={KEY_MAC} />
+                <CopyCode label="Windows (PowerShell)" code={KEY_WIN} />
+                <p className="step-note">Open a new terminal after this, so the key is picked up.</p>
               </li>
               <li className="step">
-                <span className="step-num">03 / Key</span>
-                <h3>Add your team key</h3>
-                <p>Ask Harshal for the key, then set it in your shell:</p>
-                <pre className="install-code">
-                  <code>export SECOND_LOOK_TEAM_KEY=&quot;your-key&quot;</code>
-                </pre>
+                <span className="step-num">Step 3</span>
+                <h3>Run it</h3>
+                <p>Start a new Claude Code session in your project and type the command below, with the address of the screen or flow you want reviewed:</p>
+                <CopyCode code={RUN} />
+                <p className="step-note">
+                  The review comes back in Claude Code, grouped by how serious each problem is, with the change to make.
+                </p>
               </li>
             </ol>
-            <p className="install-try">
-              Then, in Claude Code: <strong>&ldquo;Give this screen a second look.&rdquo;</strong>
-            </p>
           </div>
         </section>
 

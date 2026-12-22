@@ -27,3 +27,12 @@
 
 - New "What it checks" section: "390+ expert checks, and growing", with six areas in plain words (accessibility, core design principles, forms errors and states, AI-built screens, AI features, domain packs). No check, standard or heuristic names.
 - Figures from the Notion checks database on Dec 22: 391 checks written, 140 switched on (the skill only sends switched-on checks), so the page says 140 run in every review today.
+
+## Follow-up 2 (same call, his words)
+
+> And can you add how to instructions clearly on the page? ... Get the file. Put it in your cloud code. ... even in the navigation, you can add how and why I built it, and how to use the skill.
+> See the how to like how and why I built second look. That's it's very text heavy. I just reduce the text and keep it simple. ... I don't add repetitive sections like the friction map and all there because it's already there on the homepage.
+
+- "How to use it" has three clear steps: get the file, put it in Claude Code (copyable lines for Mac or Linux and Windows PowerShell, plus the team key), run it (`/second-look review this flow` and an address). Each line has a Copy button. It replaces the old install steps, not added beside them.
+- Top navigation: "How to use it" and "How and why I built it".
+- Story page cut down to the hero, why (two lines), the four-date journey (one line each) and one closing line. The four steps, the Friction Map and the knowledge base layers are gone, since the home page already has them. The two unconfirmed lines are gone too.
