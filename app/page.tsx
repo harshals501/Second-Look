@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Brand from "./components/Brand";
 import CopyCode from "./components/CopyCode";
 
@@ -62,6 +61,9 @@ const AREAS = [
   { icon: "◇", name: "AI features", body: "What a product owes its users when part of it is AI." },
   { icon: "▦", name: "Domain packs", body: "Extra checks for fintech, healthcare, e-commerce, privacy, dashboards and mobile apps." },
 ];
+
+// How and why I built it, in four steps (Harshal's words on a call, Dec 22, 2026).
+const JOURNEY = ["An idea", "A screenshot tool", "Found a gap", "A skill"];
 
 const FAQ = [
   {
@@ -278,21 +280,37 @@ export default function SkillPage() {
           </div>
         </section>
 
-        <section className="section" aria-labelledby="maker-title">
-          <div className="wrap maker">
-            <div className="maker-photo" aria-hidden="true">
-              HS
-            </div>
-            <div>
-              <p className="kicker">Who&apos;s behind it</p>
-              <h2 id="maker-title">Harshal Sonar</h2>
-              <p className="maker-line">
-                14 years designing products in fintech and healthcare, where a confusing screen costs people money or
-                peace of mind. Second Look is that judgment, inside the tool his developers already use.
+        <section className="section" id="story" aria-labelledby="story-title">
+          <div className="wrap">
+            <div className="story-card">
+              <div className="maker">
+                <div className="maker-photo" aria-hidden="true">
+                  HS
+                </div>
+                <div>
+                  <p className="kicker">How and why I built it</p>
+                  <h2 id="story-title">
+                    Idea to skill in <span className="serif-accent">two working days</span>
+                  </h2>
+                  <p className="maker-line">
+                    I started with an idea and built a screenshot tool. Using it showed me the gap: my developers build in
+                    Claude Code every day, so the review belongs there. So I turned it into a skill.
+                  </p>
+                </div>
+              </div>
+              <ol className="story-path" aria-label="The journey">
+                {JOURNEY.map((j, i) => (
+                  <li key={j}>
+                    <span className="story-dot" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    {j}
+                  </li>
+                ))}
+              </ol>
+              <p className="story-by">
+                <strong>Harshal Sonar.</strong> 14 years designing products in fintech and healthcare.
               </p>
-              <Link className="text-link" href="/story">
-                How and why I built it
-              </Link>
             </div>
           </div>
         </section>
@@ -316,7 +334,7 @@ export default function SkillPage() {
         <span>
           <strong>Second Look</strong> · A UX review skill for Claude Code
         </span>
-        <Link href="/story">How and why I built it</Link>
+        <a href="#story">How and why I built it</a>
         <span>Made by Harshal Sonar</span>
       </footer>
     </>

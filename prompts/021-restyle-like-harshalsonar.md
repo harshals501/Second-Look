@@ -36,3 +36,11 @@
 - "How to use it" has three clear steps: get the file, put it in Claude Code (copyable lines for Mac or Linux and Windows PowerShell, plus the team key), run it (`/second-look review this flow` and an address). Each line has a Copy button. It replaces the old install steps, not added beside them.
 - Top navigation: "How to use it" and "How and why I built it".
 - Story page cut down to the hero, why (two lines), the four-date journey (one line each) and one closing line. The four steps, the Friction Map and the knowledge base layers are gone, since the home page already has them. The two unconfirmed lines are gone too.
+
+## Follow-up 3 (same call, his words)
+
+> If one navigational element is redirecting you somewhere and another one is taking you to another page, that doesn't make sense. So I don't mind keeping it in single site, single page website ... how and why I build it will have a small section in a story form ... initially I thought of idea, but then I built a screenshot tool, identified a gap, and then I thought of making it a skill ... It took me 2 working days.
+> Now make every change that I've told you and just make it live.
+
+- One page: both menu links scroll on the home page. The /story page is gone; /story redirects to the new "How and why I built it" card on the home page (idea, screenshot tool, found a gap, skill; two working days).
+- Went live on his words "just make it live".

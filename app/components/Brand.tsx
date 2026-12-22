@@ -16,7 +16,7 @@ export default function Brand({ href = "/", label = "Second Look, home" }: { hre
             </Link>
           </li>
           <li>
-            <Link className="navlink" href="/story">
+            <Link className="navlink" href="/#story">
               How and why I built it
             </Link>
           </li>

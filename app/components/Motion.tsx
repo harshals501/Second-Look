@@ -21,6 +21,7 @@ const REVEAL = [
   ".sample-side",
   ".sample-stack",
   ".maker",
+  ".story-card",
   ".faq",
   ".honest",
 ].join(",");
