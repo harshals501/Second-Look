@@ -40,10 +40,10 @@ const MAP = [
 ];
 
 // What the checks cover, in plain words. Counts come from Harshal's Notion
-// checks database (Dec 22, 2026: 391 checks written, 140 switched on). No
+// checks database (Dec 22, 2026: 391 checks written, 140 switched on;
+// the skill only sends switched-on checks). No
 // check, standard or heuristic name goes on this page.
 const CHECKS_WRITTEN = "390+";
-const CHECKS_ON = "140";
 
 const AREAS = [
   { icon: "◐", name: "Accessibility", body: "Contrast, focus, labels, tap targets and screen reader basics, measured on the real screen." },
@@ -204,8 +204,8 @@ export default function SkillPage() {
                 </h2>
               </div>
               <p className="section-intro">
-                Written by Harshal from 14 years of UX work. {CHECKS_ON} run in every review today, and more switch on as he
-                reviews them.
+                Written by Harshal from 14 years of UX work. Each review picks the checks that fit your screen and your
+                product.
               </p>
             </div>
             <ul className="audiences check-areas">
