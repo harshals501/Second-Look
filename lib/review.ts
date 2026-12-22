@@ -5,9 +5,8 @@
 // overloaded. The knowledge base comes from Notion (lib/kb).
 
 import { z } from "zod";
-import { getKnowledgeBase } from "./kb";
-import { isMustHave } from "./kb/mustHave";
-import { FRAMEWORK_NAME, FRAMEWORK_VERSION, type Check, type KbSource, type KnowledgeBase } from "./kb/schema";
+import { getKnowledgeBase, KnowledgeBaseUnavailable } from "./kb";
+import { FRAMEWORK_NAME, FRAMEWORK_VERSION, isMustHave, type Check, type KbSource, type KnowledgeBase } from "./kb/schema";
 import { MAX_FINDINGS, type CheckInfo, type Finding, type ReviewResult, type UserRole } from "./types";
 
 // OpenRouter's slug for Claude Opus 5.5 (listed on openrouter.ai/models on
@@ -327,8 +326,15 @@ export async function runReview(image: Blob, context: string, allowance: string 
     throw new ReviewFailure("not_configured", "Second Look isn't connected to a review model yet.");
 
   const started = Date.now();
-  const [{ kb: full, source }, buf] = await Promise.all([getKnowledgeBase(), image.arrayBuffer()]);
-  // The free review runs only the must-have checks (lib/kb/mustHave.ts).
+  const [{ kb: full, source }, buf] = await Promise.all([
+    getKnowledgeBase().catch((err) => {
+      if (err instanceof KnowledgeBaseUnavailable)
+        throw new ReviewFailure("incomplete", "The knowledge base couldn't be read.", "kb_unavailable");
+      throw err;
+    }),
+    image.arrayBuffer(),
+  ]);
+  // The free review runs only the checks ticked "Must have" in Notion.
   const checks = full.checks.filter(isMustHave);
   const ids = new Set(checks.map((c) => c.id));
   const kb = { ...full, checks, entries: full.entries.filter((e) => ids.has(e.check)) };

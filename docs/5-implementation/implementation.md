@@ -136,10 +136,10 @@ Each step below is one prompt in the [prompt log](../../prompts/README.md). The 
 
 #### Step 10: the must-have free review ([prompt 010](../../prompts/010-must-have-free-review.md))
 
-1. The free review sends the model only the **must-have checks**: 51 of the 140, listed in `lib/kb/mustHave.ts`. A check ticked "Must have" in Notion counts too, so the list can grow from either place. Critique entries go along only when their check is in scope. Prompt lines about checks that aren't sent are left out.
+1. The free review sends the model only the **must-have checks**: 51 of the 140. Since Dec 22, 2026 these are the checks ticked "Must have" in Notion; until then they were listed in `lib/kb/mustHave.ts`, which was removed. Critique entries go along only when their check is in scope. Prompt lines about checks that aren't sent are left out.
 2. At most 5 findings, the most serious. No locked or blurred cards; under the findings, a plain line says the full review runs all 140-plus checks and is coming with paid plans.
 3. Sign-up unlocks only the change prompts for that review.
-4. The Notion checks database got a "Must have" checkbox. It's ticked on 9 of the 51; the other 42 are set by the list in code, because ticking them one page at a time through the Notion connector asked for approval on every page.
+4. The Notion checks database got a "Must have" checkbox. On Dec 22, 2026 all 51 were ticked there, and the list in code was removed.
 5. Input to the model fell from about 8,000 to about 3,400 tokens of rules and checks.
 
 #### Step 11: the sign-ups database ([prompt 011](../../prompts/011-sign-ups-database.md))
@@ -166,7 +166,6 @@ flowchart LR
   U[Builder's browser] -- "screenshot + context line" --> R["/api/review (Next.js route on Vercel)"]
   R --> K[Knowledge base loader]
   K -- "every 5 min" --> N[(Notion: Five Loads Lens checks + Critique entries)]
-  K -. "if Notion fails" .-> S[(kb/snapshot.json)]
   R -- "rules + knowledge base + image" --> O[OpenRouter]
   O --> M[Claude Opus 5.5]
   O -. "only if Opus errors" .-> G[Gemini backup]
@@ -199,8 +198,6 @@ What happens during one review:
 | `lib/kb/schema.ts` | Knowledge base shape, framework name and version, integrity rules |
 | `lib/kb/notion.ts` | Reads the two Notion databases |
 | `lib/kb/index.ts` | 5-minute copy, fallbacks, logging |
-| `kb/snapshot.json` | Fallback copy of the Notion knowledge base |
-| `scripts/pull-kb.ts` | `npm run kb:pull`: refresh the snapshot from Notion |
 | `.env.example` | Every environment variable, documented |
 | `docs/` | PRD, research, frameworks, plan, and this document |
 | `prompts/` | Numbered build log |
@@ -309,7 +306,7 @@ interface ReviewResult {
     entry: { id: string; issue: string } | null;
   }[];
   model: string;
-  framework: { name; version; kb_updated; kb_source: "notion" | "snapshot"; never_claim: string[] };
+  framework: { name; version; kb_updated; kb_source: "notion" | "cached"; never_claim: string[] };
 }
 ```
 
@@ -368,9 +365,10 @@ In Notion: Second Look page → **Second Look knowledge base** → two databases
 ```
 fresh copy (under 5 min old)  →  use it
 otherwise read Notion         →  success: keep for 5 min, log kb_loaded
-                              →  failure: last good Notion copy, else kb/snapshot.json
+                              →  failure: last good Notion copy held by this server,
+                                          else the review fails cleanly (nothing stored)
                                           log kb_fallback, try Notion again in about 30 s
-no NOTION_TOKEN               →  kb/snapshot.json
+no NOTION_TOKEN               →  the review fails cleanly
 ```
 
 - `KB_CACHE_SECONDS` changes the 5 minutes.
@@ -379,52 +377,13 @@ no NOTION_TOKEN               →  kb/snapshot.json
 - The copy is per server instance. On Vercel, a new instance reads Notion on its first review.
 - The UI says when the saved copy was used: "(a saved copy, because the live one couldn't be reached)".
 
-### 8.4 The snapshot
+### 8.4 No copy in the repo
 
-`kb/snapshot.json` has the same shape the loader produces: `checks`, `entries`, `never_claim` and `updated`. It's committed, so a deploy always has a working framework. `npm run kb:pull` rewrites it from Notion: it reads `NOTION_TOKEN` from `.env.local` or the shell, prints the counts and any skipped rows, and writes the file. Commit the file after a pull that changed it.
+Until Dec 22, 2026 a committed `kb/snapshot.json` was the last fallback. It was removed so the checks live only in Notion. The app now has no fallback beyond the last good Notion copy a server instance already holds.
 
-## 9. The Five Loads Lens checks
+## 9. The checks
 
-The Five Loads Lens v1 is Second Look's own framework. A screen is read through four layers, in order:
-
-1. **WCAG 2.2 AA**, limited to what a screenshot can show;
-2. **Nielsen's 10 usability heuristics**;
-3. **universal design principles**;
-4. **the five loads:** visual, intellectual, mental, memory and motor.
-
-Checks C01 to C15 come from the senior living critique guide. C16 to C27 cover what the framework adds beyond it. 113 more checks were added on Dec 21, 2026 (prompt 007); they live in Notion and aren't listed here. The full rationale is in [The Five Loads Lens](../3-frameworks/five-loads-lens.md). Roles: OA older adult, FC family caregiver, CS care staff, Op operator.
-
-| ID | Check | WCAG | Heuristic | Principle | Load | Roles | From a screenshot |
-|---|---|---|---|---|---|---|---|
-| C01 | Touch targets | 2.5.8 | – | White space | motor | OA, FC, CS, Op | partly |
-| C02 | Spacing between targets | 2.5.8 | – | Proximity | motor | OA, FC | partly |
-| C03 | Text contrast | 1.4.3 | – | Contrast | visual | OA, FC, CS, Op | yes estimated |
-| C04 | Text size | 1.4.4 | – | Visual hierarchy and scale | visual | OA, FC | partly |
-| C05 | Colour is never the only signal | 1.4.1 | 1 | Similarity | visual | OA, FC, CS, Op | yes |
-| C06 | Alert priority is unmistakable | 1.4.1 | 1, 8 | Visual hierarchy, contrast | mental | FC, CS, Op | yes |
-| C07 | One clear next action per alert | – | 8 | Visual hierarchy | intellectual | FC, CS, Op | yes |
-| C08 | Caregiver and older adult both served | – | 1 | – | memory | FC, CS, Op | partly |
-| C09 | No re-typing across tools | 3.3.7 | 7 | – | memory, motor | FC, CS, Op | partly |
-| C10 | Errors are easy to see and fix | 3.3.1, 3.3.3 | 9, 5 | – | mental | OA, FC | yes if shown |
-| C11 | Low memory load | 3.3.8 | 6 | – | memory | OA, FC | yes |
-| C12 | Stable, consistent navigation | 3.2.3 | 4 | Harmony and consistency | memory | OA, FC | barely |
-| C13 | Enough time | 2.2.1 | 3 | – | mental | OA, CS, Op | only if timer shows |
-| C14 | Consent the person understands and can change | – | 2, 3 | – | intellectual, mental | OA, FC | yes |
-| C15 | Builds confidence, not blame | – | 9, 10 | – | mental | OA, FC | yes |
-| C16 | Non-text contrast | 1.4.11 | – | Contrast | visual | OA, FC, CS, Op | yes estimated |
-| C17 | Clear labels and headings | 3.3.2, 2.4.6 | 6 | – | memory | OA, FC, CS, Op | yes |
-| C18 | Instructions don't rely on colour, shape or position alone | 1.3.3 | – | – | intellectual | OA, FC, CS, Op | partly |
-| C19 | The user's words, not system words | – | 2 | – | intellectual | OA, FC, CS, Op | yes |
-| C20 | Error prevention | – | 5 | – | mental | OA, FC, CS, Op | yes |
-| C21 | Efficiency for frequent users | – | 7 | – | motor | OA, FC, CS, Op | partly |
-| C22 | Help is easy to find | – | 10 | – | mental | OA, FC, CS, Op | yes |
-| C23 | Alignment and grouping | – | – | Alignment, proximity, common region | visual | OA, FC, CS, Op | yes |
-| C24 | Balance and focus on the task | – | 8 | Balance, visual hierarchy | visual | OA, FC, CS, Op | yes |
-| C25 | White space | – | – | White space | visual | OA, FC, CS, Op | yes |
-| C26 | Figure and ground | 1.4.3 | – | Figure and ground | visual | OA, FC, CS, Op | yes |
-| C27 | Low-effort gestures | – | – | – | motor | OA, FC, CS, Op | partly |
-
-**Never claim** (one screenshot can't show these, so no finding may cite them): alt text (1.1.1), code structure (1.3.1), keyboard use (2.1.1), focus visible (2.4.7, 2.4.11), reflow (1.4.10), text spacing (1.4.12), name and role (4.1.2), and text resize to 200% (1.4.4). The list is in Notion as the `Never claim` rows, so editing it there changes both the prompt and the note under each result.
+The checks, the never-claim list and the critique entries live only in Notion, in the "Second Look knowledge base" databases. Since Dec 22, 2026 no copy of them is kept in this repo: the checks table that used to be here, the fallback snapshot and the framework document were taken out, and a full copy of each removed file was saved in Notion under "Second Look project files".
 
 ## 10. The Opus 5.5 call through OpenRouter
 
@@ -561,7 +520,7 @@ Every drop reason is counted in the log, which shows how often the model needs c
 | Variable | Needed | What it does |
 |---|---|---|
 | `OPENROUTER_API_KEY` | **Required** | The OpenRouter key. Without it every review returns "isn't connected to its review model yet". |
-| `NOTION_TOKEN` | Recommended | Token of a Notion internal integration, with the "Second Look knowledge base" page shared with it. Without it the review uses `kb/snapshot.json`. |
+| `NOTION_TOKEN` | Recommended | Token of a Notion internal integration, with the "Second Look knowledge base" page shared with it. Without it the review can't run. |
 | `OPENROUTER_MODEL` | Optional | Overrides the model slug (default `anthropic/claude-opus-5.5`). |
 | `OPENROUTER_BACKUP_MODEL` | Optional | A Gemini slug, for example `google/gemini-3.1-pro-preview`. Used only if Opus errors. |
 | `NOTION_CHECKS_DATA_SOURCE_ID` | Optional | Only if the checks database is recreated. |
@@ -618,7 +577,7 @@ Every drop reason is counted in the log, which shows how often the model needs c
 
 **Add a critique.** Add a row to Critique entries with the check ID, roles, severity, issue, why it matters and fix, then set Status to Ready. If it doesn't appear, look for a `kb_loaded` log line naming it under `skipped`.
 
-**Refresh the fallback copy.** Run `npm run kb:pull` with `NOTION_TOKEN` set, check the counts it prints, and commit `kb/snapshot.json`.
+**Change what the free review covers.** Tick or untick "Must have" on a check in Notion. The next review picks it up within about 5 minutes.
 
 **Run it locally.**
 

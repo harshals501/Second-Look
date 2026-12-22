@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { readFromNotion } from "@/lib/kb/notion";
-import { isMustHave } from "@/lib/kb/mustHave";
+import { isMustHave } from "@/lib/kb/schema";
 import { pageMarkdown, skillConfigured, skillPageId, teamKeyOk } from "@/lib/skillServer";
 
 export const dynamic = "force-dynamic";

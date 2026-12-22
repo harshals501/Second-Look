@@ -61,8 +61,8 @@ export interface ReviewResult {
     version: string;
     /** Date of the latest edit to the knowledge base. */
     kb_updated: string;
-    /** "notion" normally; "snapshot" if Notion couldn't be read. */
-    kb_source: "notion" | "snapshot";
+    /** "notion" normally; "cached" if Notion couldn't be read and the last good copy was used. */
+    kb_source: "notion" | "cached";
     /** What one screenshot can't show, so Second Look never checks it. */
     never_claim: string[];
   };

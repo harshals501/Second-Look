@@ -12,8 +12,8 @@ Phase one (PRD section 4.4) is one page. A builder uploads one screenshot of a s
 |---|---|---|
 | Review model | Claude Opus 5.5, called through OpenRouter with the OpenRouter key (no separate Anthropic key). No model bake-off. | Model and framework doc, then Harshal's change, Dec 21 |
 | Backup model | Gemini through OpenRouter, used only if Opus errors | Same doc, Dec 21 |
-| Knowledge base | Lives in Notion under the Second Look page. The backend reads it at runtime, with `kb/snapshot.json` as a fallback. | Harshal, Dec 21 |
-| Framework | The Five Loads Lens v1: WCAG 2.2 AA, Nielsen's 10 heuristics, universal design principles, and the five loads (visual, intellectual, mental, memory, motor) | [The Five Loads Lens](../3-frameworks/five-loads-lens.md), Dec 21 |
+| Knowledge base | Lives in Notion under the Second Look page. The backend reads it at runtime. Since Dec 22, 2026 no copy is kept in the repo. | Harshal, Dec 21 |
+| Framework | The Five Loads Lens v1: WCAG 2.2 AA, Nielsen's 10 heuristics, universal design principles, and the five loads (visual, intellectual, mental, memory, motor) | Dec 21 (the framework doc now lives only in Notion) |
 | Input | One screenshot per review. PDF and flows come later. | Same doc, section 4 |
 | Live tool or recorded demo | Live: the review calls the model | Implied by wiring the live review, Dec 21 |
 | Where it lives | Its own repo and its own Vercel project, separate from harshalsonar.in | Harshal's build rules |

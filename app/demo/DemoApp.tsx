@@ -693,7 +693,7 @@ function Result({
         <p>
           Reviewed by the Second Look brain on <strong>{result.framework.name}</strong>, with checks
           as of {result.framework.kb_updated}
-          {result.framework.kb_source === "snapshot" ? " (a saved copy, because the live one couldn't be reached)" : ""}.
+          {result.framework.kb_source === "cached" ? " (a saved copy, because the live one couldn't be reached)" : ""}.
         </p>
         <details>
           <summary>What one screenshot can't show</summary>

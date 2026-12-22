@@ -1,7 +1,7 @@
-// The Five Loads Lens knowledge base, as the review uses it. It is read from
-// Notion at runtime (lib/kb/notion.ts) and falls back to kb/snapshot.json,
-// a copy pulled from Notion with `npm run kb:pull`. Both pass through these
-// schemas, so a malformed row is skipped rather than breaking a review.
+// The knowledge base, as the review uses it. It is read from Notion at
+// runtime (lib/kb/notion.ts) and lives only there: no copy of the checks is
+// kept in this repo. Rows pass through these schemas, so a malformed row is
+// skipped rather than breaking a review.
 
 import { z } from "zod";
 
@@ -43,7 +43,7 @@ export const CheckSchema = z.object({
   user_roles: z.array(Role).min(1),
   source: z.string().min(1),
   pack: Pack.default("General"),
-  /** Runs in the free review (see lib/kb/mustHave.ts). */
+  /** Runs in the free review: the "Must have" box in Notion. */
   must_have: z.boolean().default(false),
 });
 
@@ -74,7 +74,12 @@ export const KnowledgeBaseSchema = z.object({
 export type Check = z.infer<typeof CheckSchema>;
 export type Entry = z.infer<typeof EntrySchema>;
 export type KnowledgeBase = z.infer<typeof KnowledgeBaseSchema>;
-export type KbSource = "notion" | "snapshot";
+export type KbSource = "notion" | "cached";
+
+/** A check runs in the free review when "Must have" is ticked in Notion. */
+export function isMustHave(check: { must_have?: boolean }): boolean {
+  return Boolean(check.must_have);
+}
 
 /**
  * Integrity rules across rows: ids are unique, entries cite a check that

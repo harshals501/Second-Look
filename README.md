@@ -15,12 +15,12 @@ npm run build
 Copy `.env.example` to `.env.local` and set:
 
 - `OPENROUTER_API_KEY`: the review model. Without it the page loads but every review returns "isn't connected to its review model yet".
-- `NOTION_TOKEN`: a Notion internal integration token, with the "Second Look knowledge base" page shared with that integration. Without it the review uses `kb/snapshot.json`.
+- `NOTION_TOKEN`: a Notion internal integration token, with the "Second Look knowledge base" page shared with that integration. Without it the review can't run.
 
 - `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`: turn on the usage limit (one free review per person) and the lock on change prompts and on findings past the top 5. Without all three, reviews are unlimited and every finding and prompt is shown. See `.env.example` for the optional Redis store.
 - `DATABASE_URL` (optional, added by Vercel when a Neon Postgres store is connected): saves each Google sign-up's account ID, name, email and free reviews used (`lib/db.ts`). Screenshots and findings are never stored.
 
-`npm run kb:pull` refreshes `kb/snapshot.json` from Notion. Commit it after a pull that changed it, so the fallback stays current.
+The checks live only in Notion. No copy of them is kept in this repo. The free review runs the checks ticked "Must have" in Notion.
 
 ## The knowledge base
 
@@ -29,7 +29,7 @@ It lives in Notion, under the Second Look page, in "Second Look knowledge base":
 - **Five Loads Lens checks**: 140 checks (ID, name, what to look for, the WCAG, heuristic, principle and load layers, user roles, pack, source, Active), plus 8 "Never claim" rows: what one screenshot can't show. IDs are `C01`–`C98` (core), `R01`–`R20` (regulation risk), `P01`–`P13` (patterns) and `A01`–`A14` (AI-generated screens), with gaps where a candidate wasn't approved. **Pack** says where a check applies: General (every screen), a domain (Privacy, E-commerce, Fintech, Healthcare, AI products, Dashboards, Mobile apps), or AI-generated (any screen).
 - **Critique entries**: Harshal's critiques, one row per issue. Only rows with Status "Ready" reach the model.
 
-The server reads both through the Notion API and keeps the copy for 5 minutes, so an edit in Notion reaches the next review within about 5 minutes with no redeploy. A row that doesn't fit the format is skipped and logged (`kb_loaded`). If Notion can't be read, the review uses the last good copy, then `kb/snapshot.json` (`kb_fallback`).
+The server reads both through the Notion API and keeps the copy for 5 minutes, so an edit in Notion reaches the next review within about 5 minutes with no redeploy. A row that doesn't fit the format is skipped and logged (`kb_loaded`). If Notion can't be read, the review uses the last good copy this server holds; with no copy yet, the review fails cleanly and nothing is stored (`kb_fallback`).
 
 ## How a review works
 
@@ -55,7 +55,6 @@ The screenshot is held in memory for the request and never stored. Server logs c
 | `app/api/usage/route.ts` | The visitor's remaining reviews |
 | `app/api/unlock/route.ts`, `lib/unlock.ts` | Seal findings and change prompts before sign-in; open them after |
 | `lib/changePrompt.ts` | Writes each finding's change prompt |
-| `lib/kb/mustHave.ts` | The must-have checks the free review runs (add an ID to grow it, or tick "Must have" in Notion) |
 | `lib/publicResult.ts` | Strips check names and standards from what the browser gets |
 | `auth.ts`, `lib/usage.ts` | Google sign-in (Auth.js) and the usage counts |
 | `app/globals.css` | Design system tokens and components |
@@ -63,8 +62,6 @@ The screenshot is held in memory for the request and never stored. Server logs c
 | `lib/kb/notion.ts` | Reads the two Notion databases |
 | `lib/kb/index.ts` | 5-minute copy and fallbacks |
 | `lib/kb/schema.ts` | The knowledge base's shape and integrity rules |
-| `kb/snapshot.json` | Fallback copy of the Notion knowledge base |
-| `scripts/pull-kb.ts` | `npm run kb:pull`: refresh the snapshot from Notion |
 | `lib/types.ts` | The review output contract (PRD v1, 5.4) |
 | `prompts/` | Numbered log of every build prompt and its result |
 | `docs/` | PRD, research, frameworks, the phase-one plan, implementation and the design system |
