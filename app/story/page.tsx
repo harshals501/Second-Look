@@ -83,8 +83,13 @@ const LAYERS = [
 export default function StoryPage() {
   return (
     <>
-      <div className="wrap">
-        <Brand />
+      <div className="site-header">
+        <div className="wrap">
+          <Brand />
+        </div>
+        <span className="scroll-progress" aria-hidden="true">
+          <i />
+        </span>
       </div>
 
       <main id="main">

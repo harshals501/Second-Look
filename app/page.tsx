@@ -57,8 +57,13 @@ const FAQ = [
 export default function SkillPage() {
   return (
     <>
-      <div className="wrap">
-        <Brand />
+      <div className="site-header">
+        <div className="wrap">
+          <Brand />
+        </div>
+        <span className="scroll-progress" aria-hidden="true">
+          <i />
+        </span>
       </div>
 
       <main id="main">
@@ -92,7 +97,7 @@ export default function SkillPage() {
             </p>
           </div>
 
-          <div className="hero-visual reveal delay" role="img" aria-label="Illustration: Second Look reviewing a booking screen and flagging a finding">
+          <div className="hero-visual reveal delay" data-tilt role="img" aria-label="Illustration: Second Look reviewing a booking screen and flagging a finding">
             <div className="visual-label" aria-hidden="true">
               Reviewing / in Claude Code
             </div>
