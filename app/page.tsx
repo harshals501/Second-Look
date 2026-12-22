@@ -239,6 +239,9 @@ export default async function ProductPage() {
                 14 years designing products in fintech and healthcare, where a confusing screen costs people money or
                 peace of mind. Second Look is that judgment, on call.
               </p>
+              <Link className="text-link" href="/story">
+                How and why I built it
+              </Link>
             </div>
           </div>
         </section>
@@ -291,6 +294,7 @@ export default async function ProductPage() {
             Request a human audit
           </a>
         ) : null}
+        <Link href="/story">How and why I built it</Link>
         <span>Made by Harshal Sonar</span>
       </footer>
     </>
