@@ -20,3 +20,10 @@
 ## Checks
 
 - Built on top of the skill-only site (`claude/skill-site`, d3984d9) on branch `claude/skill-site-restyle`, with a Vercel preview, after Harshal said the main call to action is downloading the skill and the screenshot review must not be reachable (he is removing the OpenRouter key). Nothing went live.
+
+## Follow-up (same call, his words)
+
+> You need to redesign this page. In such a way that we are saying that how many checks ... we don't need to mention WCAG or all those things ... you can write 290 or 300 plus checks.
+
+- New "What it checks" section: "390+ expert checks, and growing", with six areas in plain words (accessibility, core design principles, forms errors and states, AI-built screens, AI features, domain packs). No check, standard or heuristic names.
+- Figures from the Notion checks database on Dec 22: 391 checks written, 140 switched on (the skill only sends switched-on checks), so the page says 140 run in every review today.

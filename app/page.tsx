@@ -39,6 +39,21 @@ const MAP = [
   { n: "05", name: "Reach", q: "Easy to tap?" },
 ];
 
+// What the checks cover, in plain words. Counts come from Harshal's Notion
+// checks database (Dec 22, 2026: 391 checks written, 140 switched on). No
+// check, standard or heuristic name goes on this page.
+const CHECKS_WRITTEN = "390+";
+const CHECKS_ON = "140";
+
+const AREAS = [
+  { icon: "◐", name: "Accessibility", body: "Contrast, focus, labels, tap targets and screen reader basics, measured on the real screen." },
+  { icon: "✦", name: "Core design principles", body: "Hierarchy, clarity, feedback and consistency: whether the screen reads the way people expect." },
+  { icon: "✎", name: "Forms, errors and states", body: "Inputs, validation, empty and loading states, and what happens when something goes wrong." },
+  { icon: "◎", name: "AI-built screens", body: "The ways screens made with AI tools look finished before they are." },
+  { icon: "◇", name: "AI features", body: "What a product owes its users when part of it is AI." },
+  { icon: "▦", name: "Domain packs", body: "Extra checks for fintech, healthcare, e-commerce, privacy, dashboards and mobile apps." },
+];
+
 const FAQ = [
   {
     q: "Who can use it?",
@@ -176,6 +191,34 @@ export default function SkillPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className="section" id="checks" aria-labelledby="checks-title">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <p className="kicker">What it checks</p>
+                <h2 id="checks-title">
+                  {CHECKS_WRITTEN} expert checks, <span className="serif-accent">and growing</span>
+                </h2>
+              </div>
+              <p className="section-intro">
+                Written by Harshal from 14 years of UX work. {CHECKS_ON} run in every review today, and more switch on as he
+                reviews them.
+              </p>
+            </div>
+            <ul className="audiences check-areas">
+              {AREAS.map((a) => (
+                <li className="audience" key={a.name}>
+                  <div className="load-icon" aria-hidden="true">
+                    {a.icon}
+                  </div>
+                  <h3>{a.name}</h3>
+                  <p>{a.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

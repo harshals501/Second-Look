@@ -3129,3 +3129,28 @@ a:hover {
 .install-try strong {
   font-weight: 600;
 }
+
+/* ---------- What it checks (skill page) ---------- */
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--blue-2);
+}
+.check-areas {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 1000px) {
+  .check-areas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .check-areas {
+    grid-template-columns: 1fr;
+  }
+}
+.check-areas .audience h3 {
+  margin-top: 0;
+}
