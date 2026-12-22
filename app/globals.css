@@ -2418,3 +2418,24 @@ label.btn {
   display: inline-block;
   margin-top: 0.75rem;
 }
+
+/* ---------- Install steps on the skill page ---------- */
+.install-steps .step p a {
+  color: var(--blue-2);
+  font-weight: 600;
+}
+.install-code {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.install-try {
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+}

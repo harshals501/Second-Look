@@ -1,10 +1,10 @@
-// Sign-ups: one row per Google account in a Postgres database (Neon, from the
-// Vercel Marketplace). It holds the Google account ID, name, email, how many
-// free reviews the person has used, and when they signed up. No screenshots
-// or findings are ever stored here.
+// Skill usage: one row per call to /api/skill, in Postgres (Neon, from the
+// Vercel Marketplace). Each row holds only what was asked for: the part
+// (instructions or checks), the packs and scope, how many checks went back,
+// and when. No code, screenshots, findings, names or keys are stored.
 //
-// Off until DATABASE_URL (or POSTGRES_URL) is set: then sign-in works as
-// before and counts live in lib/usage.ts's store only.
+// Off until DATABASE_URL (or POSTGRES_URL) is set; the skill works without it.
+// Logging never fails or slows a skill call: errors are logged and dropped.
 
 import { neon } from "@neondatabase/serverless";
 
@@ -15,13 +15,14 @@ const sql = url ? neon(url) : null;
 let ready: Promise<void> | null = null;
 function ensureTable(): Promise<void> {
   ready ??= (async () => {
-    await sql!`CREATE TABLE IF NOT EXISTS users (
-      google_id      text PRIMARY KEY,
-      email          text NOT NULL UNIQUE,
-      name           text,
-      reviews_used   integer NOT NULL DEFAULT 0,
-      created_at     timestamptz NOT NULL DEFAULT now(),
-      last_sign_in   timestamptz NOT NULL DEFAULT now()
+    await sql!`CREATE TABLE IF NOT EXISTS skill_calls (
+      id          bigserial PRIMARY KEY,
+      part        text NOT NULL,
+      packs       text,
+      scope       text,
+      checks_sent integer,
+      ok          boolean NOT NULL,
+      created_at  timestamptz NOT NULL DEFAULT now()
     )`;
   })().catch((e) => {
     ready = null;
@@ -30,67 +31,34 @@ function ensureTable(): Promise<void> {
   return ready;
 }
 
-async function run<T>(f: () => Promise<T>, fallback: T): Promise<T> {
-  if (!sql) return fallback;
+export interface SkillCall {
+  part: string;
+  packs?: string;
+  scope?: string;
+  checksSent?: number;
+  ok: boolean;
+}
+
+/** Records one skill call. Never throws. */
+export async function logSkillCall(c: SkillCall): Promise<void> {
+  if (!sql) return;
   try {
     await ensureTable();
-    return await f();
+    await sql`INSERT INTO skill_calls (part, packs, scope, checks_sent, ok)
+      VALUES (${c.part}, ${c.packs ?? null}, ${c.scope ?? null}, ${c.checksSent ?? null}, ${c.ok})`;
   } catch (e) {
     console.error(JSON.stringify({ event: "db_error", message: e instanceof Error ? e.message : "unknown" }));
-    return fallback;
   }
 }
 
-/** Called on each Google sign-in: adds the person or refreshes their name. */
-export function recordSignIn(googleId: string, email: string, name: string | null): Promise<void> {
-  return run(async () => {
-    await sql!`INSERT INTO users (google_id, email, name)
-      VALUES (${googleId}, ${email.toLowerCase()}, ${name})
-      ON CONFLICT (google_id) DO UPDATE
-        SET email = EXCLUDED.email, name = EXCLUDED.name, last_sign_in = now()`;
-  }, undefined);
-}
-
-/** Free reviews this signed-in person has used, or 0 if unknown. */
-export function reviewsUsed(email: string): Promise<number> {
-  return run(async () => {
-    const rows = (await sql!`SELECT reviews_used FROM users WHERE email = ${email.toLowerCase()}`) as {
-      reviews_used: number;
-    }[];
-    return rows[0]?.reviews_used ?? 0;
-  }, 0);
-}
-
-/** Add (or with a negative number, give back) reviews used. */
-export function addReviewsUsed(email: string, by: number): Promise<void> {
-  return run(async () => {
-    await sql!`UPDATE users SET reviews_used = GREATEST(0, reviews_used + ${by})
-      WHERE email = ${email.toLowerCase()}`;
-  }, undefined);
-}
-
-/** A review done before signing up counts once the person signs up to unlock it. */
-export function markReviewUsed(email: string): Promise<void> {
-  return run(async () => {
-    await sql!`UPDATE users SET reviews_used = GREATEST(reviews_used, 1)
-      WHERE email = ${email.toLowerCase()}`;
-  }, undefined);
-}
-
-/** For /api/health: creates the table if needed and says whether it can be read. */
-export async function dbStatus(): Promise<"not_configured" | "ready" | "error"> {
+/** For /api/health: whether the usage table can be reached. */
+export async function dbStatus(): Promise<"not_configured" | "ok" | "error"> {
   if (!sql) return "not_configured";
   try {
     await ensureTable();
-    const rows = (await sql`SELECT count(*)::int AS users, count(*) FILTER (WHERE reviews_used > 0)::int AS reviewed FROM users`) as {
-      users: number;
-      reviewed: number;
-    }[];
-    // Counts only, in the server log: no names or emails.
-    console.log(JSON.stringify({ event: "db_health", users: rows[0]?.users ?? 0, reviewed: rows[0]?.reviewed ?? 0 }));
-    return "ready";
-  } catch (e) {
-    console.error(JSON.stringify({ event: "db_error", message: e instanceof Error ? e.message : "unknown" }));
+    await sql`SELECT 1 FROM skill_calls LIMIT 1`;
+    return "ok";
+  } catch {
     return "error";
   }
 }

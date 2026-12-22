@@ -1,14 +1,37 @@
 import Link from "next/link";
 import Brand from "./components/Brand";
-import SampleFindings from "./components/SampleFindings";
-import { auth, authConfigured } from "@/auth";
-import { signInWithGoogle } from "./demo/actions";
 
-// Reads the session: the footer offers Sign in to people who aren't signed in.
-export const dynamic = "force-dynamic";
+// Second Look is a skill for Claude Code. This site explains what it does and
+// lets a developer download it. There is no product here: no uploads, no
+// sign-in, no reviews run on this site.
 
-// The Friction Map: how the Second Look brain reads a screen.
+const SKILL_FILE = "/skill/second-look/SKILL.md";
+
 const STEPS = [
+  {
+    n: "01 / Understand",
+    title: "Understand first",
+    body: "Before it looks at a pixel, it reads the PRD or statement of work to learn who the users are, who the stakeholders are and what the business needs. It asks only what those documents don't answer.",
+  },
+  {
+    n: "02 / Look",
+    title: "Look at the real screen",
+    body: "It finds your running app, or starts it, and walks it with Playwright at phone and desktop sizes. It takes its own screenshots and reads the code for states a walk can't reach.",
+  },
+  {
+    n: "03 / Check",
+    title: "Check what fits",
+    body: "It pulls only the checks that fit that screen and that product from Harshal's knowledge base, so the list stays short and relevant.",
+  },
+  {
+    n: "04 / Suggest",
+    title: "Suggest the change",
+    body: "Findings come back in your own Claude Code, as changes you can make right away, before a pull request.",
+  },
+];
+
+// The Friction Map: the five questions every screen gets.
+const MAP = [
   { n: "01", name: "Glance", q: "Seen at a glance?" },
   { n: "02", name: "Grasp", q: "Clear without thinking?" },
   { n: "03", name: "Decide", q: "Next step obvious?" },
@@ -16,47 +39,22 @@ const STEPS = [
   { n: "05", name: "Reach", q: "Easy to tap?" },
 ];
 
-const BRAIN = [
-  { big: "14 years", note: "of UX in fintech and healthcare" },
-  { big: "140+", note: "expert checks" },
-  { big: "~1 min", note: "per review" },
-];
-
 const FAQ = [
   {
-    q: "Is my screenshot stored?",
-    a: "No. It's reviewed and then discarded. Screenshots and findings are never saved.",
+    q: "Who can use it?",
+    a: "Harshal's own dev team, for now. The skill needs a team key from Harshal to fetch its instructions and checks.",
   },
   {
-    q: "What's free?",
-    a: "Your first review: the five most serious problems on your screen, each with why it matters and how to fix it. No sign-in needed. Paid plans with more reviews are coming.",
+    q: "Is the knowledge base in the file?",
+    a: "No. The file you download is a short stub with no checks in it. Each time it runs, it asks this site for its instructions and only the checks that fit the screen.",
   },
   {
-    q: "What does signing up add?",
-    a: "A change prompt for each finding, ready to paste into your AI design or coding tool. Signing up with Google keeps only your name, email, account ID and how many reviews you've used.",
+    q: "Does my code leave my machine?",
+    a: "The review runs in your own Claude Code. This site only sends the skill its instructions and checks. It never receives your code or screenshots, and it stores nothing.",
   },
 ];
 
-/** The one call to action: an eye that glances at the arrow. */
-function Cta({ className = "" }: { className?: string }) {
-  return (
-    <Link className={`btn primary cta ${className}`} href="/demo">
-      <span className="cta-eye" aria-hidden="true">
-        <i />
-      </span>
-      Get a second look
-      <span className="cta-arrow" aria-hidden="true">
-        →
-      </span>
-    </Link>
-  );
-}
-
-export default async function ProductPage() {
-  const auditEmail = process.env.NEXT_PUBLIC_AUDIT_EMAIL;
-  const session = authConfigured ? await auth().catch(() => null) : null;
-  const signedIn = Boolean(session?.user?.email);
-
+export default function SkillPage() {
   return (
     <>
       <div className="wrap">
@@ -69,23 +67,34 @@ export default async function ProductPage() {
             <h1 id="hero-title">
               Second <span>Look.</span>
             </h1>
-            <p className="subline">Expert UX judgment on any screen.</p>
-            <p className="lede">One screenshot in. The five problems that matter most, with fixes.</p>
+            <p className="subline">A UX review skill for Claude Code.</p>
+            <p className="lede">
+              It learns what your product is for, walks the real screen, and suggests changes from expert checks, while
+              you build.
+            </p>
             <div className="actions">
-              <Cta />
+              <a className="btn primary cta" href={SKILL_FILE} download="SKILL.md">
+                <span className="cta-eye" aria-hidden="true">
+                  <i />
+                </span>
+                Download the skill
+                <span className="cta-arrow" aria-hidden="true">
+                  ↓
+                </span>
+              </a>
               <a className="text-link" href="#how">
                 See how it works
               </a>
             </div>
             <p className="free-note">
               <span className="dot" aria-hidden="true" />
-              <span>First review free. No sign-in.</span>
+              <span>Needs a team key from Harshal.</span>
             </p>
           </div>
 
-          <div className="hero-visual reveal delay" role="img" aria-label="Illustration: Second Look scanning a booking screen and flagging a finding">
+          <div className="hero-visual reveal delay" role="img" aria-label="Illustration: Second Look reviewing a booking screen and flagging a finding">
             <div className="visual-label" aria-hidden="true">
-              Reviewing / one screen
+              Reviewing / in Claude Code
             </div>
             <div className="scan-shell" aria-hidden="true">
               <div className="mock-head">
@@ -126,31 +135,18 @@ export default async function ProductPage() {
             <div className="section-head">
               <div>
                 <p className="kicker">How it works</p>
-                <h2 id="how-title">Small input. Useful judgment.</h2>
+                <h2 id="how-title">Four steps, inside Claude Code</h2>
               </div>
-              <p className="section-intro">
-                No audit theatre. Just a focused read of the moment your user is trying to get through.
-              </p>
+              <p className="section-intro">Ask Claude Code for a second look on the screen you're building.</p>
             </div>
-            <ol className="steps">
-              <li className="step">
-                <span className="step-num">01 / Upload</span>
-                <h3>Upload a screenshot</h3>
-                <p>One screen at a time. Add a line of context if it helps Second Look see the moment.</p>
-                <div className="arrow" aria-hidden="true">↘</div>
-              </li>
-              <li className="step">
-                <span className="step-num">02 / Review</span>
-                <h3>The brain reads it</h3>
-                <p>14 years of UX experience and 140-plus expert checks walk your screen along The Friction Map.</p>
-                <div className="arrow" aria-hidden="true">↘</div>
-              </li>
-              <li className="step">
-                <span className="step-num">03 / Return</span>
-                <h3>Get the next moves</h3>
-                <p>The five most serious problems, with the reason and a practical fix for each.</p>
-                <div className="arrow" aria-hidden="true">↗</div>
-              </li>
+            <ol className="steps story-steps">
+              {STEPS.map((s) => (
+                <li className="step" key={s.title}>
+                  <span className="step-num">{s.n}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
@@ -159,13 +155,13 @@ export default async function ProductPage() {
           <div className="wrap">
             <div className="section-head">
               <div>
-                <p className="kicker">How the Second Look brain works</p>
+                <p className="kicker">The lens</p>
                 <h2 id="map-title">The Friction Map.</h2>
               </div>
-              <p className="section-intro">We find every spot where your screen makes people work too hard.</p>
+              <p className="section-intro">Every screen gets the same five questions, in the order a person meets it.</p>
             </div>
             <ol className="loads">
-              {STEPS.map((l) => (
+              {MAP.map((l) => (
                 <li className="load" key={l.n}>
                   <div className="load-icon" aria-hidden="true">
                     {l.n}
@@ -175,55 +171,49 @@ export default async function ProductPage() {
                 </li>
               ))}
             </ol>
-            <ul className="layers brain">
-              {BRAIN.map((l) => (
-                <li key={l.big}>
-                  <b>{l.big}</b>
-                  <span>{l.note}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
-        <section className="section flush-top" aria-labelledby="sample-title">
-          <div className="wrap sample">
-            <div className="sample-side">
-              <div>
-                <p className="kicker">Sample findings</p>
-                <h2 id="sample-title">Specific beats vague.</h2>
-              </div>
-              <p>Each finding says what&apos;s wrong, why it matters and the change to make.</p>
-            </div>
-            <SampleFindings />
-          </div>
-        </section>
-
-        <section className="section tint" aria-labelledby="who-title">
+        <section className="section tint" id="install" aria-labelledby="install-title">
           <div className="wrap">
             <div className="section-head">
               <div>
-                <p className="kicker">Made for the people in the room</p>
-                <h2 id="who-title">Useful from first draft to final handoff.</h2>
+                <p className="kicker">Install</p>
+                <h2 id="install-title">Three steps to set it up</h2>
               </div>
+              <p className="section-intro">Once per machine. After that, it's always there in Claude Code.</p>
             </div>
-            <ul className="audiences">
-              <li className="audience">
-                <div className="load-icon" aria-hidden="true">✦</div>
-                <h3>Product designers</h3>
-                <p>Pressure-test the screen before the critique, handoff or usability session.</p>
+            <ol className="steps install-steps">
+              <li className="step">
+                <span className="step-num">01 / Download</span>
+                <h3>Get the file</h3>
+                <p>
+                  <a href={SKILL_FILE} download="SKILL.md">
+                    Download SKILL.md
+                  </a>
+                  . It's a short stub with no checks in it.
+                </p>
               </li>
-              <li className="audience">
-                <div className="load-icon" aria-hidden="true">↗</div>
-                <h3>Product managers</h3>
-                <p>Turn “this feels hard” into a prioritised conversation your team can act on.</p>
+              <li className="step">
+                <span className="step-num">02 / Save</span>
+                <h3>Put it where Claude Code looks</h3>
+                <p>Save it as:</p>
+                <pre className="install-code">
+                  <code>~/.claude/skills/second-look/SKILL.md</code>
+                </pre>
               </li>
-              <li className="audience">
-                <div className="load-icon" aria-hidden="true">+</div>
-                <h3>Small dev teams</h3>
-                <p>Catch high-impact friction without a dedicated research or accessibility team.</p>
+              <li className="step">
+                <span className="step-num">03 / Key</span>
+                <h3>Add your team key</h3>
+                <p>Ask Harshal for the key, then set it in your shell:</p>
+                <pre className="install-code">
+                  <code>export SECOND_LOOK_TEAM_KEY=&quot;your-key&quot;</code>
+                </pre>
               </li>
-            </ul>
+            </ol>
+            <p className="install-try">
+              Then, in Claude Code: <strong>&ldquo;Give this screen a second look.&rdquo;</strong>
+            </p>
           </div>
         </section>
 
@@ -237,7 +227,7 @@ export default async function ProductPage() {
               <h2 id="maker-title">Harshal Sonar</h2>
               <p className="maker-line">
                 14 years designing products in fintech and healthcare, where a confusing screen costs people money or
-                peace of mind. Second Look is that judgment, on call.
+                peace of mind. Second Look is that judgment, inside the tool his developers already use.
               </p>
               <Link className="text-link" href="/story">
                 How and why I built it
@@ -259,41 +249,12 @@ export default async function ProductPage() {
             </div>
           </div>
         </section>
-
-        <section className="section flush-top" aria-labelledby="honest-title">
-          <div className="wrap">
-            <div className="honest">
-              <div>
-                <h2 id="honest-title" className="visually-hidden">
-                  What Second Look is not
-                </h2>
-                <p>
-                  <strong>An honest second opinion,</strong> not a certification. Screenshots are never stored.
-                </p>
-              </div>
-              <Cta />
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="wrap site-footer">
         <span>
-          <strong>Second Look</strong> · First review free
+          <strong>Second Look</strong> · A UX review skill for Claude Code
         </span>
-        {authConfigured && !signedIn ? (
-          <form action={signInWithGoogle} className="footer-signin">
-            <span>Signed up before?</span>
-            <button type="submit" className="text-btn">
-              Sign in
-            </button>
-          </form>
-        ) : null}
-        {auditEmail ? (
-          <a href={`mailto:${auditEmail}?subject=${encodeURIComponent("Second Look: human audit request")}`}>
-            Request a human audit
-          </a>
-        ) : null}
         <Link href="/story">How and why I built it</Link>
         <span>Made by Harshal Sonar</span>
       </footer>

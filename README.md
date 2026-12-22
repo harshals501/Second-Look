@@ -1,8 +1,8 @@
 # Second Look
 
-Expert UX judgment on any product screen: web, mobile, tablet or desktop. Upload one screenshot and the free review runs Second Look's 51 must-have checks (of 140) and shows the 5 most serious findings, each with why it matters, how to fix it and a change prompt to paste into an AI tool (unlocked by free Google sign-up). It says "not sure" rather than guess, and declines images that aren't product screens. The full 140-check review is for paid plans, not built yet.
+A UX review skill for Claude Code. It learns what the product is for from the PRD or statement of work, walks the developer's running app with Playwright, pulls only the checks that fit from Harshal's private knowledge base in Notion, and suggests changes before a pull request.
 
-**Status:** phase one. Live on Vercel as its own project. Two pages: the product page (`/`) and the demo (`/demo`), styled from [the design system](docs/6-design/design-system.md). The review calls Claude Opus 5.5 through OpenRouter and reviews through **The Five Loads Lens v1**, read from Notion at runtime. One free review per person. Free Google sign-up unlocks that review's change prompts (a copyable prompt per finding) and the findings past the top 5; more reviews are coming with paid plans.
+**Status (Dec 22, 2026):** this site is no longer a product. It explains the skill (`/`), tells how and why it was built (`/story`), offers the stub `SKILL.md` for download (`public/skill/second-look/SKILL.md`), and serves the skill's instructions and checks at `/api/skill` behind a team key. The old screenshot review, Google sign-in and free review were removed; see `prompts/020-skill-site.md`. Each skill call is counted in Neon when `DATABASE_URL` is set.
 
 ## Run it
 

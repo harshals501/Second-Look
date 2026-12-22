@@ -39,7 +39,7 @@ const TIMELINE = [
   {
     date: "Dec 22",
     title: "Two homes",
-    body: "Second Look now lives in two places: on harshalsonar.in, next to the story of how it was made, and here, where anyone can try a review on one screen.",
+    body: "Second Look now lives in two places: on harshalsonar.in, next to the story of how it was made, and here, where developers learn what the skill does and download it.",
   },
 ];
 
@@ -99,8 +99,8 @@ export default function StoryPage() {
               at the real screen, and suggests changes from checks I wrote.
             </p>
             <div className="actions">
-              <Link className="btn primary" href="/demo">
-                Try a review on one screen
+              <Link className="btn primary" href="/#install">
+                Get the skill
               </Link>
               <Link className="text-link" href="/">
                 Back to Second Look

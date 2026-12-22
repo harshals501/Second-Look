@@ -6,9 +6,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Second Look: expert UX judgment on any screen",
+  title: "Second Look: a UX review skill for Claude Code",
   description:
-    "Upload one screenshot of any web or mobile screen and get the five most serious UX problems, each with why it matters and how to fix it. Your first review is free.",
+    "Second Look is a UX review skill for Claude Code. It learns what your product is for, walks the real screen and suggests changes while you build.",
   // Kept out of search engines until Harshal says the link can be found by search.
   robots: { index: false, follow: false },
 };
