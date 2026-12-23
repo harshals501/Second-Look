@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** The wordmark and the two page links: how to use the skill, and how and why it was built. */
+/** The wordmark and the page links: how I tried it, how to use the skill, and how and why it was built. */
 export default function Brand({ href = "/", label = "Second Look, home" }: { href?: string; label?: string }) {
   return (
     <header className="topbar topbar-min">
@@ -10,6 +10,11 @@ export default function Brand({ href = "/", label = "Second Look, home" }: { hre
       </Link>
       <nav aria-label="Primary" className="site-nav">
         <ul>
+          <li>
+            <Link className="navlink" href="/how-i-tried-it">
+              How I tried it
+            </Link>
+          </li>
           <li>
             <Link className="navlink" href="/#install">
               How to use it
