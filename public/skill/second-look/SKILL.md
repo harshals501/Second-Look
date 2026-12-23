@@ -15,6 +15,8 @@ The developer sets one environment variable in the shell that runs Claude Code:
 export SECOND_LOOK_TEAM_KEY="<the team key Harshal shared with you>"
 ```
 
+That key is all the skill needs. No Notion account or Notion connector is needed: the checks come from the server.
+
 Optional, for testing against a preview deploy:
 
 ```

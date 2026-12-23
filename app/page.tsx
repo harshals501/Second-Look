@@ -68,7 +68,7 @@ const JOURNEY = ["An idea", "A screenshot tool", "Found a gap", "A skill"];
 const FAQ = [
   {
     q: "Who can use it?",
-    a: "Harshal's own dev team, for now. The skill needs a team key from Harshal to fetch its instructions and checks.",
+    a: "Harshal's own dev team, for now. The skill needs a team key from Harshal to fetch its instructions and checks. You don't need a Notion account or the Notion connector.",
   },
   {
     q: "Is the knowledge base in the file?",
@@ -265,7 +265,7 @@ export default function SkillPage() {
                 <p>Then add the team key Harshal gave you, so the skill can fetch its checks:</p>
                 <CopyCode label="Mac or Linux" code={KEY_MAC} />
                 <CopyCode label="Windows (PowerShell)" code={KEY_WIN} />
-                <p className="step-note">Open a new terminal after this, so the key is picked up.</p>
+                <p className="step-note">Open a new terminal after this, so the key is picked up. The key is all you need: no Notion account or connector.</p>
               </li>
               <li className="step">
                 <span className="step-num">Step 3</span>

@@ -12,7 +12,8 @@ const json = (body: unknown, status = 200) =>
 // GET /api/skill?part=instructions            the skill's instructions: the Notion page
 //                                             titled "Second Look skill" (or SECOND_LOOK_SKILL_PAGE_ID)
 // GET /api/skill?part=checks&packs=Fintech&scope=must|all
-//                                             checks from the Notion database
+//                                             checks from the Notion database, each with its
+//                                             Load, must-have flag and the rule it rests on
 // Authorization: Bearer <team key>. Reads Notion live; calls no model. Each
 // authorised call is counted in Neon (lib/db.ts): what was asked, never code.
 export async function GET(req: Request) {
@@ -40,7 +41,16 @@ export async function GET(req: Request) {
       const { kb } = await readFromNotion(token);
       const checks = kb.checks
         .filter((c) => packs.has(c.pack) && (all || isMustHave(c)))
-        .map((c) => ({ id: c.id, name: c.name, look_for: c.look_for, judgeable: c.judgeable, pack: c.pack }));
+        .map((c) => ({
+          id: c.id,
+          name: c.name,
+          look_for: c.look_for,
+          judgeable: c.judgeable,
+          pack: c.pack,
+          load: c.layers.load,
+          must_have: isMustHave(c),
+          rule: { wcag: c.layers.wcag, heuristic: c.layers.heuristic, principle: c.layers.principle },
+        }));
       console.log(JSON.stringify({ event: "skill_checks", n: checks.length, packs: [...packs], all }));
       after(() =>
         logSkillCall({ part, packs: [...packs].join(","), scope: all ? "all" : "must", checksSent: checks.length, ok: true }),
