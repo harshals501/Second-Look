@@ -293,8 +293,9 @@ export default function SkillPage() {
                     From idea to <span className="serif-accent">skill</span>
                   </h2>
                   <p className="maker-line">
-                    I started with an idea and built a screenshot tool. Using it showed me the gap: my developers build in
-                    Claude Code every day, so the review belongs there. So I turned it into a skill.
+                    I started out building a tool to review screenshots of screens. Along the way I noticed our team was
+                    going straight from requirements to working screens with Claude. So I turned it into a skill that runs
+                    where the code is written. It&apos;s an early version, and I&apos;m testing it with my own team first.
                   </p>
                 </div>
               </div>
