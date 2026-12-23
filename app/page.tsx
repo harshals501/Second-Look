@@ -62,6 +62,9 @@ const AREAS = [
   { icon: "▦", name: "Domain packs", body: "Extra checks for fintech, healthcare, e-commerce, privacy, dashboards and mobile apps." },
 ];
 
+// How and why I built it, in four steps (Harshal's words on a call, Dec 22, 2026).
+const JOURNEY = ["An idea", "A screenshot tool", "Found a gap", "A skill"];
+
 const FAQ = [
   {
     q: "Who can use it?",
@@ -285,18 +288,26 @@ export default function SkillPage() {
                   HS
                 </div>
                 <div>
-                  <p className="kicker">The story</p>
+                  <p className="kicker">How and why I built it</p>
                   <h2 id="story-title">
-                    Why I <span className="serif-accent">built it</span>
+                    From idea to <span className="serif-accent">skill</span>
                   </h2>
                   <p className="maker-line">
-                    I started out building a tool to review screenshots of screens. Along the way I noticed our team was
-                    going straight from requirements to working screens with Claude, often skipping design. So I turned it
-                    into a skill that runs where the code is written. It&apos;s an early version, and I&apos;m
-                    testing it with my own team first.
+                    I started with an idea and built a screenshot tool. Using it showed me the gap: my developers build in
+                    Claude Code every day, so the review belongs there. So I turned it into a skill.
                   </p>
                 </div>
               </div>
+              <ol className="story-path" aria-label="The journey">
+                {JOURNEY.map((j, i) => (
+                  <li key={j}>
+                    <span className="story-dot" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    {j}
+                  </li>
+                ))}
+              </ol>
               <p className="story-by">
                 <strong>Harshal Sonar.</strong> 14 years designing products in fintech and healthcare.
               </p>

@@ -1,4 +1,4 @@
-# 022: A simpler story section
+# 022: No timeline in the story section
 
 - **Date:** 2026-12-23
 - **Built by:** Claude in Claude Code (cloud session)
@@ -6,13 +6,12 @@
 
 ## Prompt
 
-> On the second look website, the last section, how and why I build it. See, idea to skill in 2 working days. I just don't want to write the timeline. [...] I just don't want to make it look overhyped, because this is the first thing and people can really build skills in days. So just make it simple, realistic, and very short.
+> I don't even want to write in 2 working days, and at the same time that the trail that you're showing, the an idea, a screenshot, tool, found a gap, and a skill. That is fine, let's keep it, but 2 working days, just remove it. Write something else.
 
-He agreed to the short copy ("Exactly") and decided against linking his personal website from this site.
+He also decided against linking his personal website from this site.
 
 ## What was done
 
-- Heading "Idea to skill in two working days" replaced with "Why I built it"; eyebrow now "The story".
-- The four-step journey row removed.
-- One short paragraph in its place: screenshot tool first, the team going from requirements to screens with Claude, so it became a skill; early version, tested with his own team first.
+- Heading "Idea to skill in two working days" changed to "From idea to skill".
+- The paragraph and the four-step trail (An idea, A screenshot tool, Found a gap, A skill) stay as they were.
 - No link to harshalsonar.in, by his choice.
